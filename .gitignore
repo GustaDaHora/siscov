@@ -1,0 +1,90 @@
+# ====================================================================
+# 1. PYTHON CORE & VIRTUAL ENVIRONMENTS
+# ====================================================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments (Covers standard, poetry, conda, and uv)
+.venv/
+venv/
+ENV/
+env/
+.env/
+.ipynb_checkpoints/
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ====================================================================
+# 2. AI / MACHINE LEARNING / DATA SCIENCE SPECIFIC
+# ====================================================================
+# Datasets (Never commit heavy raw data)
+data/raw/
+data/processed/
+*.csv
+*.tsv
+*.jsonl
+*.parquet
+*.h5
+*.hdf5
+
+# Large Model Weights, Checkpoints, and Serializations
+models/
+*.pt
+*.pth
+*.pkl
+*.pickle
+*.onnx
+*.pb
+*.ckpt
+*.weights
+*.bin
+*.gguf
+
+# Logs and Experiment Tracking (TensorBoard, MLflow, WandB)
+mlruns/
+wandb/
+lightning_logs/
+logs/
+*.log
+
+# Jupyter Notebook artifacts
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+.virtual_documents/
+
+# ====================================================================
+# 3. ENVIRONMENT VARIABLES & SECURITY
+# ====================================================================
+# Local configuration and API secrets (OpenAI, HuggingFace, HuggingFace Tokens)
+.env
+.env.local
+.env.*.local
+.hf_token
+config.json
+
+# ====================================================================
+# 4. IDEs & SYSTEM FILES
+# ====================================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

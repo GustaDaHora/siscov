@@ -1,0 +1,164 @@
+=== COVALIDACAO SYSTEM: TEST PIPELINE OUTPUT ===
+
+============================================================
+Executing: D:\Documents\Estagio\covalidacao_system\venv\Scripts\python.exe 02_teste_tfidf.py
+============================================================
+Total de pares: 87
+Equivalentes (label=1): 59
+Não equivalentes (label=0): 28
+Corpus global: 97 ementas únicas
+Vocabulário aprendido: 2543 termos
+
+Termos mais específicos do corpus (maior IDF):
+  3d                                  IDF = 4.892
+  zer raiz                            IDF = 4.892
+  zer                                 IDF = 4.892
+  window viewport                     IDF = 4.892
+  window                              IDF = 4.892
+  web disposi                         IDF = 4.892
+  web                                 IDF = 4.892
+  watchdog tim                        IDF = 4.892
+  watchdog                            IDF = 4.892
+  wan pilh                            IDF = 4.892
+  wan                                 IDF = 4.892
+  visualizaca dad                     IDF = 4.892
+  visualizaca 3d                      IDF = 4.892
+  3d projeco                          IDF = 4.892
+  acess polimorf                      IDF = 4.892
+
+Termos mais genéricos (menor IDF — filtro max_df):
+  sistem                              IDF = 2.184
+  dad                                 IDF = 2.327
+  lingu                               IDF = 2.366
+  process                             IDF = 2.494
+  projet                              IDF = 2.589
+  estrut                              IDF = 2.641
+  algoritm                            IDF = 2.695
+  analis                              IDF = 2.695
+  programaca                          IDF = 2.752
+  gerenc                              IDF = 2.812
+Disciplina origem                      Label    Score TF-IDF
+------------------------------------------------------------
+Programação Orientada a Objetos        ✓ EQUIV  0.4525
+Inteligência Artificial                ✓ EQUIV  0.1902
+Algoritmos I                           ✓ EQUIV  0.1765
+Cálculo III EC                         ✗ N-EQ   0.0349
+Computação Gráfica                     ✓ EQUIV  0.1559
+
+Score médio — Equivalentes:      0.2785
+Score médio — Não equivalentes:  0.0864
+Score mínimo — Equivalentes:     0.0262
+Score máximo — Não equivalentes: 0.5024
+Par   Origem                              Destino                                  Label    Score TF-IDF
+---------------------------------------------------------------------------------------------------------
+     Programação Orientada a Objetos     Programação Orientada a Objetos          ✓ EQUIV  0.4525
+     Inteligência Artificial             Inteligência Computacional               ✓ EQUIV  0.1902
+     Algoritmos I                        Algoritmo e Laboratório de Programação   ✓ EQUIV  0.1765
+     Cálculo III EC                      Cálculo Diferencial e Integral II        ✗ N-EQ   0.0349
+     Computação Gráfica                  Sistemas Operacionais                    ✗ N-EQ   0.0209
+
+Score médio — Equivalentes:      0.2785
+Score médio — Não equivalentes:  0.0864
+Score mínimo — Equivalentes:     0.0262
+Score máximo — Não equivalentes: 0.5024
+AUC-ROC: 0.8702
+Threshold ótimo (Youden): 0.0909
+  TPR nesse ponto: 0.9661
+  FPR nesse ponto: 0.2857
+Pares com decisão automática: 23 / 87
+Pares enviados para análise manual: 64
+
+=== Métricas (apenas pares com decisão automática) ===
+                 precision    recall  f1-score   support
+
+ Não equiv. (0)       0.90      1.00      0.95        19
+Equivalente (1)       1.00      0.50      0.67         4
+
+       accuracy                           0.91        23
+      macro avg       0.95      0.75      0.81        23
+   weighted avg       0.92      0.91      0.90        23
+
+=== FALSOS POSITIVOS (sistema aprovou, deveria reprovar) ===
+Empty DataFrame
+Columns: [disciplina_origem, ies_origem, disciplina_destino, score_tfidf, motivo]
+Index: []
+
+=== FALSOS NEGATIVOS (sistema reprovou, deveria aprovar) ===
+                   disciplina_origem ies_origem   disciplina_destino  score_tfidf                                                                                                                                                                                                          motivo
+Algoritmos e Estruturas de Dados III    UFMT-EC Estrutura de Dados I       0.0262                       EC AED III abrange árvores, espalhamento e grafos — conteúdo que cobre ED I UNEMAT (listas, pilhas, filas) e vai além. Em conjunto com AED II cobre 100% de ED I. Proporção 64/60 = 1.07.
+              Matemática Discreta EC    UFMT-EC  Matemática Discreta       0.0597 Conjuntos, lógica de predicados, indução matemática e recorrência cobertos em ambas. UNEMAT tem escopo maior (Álgebra de Boole, Teoria dos Códigos), mas o núcleo é plenamente coberto. Proporção 64/60 = 1.07.
+
+
+============================================================
+Executing: D:\Documents\Estagio\covalidacao_system\venv\Scripts\python.exe 03_teste_sbert.py
+============================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Total de pares: 87
+Ementas vazias: 0
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11185.56it/s]
+Embeddings e scores gerados!
+Níveis mapeados.
+Decisões Automáticas: 63.2%
+decisao_final
+APROVADO                  35
+ANÁLISE MANUAL            27
+REPROVADO (ÁREA)          12
+REPROVADO (NORMAS)         6
+ANÁLISE MANUAL (NÍVEL)     5
+REPROVADO                  2
+Name: count, dtype: int64
+Falsos Positivos: 0
+✅ SUCESSO: Zero Falsos Positivos detectados.
+Métrica                        Baseline (TF-IDF)    Pipeline Final      
+----------------------------------------------------------------------
+Análise Manual                             71.0%               36.8%
+Decisões Automáticas                       29.0%               63.2%
+Falsos Positivos                              0                    0
+
+
+============================================================
+Executing: D:\Documents\Estagio\covalidacao_system\venv\Scripts\python.exe scripts/train_decision_tree.py
+============================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Carregando dataset de data/dataset_pares.csv...
+Calculando features estruturais...
+Carregando SBERT e gerando embeddings para calcular score_sbert...
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10329.01it/s]
+
+Treinando DecisionTreeClassifier (max_depth=6) com features simplificadas...
+
+=== AVALIAÇÃO DO MODELO COM ZONA DE ANÁLISE MANUAL ===
+Distribuição das Decisões:
+  APROVADO        : 45 (51.7%)
+  REPROVADO       : 24 (27.6%)
+  ANÁLISE MANUAL  : 18 (20.7%)
+
+Falsos Positivos: 0
+✅ SUCESSO: Zero Falsos Positivos alcançado!
+
+Modelo salvo com sucesso em: D:\Documents\Estagio\covalidacao_system\models\decision_tree_model.pkl
+Gerando imagem da estrutura da árvore...
+Imagem salva como: D:\Documents\Estagio\covalidacao_system\models\decision_tree_structure.png
+
+
+============================================================
+Executing: D:\Documents\Estagio\covalidacao_system\venv\Scripts\python.exe -m pytest tests/test_decision_tree.py -v
+============================================================
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.0.1, pluggy-1.6.0 -- D:\Documents\Estagio\covalidacao_system\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Documents\Estagio\covalidacao_system
+plugins: anyio-4.13.0
+collecting ... collected 4 items
+
+tests/test_decision_tree.py::test_get_level PASSED                       [ 25%]
+tests/test_decision_tree.py::test_avaliar_normas PASSED                  [ 50%]
+tests/test_decision_tree.py::test_avaliar_area PASSED                    [ 75%]
+tests/test_decision_tree.py::test_pipeline_decisao PASSED                [100%]
+
+============================== 4 passed in 1.57s ==============================
+
