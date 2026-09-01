@@ -1,0 +1,178 @@
+=== COVALIDACAO SYSTEM: TEST PIPELINE OUTPUT ===
+
+============================================================
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe sbert.py
+============================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Carregando spaCy (pt_core_news_lg)...
+Carregando modelo SBERT (rufimelo/bert-large-portuguese-cased-sts)...
+
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 10858.81it/s]
+Invalid model-index. Not loading eval results into CardData.
+✓ Dataset carregado: 87 pares de disciplinas para validação.
+=== EXEMPLO DE PRÉ-PROCESSAMENTO ===
+Texto Original:
+Conceito de algoritmos e programação. Tipos de dados: conceituação, representação e manipulação. Algoritmos: representação, técnicas e estru...
+
+Texto Pré-processado (Lematizado & Sem Stopwords):
+conceito algoritmo programação tipo dado conceituação representação manipulação algoritmo representação técnica estrutura controle repetição...
+Score Médio (Pares Equivalentes):     0.7928 (Mín: 0.5980)
+Score Médio (Pares Não-Equivalentes): 0.6240 (Máx: 0.8221)
+Área sob a Curva ROC (AUC-ROC):       0.9010
+Critérios extraídos do exemplo: {'proporcao_carga': 1.0667, 'area_compativel': True, 'anos_desde_conclusao': 3, 'alerta_prazo': False, 'alerta_nota': False, 'alerta_mec': False, 'alerta_carga': False, 'alertas': []}
+=== CASO 1: APROVADO ===
+{
+  "decisao": "APROVADO",
+  "score_nlp": 0.8706,
+  "proporcao_carga": 1.0667,
+  "area_compativel": true,
+  "alertas": [],
+  "motivo": "Aprovado: Carga horária e área compatíveis com alta similaridade semântica (0.87 ≥ 0.75).",
+  "dados_origem": {
+    "nome": "Programação Orientada a Objetos",
+    "ies": "UFMT",
+    "ementa": "Paradigma orientado a objetos: classes e objetos; mensagens e encapsulamento; modificadores de acesso; polimorfismo; herança; interfaces; coleções; exceções.",
+    "carga_horaria": 64,
+    "area": "PROG",
+    "nota": 8.5,
+    "ano": 2023,
+    "credenciado_mec": 1
+  },
+  "dados_destino": {
+    "nome": "Programação Orientada a Objetos",
+    "ementa": "Estudo de uma linguagem orientada a objetos. Paradigma orientado a objetos: classes, objetos, encapsulamento, polimorfismo, herança, interfaces, agregação e composição.",
+    "carga_horaria": 60,
+    "area": "PROG"
+  }
+}
+
+=== CASO 2: REPROVADO (NORMAS) ===
+{
+  "decisao": "REPROVADO",
+  "score_nlp": 0.6377,
+  "proporcao_carga": 0.5,
+  "area_compativel": true,
+  "alertas": [
+    "Nota de aprovação insuficiente (4.5 < 5.0)",
+    "Carga horária insuficiente (50.0% < 75%)"
+  ],
+  "motivo": "Reprovado por critérios normativos objetivos: Nota de aprovação insuficiente (4.5 < 5.0); Carga horária insuficiente (50.0% < 75%).",
+  "dados_origem": {
+    "nome": "Algoritmos Básicos",
+    "ies": "Faculdade X",
+    "ementa": "Introdução a variáveis e condicionais básicas.",
+    "carga_horaria": 30,
+    "area": "PROG",
+    "nota": 4.5,
+    "ano": 2023,
+    "credenciado_mec": 1
+  },
+  "dados_destino": {
+    "nome": "Algoritmo e Laboratório de Programação I",
+    "ementa": "Conceitos de variáveis, vetores, matrizes e programação estruturada.",
+    "carga_horaria": 60,
+    "area": "PROG"
+  }
+}
+
+=== CASO 3: ANÁLISE MANUAL ===
+{
+  "decisao": "ANÁLISE MANUAL",
+  "score_nlp": 0.6261,
+  "proporcao_carga": 1.0,
+  "area_compativel": true,
+  "alertas": [],
+  "motivo": "Análise Manual: Requisitos objetivos atendidos, mas similaridade semântica intermediária (0.63 na faixa [0.50, 0.75)). Requer avaliação do colegiado.",
+  "dados_origem": {
+    "nome": "Tópicos em Computação Aplicada",
+    "ies": "UFMT",
+    "ementa": "Estudo aplicado de sistemas inteligentes, noções de banco de dados e lógica booleana.",
+    "carga_horaria": 60,
+    "area": "IA",
+    "nota": 7.0,
+    "ano": 2024,
+    "credenciado_mec": 1
+  },
+  "dados_destino": {
+    "nome": "Inteligência Artificial",
+    "ementa": "Algoritmos de busca, heurísticas, representação de conhecimento e redes neurais.",
+    "carga_horaria": 60,
+    "area": "IA"
+  }
+}
+============================================================
+RESUMO DE DESEMPENHO DO PIPELINE DE COVALIDAÇÃO
+============================================================
+Total de pares avaliados: 87
+  • APROVADOS Automaticamente:    45 (51.7%)
+  • REPROVADOS Automaticamente:   19 (21.8%)
+  • ENCAMINHADOS P/ MANUAL:       23 (26.4%)
+
+Taxa Global de Automação:        73.6%
+Falsos Positivos em Aprovações:  4
+
+⚠️ Atenção aos pares aprovados com divergência:
+                 disciplina_origem  ... score_nlp
+30          Engenharia de Software  ...    0.7909
+58  Organização de Computadores EC  ...    0.7613
+74            Banco de Dados II EC  ...    0.7595
+76       Engenharia de Software EC  ...    0.7651
+
+[4 rows x 3 columns]
+
+
+============================================================
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe scripts/train_decision_tree.py
+============================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Carregando dataset de data/processed/dataset_pares.csv...
+Calculando features estruturais...
+Carregando SBERT e gerando embeddings para calcular score_sbert...
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4973.70it/s]
+
+Separando dados em Treino (70%) e Teste (30%)...
+
+Treinando DecisionTreeClassifier (max_depth=6) com os dados de Treino...
+
+==================================================
+AVALIAÇÃO DO MODELO: DADOS DE TREINAMENTO
+==================================================
+  APROVADO        : 37 (61.7%)
+  REPROVADO       : 18 (30.0%)
+  ANÁLISE MANUAL  : 5 (8.3%)
+Falsos Positivos (Treino): 0
+
+==================================================
+AVALIAÇÃO DO MODELO: DADOS DE TESTE (HOLD-OUT)
+==================================================
+  APROVADO        : 19 (70.4%)
+  REPROVADO       : 6 (22.2%)
+  ANÁLISE MANUAL  : 2 (7.4%)
+Falsos Positivos (Teste): 3
+❌ ALERTA: Falsos Positivos detectados nos dados de teste!
+
+Modelo salvo com sucesso em: D:\Documents\Estagio\covalidacao_system\models\decision_tree_model.pkl
+Gerando imagem da estrutura da árvore...
+Imagem salva como: D:\Documents\Estagio\covalidacao_system\models\decision_tree_structure.png
+
+
+============================================================
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe -m pytest tests/test_decision_tree.py -v
+============================================================
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.0.1, pluggy-1.6.0 -- C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Documents\Estagio\covalidacao_system
+plugins: anyio-4.12.1, base-url-2.1.0, cov-7.0.0, mock-3.15.1, playwright-0.7.2, timeout-2.4.0, typeguard-4.5.1
+collecting ... collected 4 items
+
+tests/test_decision_tree.py::test_get_level PASSED                       [ 25%]
+tests/test_decision_tree.py::test_avaliar_normas PASSED                  [ 50%]
+tests/test_decision_tree.py::test_avaliar_area PASSED                    [ 75%]
+tests/test_decision_tree.py::test_pipeline_decisao PASSED                [100%]
+
+============================== 4 passed in 1.51s ==============================
+

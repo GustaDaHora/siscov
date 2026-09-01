@@ -32,8 +32,7 @@ def main():
     
     # Notebooks to convert and run
     notebooks = [
-        "notebooks/02_teste_tfidf.ipynb",
-        "notebooks/03_teste_sbert.ipynb"
+        "notebooks/sbert.ipynb"
     ]
     
     scripts = []
