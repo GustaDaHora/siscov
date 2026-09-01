@@ -1,3 +1,9 @@
+"""
+NOTA DE USO / HISTÓRICO:
+Este script foi executado em 14/05/2026 para adicionar os 5 pares sintéticos
+de 'hard negatives' ao arquivo core/pares.py (borda de decisão).
+NÃO execute novamente para evitar duplicação dos pares em core/pares.py.
+"""
 import re
 
 hard_negatives = """

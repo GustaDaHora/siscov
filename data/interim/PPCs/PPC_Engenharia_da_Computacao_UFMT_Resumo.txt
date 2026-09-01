@@ -1,0 +1,513 @@
+RESUMO ESTRUTURADO — PPC ENGENHARIA DE COMPUTAÇÃO (UFMT)
+Produzido para uso no projeto de Estágio: Automação da Covalidação de Disciplinas
+Fonte: PPC_EC_UFMT_20261.pdf (vigência 2026–2032, campus Várzea Grande)
+Elaborado pela Comissão: Prof. Dr. Renan Vinícius Aranha (presidente) et al.
+
+NOTA DE USO PARA O PROJETO:
+  Este PPC é de ENGENHARIA DE COMPUTAÇÃO — curso diferente do Bacharelado em
+  Ciência da Computação (CC), mas com disciplinas sobrepostas significativas.
+  Relevância: alunos transferidos EC→CC UNEMAT (ou vice-versa) podem pedir
+  aproveitamento de disciplinas comuns. O dataset de covalidação se beneficia
+  de incluir pares EC UFMT → CC UNEMAT, aumentando diversidade de IES/curso
+  de origem e cobrindo mais casos-limite para o módulo NLP.
+
+SEÇÃO 1 — IDENTIFICAÇÃO DO CURSO
+
+Instituição         : Universidade Federal de Mato Grosso (UFMT)
+Curso               : Bacharelado em Engenharia de Computação
+Unidade acadêmica   : Faculdade de Engenharia (FAENG)
+Campus              : Universitário de Várzea Grande (CUVG)
+Código e-MEC        : 1270062
+Modalidade          : Presencial
+Turno               : Integral (matutino e vespertino)
+Regime              : Crédito semestral
+Vagas               : 63 (1º semestre)
+Carga horária total : 3.680 horas / 230 créditos
+Integralização      : Mínimo 10 semestres / Máximo 15 semestres
+Implementação PPC   : 2026/1
+DCN em vigência     : Resoluções CNE/CES nº 2/2019 e 1/2021
+
+Composição da carga horária:
+  - Disciplinas obrigatórias  : ~2.304 horas (núcleo básico + específico + profissionalizante)
+  - Disciplinas optativas     :   192 horas (3 optativas × 64h)
+  - TCC I + TCC II            :    32 horas (16h cada)
+  - Atividades Complementares :   160 horas
+  - Ações de Extensão (AEC)   :   384 horas (10% da CH total)
+  - Estágio Supervisionado    :   160 horas (OBRIGATÓRIO)
+  - Máx. créditos/semestre    :    36 créditos
+
+SEÇÃO 2 — ESTRUTURA CURRICULAR (NÚCLEOS)
+
+Núcleo Básico        — Formação matemática, física, química, expressão gráfica e humanas
+Núcleo Específico    — Computação teórica e de sistemas (núcleo mais relevante para CC)
+Núcleo Profissionalizante — Eletrônica, controle, automação (específico de Engenharia)
+
+ATENÇÃO PARA O PROJETO:
+  O Núcleo Específico contém as disciplinas com maior sobreposição com o CC UNEMAT.
+  O Núcleo Profissionalizante contém disciplinas de engenharia elétrica/controle que
+  NÃO têm equivalente no CC UNEMAT (Circuitos Elétricos, Circuitos Eletrônicos,
+  Sinais e Sistemas, Processamento de Sinais, Automação, Controle etc.).
+  Para o sistema de covalidação, usar APENAS disciplinas do Núcleo Específico
+  e as matemáticas/computação do Núcleo Básico.
+
+SEÇÃO 3 — DISCIPLINAS RELEVANTES PARA COVALIDAÇÃO CC UNEMAT
+Critério de inclusão: disciplinas com conteúdo sobreponível ao CC UNEMAT.
+Disciplinas de engenharia elétrica pura (Circuitos, Física I/II/III, Sinais,
+Processamento de Sinais, Controle) foram EXCLUÍDAS por não ter equivalente
+no CC UNEMAT — incluí-las geraria pares sempre negativos sem valor para NLP.
+
+Formato: NOME | CH | CH_T | CH_PD | CRÉDITOS | PRÉ-REQUISITO | ÁREA | EMENTA
+
+--------------------------------------------------------------------------------
+NÚCLEO BÁSICO — disciplinas com sobreposição com CC UNEMAT
+--------------------------------------------------------------------------------
+
+[1] Álgebra Linear
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: —
+  Área: MAT
+  EMENTA: Matrizes, determinantes e sistemas lineares. Espaços vetoriais
+          euclidianos. Mudança de base. Transformações lineares. Diagonalização
+          de operadores. Aplicações.
+
+[2] Cálculo I
+  CH: 96h | T: 96h | PD: 0h | Créditos: 6 | Pré-req: —
+  Área: MAT
+  EMENTA: Limite. Continuidade. Derivada. Aplicações de derivada. Integrais
+          definidas, indefinidas e impróprias. Técnicas de integração.
+          Aplicações de integrais.
+
+[3] Cálculo II
+  CH: 96h | T: 96h | PD: 0h | Créditos: 6 | Pré-req: Cálculo I
+  Área: MAT
+  EMENTA: Funções de várias variáveis. Derivadas parciais. Diferenciabilidade.
+          Gradiente. Máximos e mínimos. Integrais múltiplas e aplicações.
+          Campos vetoriais. Teoremas de Green, Gauss e Stokes.
+
+[4] Cálculo III
+  CH: 96h | T: 96h | PD: 0h | Créditos: 6 | Pré-req: Cálculo I
+  Área: MAT
+  EMENTA: Sequências e séries numéricas. Séries de potências e séries de
+          Taylor. Equações diferenciais ordinárias de primeira ordem. Equações
+          diferenciais ordinárias de segunda ordem. Equações diferenciais
+          ordinárias de ordens superiores. Sistemas de equações diferenciais.
+          Transformada de Laplace.
+
+[5] Probabilidade e Estatística
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: Cálculo I
+  Área: MAT
+  EMENTA: Estatística descritiva: resumo de dados, medidas de posição,
+          medidas de dispersão, técnicas de amostragem. Probabilidade:
+          variáveis aleatórias discretas e contínuas, Teorema de Bayes,
+          distribuições de probabilidades discretas e contínuas, estimação,
+          teoria da decisão, regressão linear.
+
+[6] Fundamentos de Matemática Elementar   [OPTATIVA]
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: —
+  Área: MAT
+  EMENTA: Noções de lógica. Noções de conjuntos. Conjuntos numéricos. Cálculo
+          com expressões algébricas. Funções polinomiais. Função modular.
+          Funções compostas e inversa. Potenciação e radiciação. Função
+          exponencial. Função logarítmica. Trigonometria e funções
+          trigonométricas. Funções trigonométricas inversas.
+
+[7] Escrita Científica
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: —
+  Área: HUM
+  EMENTA: Estudo da linguagem e da estrutura empregadas em resumos, resumos
+          expandidos, artigos científicos e relatórios técnicos na área de
+          Ciências. Redação de resumo e artigo científico. Emprego das normas
+          da ABNT e de periódicos científicos da área de Ciências. Reflexão
+          sobre integridade em pesquisa e escrita científica. Divulgação
+          científica.
+
+[8] Ciência, Tecnologia e Sociedade
+  CH: 32h | T: 32h | PD: 0h | Créditos: 2 | Pré-req: —
+  Área: HUM
+  EMENTA: Fundamentos em Ciência, Tecnologia e Sociedade. Relações e
+          implicações sociais e ambientais da ciência e da tecnologia. Temas
+          em CTS: modernidade, pós-modernidade e globalização; mercado e
+          sistema produtivo; meios de comunicação; tecnologia no cotidiano.
+          Advento do campo da CTSA. Tecnologias Alternativas. Movimentos
+          socioambientais. Sócio diversidade, biodiversidade e C&T.
+          Introdução ao Direito Internacional dos Direitos Humanos. História
+          e Cultura Afro-Brasileira e Indígena. Prevenção e Combate a
+          incêndios e desastres.
+
+[9] Atitude Empreendedora
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: —
+  Área: HUM
+  EMENTA: Startups e organizações. Modelo de negócios. Geração de valor de
+          um projeto. Análise de ambiente externo e interno. Análise de custos.
+          Produto mínimo viável. Proposta de valor. Segmentação de mercado.
+          Noções de direito. Relacionamento com o cliente. Canais de
+          distribuição. Desenvolvimento de parcerias. Dimensionamento de
+          atividades e recursos.
+
+[10] Matemática Financeira
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: —
+  Área: HUM
+  EMENTA: Revisão básica de matemática e demonstrativos financeiros. Conceito
+          de inflação, custo do dinheiro no tempo e taxa de juros. Juros
+          simples e juros compostos. Taxa nominal, taxa efetiva e taxa
+          equivalente. Operações de desconto. Modelos de amortização: sistema
+          Price, SAC e misto. Fluxos de caixa não uniformes. Análise de
+          investimentos: TIR, VPL, payback.
+
+--------------------------------------------------------------------------------
+NÚCLEO ESPECÍFICO — maior sobreposição com CC UNEMAT
+--------------------------------------------------------------------------------
+
+[11] Algoritmos e Estruturas de Dados I
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: —
+  Área: PROG | Semestre: 1
+  EMENTA: Conceitos básicos de organização de computadores. Construção de
+          algoritmos iterativos e sua representação em pseudocódigo e em
+          linguagens de alto nível. Desenvolvimento sistemático e implementação
+          de programas. Estruturação, testes e documentação de programas.
+          Resolução de problemas.
+
+[12] Algoritmos e Estruturas de Dados II
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Alg. e ED I
+  Área: PROG | Semestre: 2
+  EMENTA: Apontadores. Alocação dinâmica de memória. Tipos abstratos e dados
+          e sua implementação. Depuração. Manipulação de arquivos.
+          Recursividade. Ordenação. Retrocesso e enumeração. Listas ligadas.
+          Filas e Pilhas.
+
+[13] Algoritmos e Estruturas de Dados III
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Alg. e ED II
+  Área: PROG | Semestre: 3
+  EMENTA: Árvores. Fila de prioridades. Árvores binárias de Busca. Árvores de
+          Altura Balanceada. Árvores B e indexação em arquivos. Algoritmos em
+          Grafos: busca, numeração topológica, árvore geradora mínima e
+          caminhos mínimos. Espalhamento. Processamento de Cadeias (busca de
+          padrões e compactação de Dados).
+
+[14] Programação Orientada a Objetos
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Alg. e ED II
+  Área: PROG | Semestre: 3
+  EMENTA: Introdução à Programação Orientada a Objetos. Classes e Objetos.
+          Atributos e Métodos. Alocação dinâmica e coletor de lixo. Composição.
+          Encapsulamento. Herança. Classes abstratas e interfaces.
+          Modularização. Tratamento de Exceções. Classes Genéricas. Aplicação
+          em linguagens orientadas a objetos. Persistência de dados.
+
+[15] Projeto e Análise de Algoritmos
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: Alg. e ED III + Mat. Discreta
+  Área: PROG
+  EMENTA: Ferramental matemático para análise de algoritmos. Análise de
+          Recorrências. Prova por indução e Invariantes de laços. Projeto de
+          algoritmos por indução. Busca, Ordenação e Estatísticas de Ordem.
+          Programação dinâmica e algoritmos gulosos.
+
+[16] Matemática Discreta
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: — | Semestre: 2
+  Área: MAT
+  EMENTA: Teoria dos Conjuntos. Lógica de Predicados, Proposições,
+          Quantificadores e Conectivos Lógicos. Métodos de Prova. Indução
+          Matemática. Recorrência.
+  NOTA: Esta ementa está registrada no ementário sob o nome
+        "Laboratório de Arquitetura de Computadores" (erro no PDF).
+        O conteúdo corresponde à Matemática Discreta conforme a matriz.
+
+[17] Banco de Dados I
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Alg. e ED II
+  Área: BD | Semestre: 4
+  EMENTA: Terminologia e conceitos fundamentais de Bancos de Dados.
+          Modelagem e projeto de banco de dados: projeto conceitual (modelo
+          entidade-relacionamento) e projeto lógico (modelo relacional).
+          Normalização. Álgebra relacional. Restrições. Sistemas de
+          gerenciamento de bancos de dados (SGBDs). Linguagem SQL (DML, DDL,
+          DCL, DTL e DQL). Noções de bancos de dados não-relacionais.
+
+[18] Inteligência Artificial
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Alg. e ED I + Cálculo I
+  Área: IA | Semestre: 5
+  EMENTA: Agentes inteligentes. Resolução de problemas por meio de busca.
+          Busca informada. Busca competitiva. Aprendizado supervisionado.
+          Avaliação de modelos preditivos. Aprendizado não-supervisionado.
+          Aprendizado por reforço.
+
+[19] Introdução à Engenharia de Software
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Alg. e ED II
+  Área: ENG
+  EMENTA: Introdução às seguintes temáticas da engenharia de software:
+          metodologias de software, gerenciamento de projetos, qualidade de
+          software, processos de software, design de software, desenvolvimento
+          de software e testes de software, evolução e manutenção de software.
+
+[20] Sistemas Operacionais
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Alg. e ED II
+  Área: SI
+  EMENTA: Sistemas Operacionais: conceitos básicos, histórico e estrutura.
+          Gerência de processos: primitivas de comunicação e sincronização,
+          algoritmos e políticas de escalonamento. Gerência de memória:
+          swapping, memória virtual, paginação e segmentação. Princípios de
+          entrada e saída: detecção e recuperação de erros, gerenciamento de
+          dispositivos. Gerência de arquivos: diretórios, sistemas de
+          arquivos, segurança.
+
+[21] Redes de Computadores
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Sistemas Operacionais
+  Área: SI
+  EMENTA: (registrada no PDF como "Química Geral Experimental" — erro tipográfico)
+          Conceitos de Redes de Computadores. Topologias e modelos de
+          referência. Protocolos de enlace de dados. Comutação por pacotes.
+          Roteamento e Interconexão. Protocolo IP. Funções da camada de
+          transporte e os protocolos TCP e UDP. Aplicações TCP/IP.
+          Programação em socket.
+
+[22] Teoria da Computação
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: —
+  Área: PROG
+  EMENTA: Conceitos básicos: alfabetos e linguagens; linguagens regulares;
+          linguagens livres de contexto; linguagens recursivas e linguagens
+          recursivamente enumeráveis. Modelos teóricos de Computação:
+          máquinas de Turing; modelos alternativos à máquina de Turing.
+          Computabilidade e Decidibilidade.
+
+[23] Sistemas Digitais
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: — | Semestre: 1
+  Área: HW
+  EMENTA: Álgebra de Boole. Sistemas de Numeração. Portas Lógicas. Circuitos
+          Combinacionais. Circuitos Sequenciais Síncronos e Assíncronos.
+          Técnicas de Minimização, Análise e Síntese de Circuitos Digitais.
+          Introdução à Família de Circuitos Lógicos. Memórias.
+          Projeto Lógico Digital.
+
+[24] Organização de Computadores
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: Alg. e ED I | Semestre: 2
+  Área: HW
+  EMENTA: Linguagens de montagem e montadores, estrutura de um programa
+          executável, modo kernel e modo usuário de um processador; proteção
+          de memória e hardware de suporte para memória virtual, arquitetura e
+          programação do chipset e dos periféricos, paginação, segmentação,
+          memória virtual, interrupções de hardware e chamadas de sistema.
+
+[25] Arquitetura de Computadores
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: — (profissionalizante)
+  Área: HW
+  EMENTA: Histórico e evolução dos microprocessadores. Linguagens de descrição
+          de hardware. Arquiteturas de unidade de controle. Tipos de instruções
+          e arquiteturas de conjuntos de instruções. Tipos de memória e
+          operações com memória. Entrada e saída mapeada em memória e com
+          instruções especiais. Ciclos de barramento, arbitragem de barramento
+          e DMA. Periféricos, interfaces e controladores. Representação de
+          números inteiros e de ponto flutuante. Pipeline. Memória cache.
+          Execução desordenada e especulativa. Multiprocessamento simétrico.
+          Instruções de suporte ao SO. Taxonomias paralelas.
+
+[26] Microcontroladores
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Sistemas Digitais
+  Área: HW
+  EMENTA: Microcontroladores e Arquitetura: Diagrama em Blocos, Ports, Timers,
+          ADC/DAC, PWM e Watchdog Timer. Microcontroladores e Programação
+          Assembly e Linguagem C/C++. Memórias. Dispositivos de Entrada e
+          Saída. Sensores e Atuadores utilizando Microcontroladores.
+          Tecnologia de Dispositivos Lógicos Programáveis (FPGA).
+
+[27] Sistemas Embarcados
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Microcontroladores
+  Área: HW
+  EMENTA: Conceituação e Arquiteturas de Sistemas Embarcados. Características
+          de Componentes de Hardware de Sistemas Embarcados. Características
+          de Software de Sistemas Embarcados. Ciclo de Desenvolvimento de
+          Sistemas Embarcados. Sistemas Operacionais Embarcados e Sistemas de
+          Tempo Real. Ambientes Integrados de Desenvolvimento.
+
+[28] Interação Humano-Computador
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: — (optativa)
+  Área: SI
+  EMENTA: Introdução à Interação Humano-Computador: histórico, conceitos e
+          aplicações. Qualidade da interação. Abordagens teóricas em IHC.
+          Fatores humanos e tecnológicos. Design de interação e experiência do
+          usuário (UX). Princípios e padrões de design. Acessibilidade digital.
+          Avaliação em IHC. Inovação e tendências.
+
+[29] Cálculo Numérico   [OPTATIVA]
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: —
+  Área: MAT
+  EMENTA: Erro na representação de números reais. Aritmética de ponto flutuante.
+          Resolução de sistemas lineares por métodos diretos e iterativos.
+          Resolução de sistemas não-lineares. Aproximação de curvas.
+          Interpolação e interpolação linear por partes. Integração numérica.
+          Análise de erro. Resolução numérica de equações diferenciais.
+
+[30] Compiladores   [OPTATIVA]
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Teoria da Computação
+  Área: PROG
+  EMENTA: Compiladores e interpretadores. Estrutura de um compilador: front-end
+          e back-end. Compilador simples de uma passagem. Análise léxica.
+          Análise sintática. Escopo e tabelas de símbolos. Verificação de tipos.
+          Análise semântica e construção da árvore de sintaxe abstrata.
+          Introdução às ferramentas para construção de compiladores.
+
+[31] Inteligência Artificial — Aprendizado de Máquina   [OPTATIVA]
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Inteligência Artificial
+  Área: IA
+  EMENTA: Técnicas de aprendizado de máquina e reconhecimento de padrões.
+          Redução de dimensionalidade. Descritores. Classificadores.
+          Técnicas de agrupamento e detecção de outliers.
+
+[32] Banco de Dados II   [OPTATIVA]
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Banco de Dados I
+  Área: BD
+  EMENTA: Armazenamento físico de banco de dados. Indexação. Processamento e
+          otimização de consultas. Processamento de Transações: controle de
+          concorrência e recuperação de falhas. Projeto físico e tuning de
+          bancos de dados. Bancos de dados não relacionais.
+
+[33] Ciência de Dados   [OPTATIVA]
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: —
+  Área: IA
+  EMENTA: Distribuições amostrais de média, proporção e variância. Intervalos
+          de confiança para parâmetros de interesse. Inferência estatística
+          paramétrica. Inferência não paramétrica baseada em reamostragem.
+          Regressão linear simples e múltipla. Algoritmos de classificação.
+
+[34] Gestão de Projetos   [OPTATIVA]
+  CH: 64h | T: 64h | PD: 0h | Créditos: 4 | Pré-req: —
+  Área: ENG
+  EMENTA: Conceituação geral de projeto. Gestão da elaboração e execução de
+          projetos. Elementos básicos dos projetos. O produto do projeto e seu
+          mercado. Estudos técnicos do projeto. Aspectos administrativos,
+          legais, econômicos, técnicos e financeiros. Critérios de análise de
+          viabilidade de projetos.
+
+[35] Redes Neurais   [OPTATIVA]
+  CH: 64h | T: 32h | PD: 32h | Créditos: 4 | Pré-req: Inteligência Artificial
+  Área: IA
+  EMENTA: Aprendizado supervisionado, não-supervisionado, competitivo.
+          Memórias Associativas. Arquiteturas básicas: Perceptron, Adaline,
+          Perceptron Multi-Camadas, Redes de Hopfield. Sistemas de
+          Auto-organização: Rede de Kohonen. Sistemas Fuzzy e Redes Neurais
+          Fuzzy.
+
+SEÇÃO 4 — DISCIPLINAS EXCLUSIVAS DO EC (sem equivalente no CC UNEMAT)
+Relevante para o sistema: pares envolvendo essas disciplinas são candidatos
+a NOT-EQUIVALENT. Inclua no dataset como exemplos negativos.
+
+  - Cálculo III (96h) — séries, EDO, Laplace → sem equivalente direto no CC UNEMAT
+  - Circuitos Elétricos (64h) → engenharia elétrica pura
+  - Circuitos Eletrônicos (64h) → transistores, amplificadores
+  - Sinais e Sistemas (64h) → análise de sistemas lineares contínuos/discretos
+  - Processamento de Sinais (64h) → filtragem digital, FFT
+  - Física I, II, III + Experimentais → sem equivalente no CC UNEMAT
+  - Fenômenos de Transporte (64h) → mecânica dos fluidos, calor, massa
+  - Mecânica dos Sólidos (32h) → análise de tensões
+  - Química Geral + Experimental → sem equivalente no CC UNEMAT
+  - Ciências dos Materiais (32h) → propriedades de materiais
+  - Automação Industrial I e II → robótica industrial, CLP
+  - Introdução aos Sistemas de Controle (64h) → malha fechada, PID
+  - Sistemas de Controle II e III → lugar das raízes, espaço de estados
+  - Modelagem e Controle de Sistemas Automatizados → redes de Petri
+  - Processamento Digital de Imagens (64h) → visão computacional
+
+SEÇÃO 5 — MAPEAMENTO DE ÁREAS (PARA ÁRVORE DE DECISÃO)
+
+ÁREA  | DISCIPLINAS EC UFMT RELEVANTES PARA CC UNEMAT
+------+----------------------------------------------------------
+PROG  | Alg. e ED I, Alg. e ED II, Alg. e ED III,
+      | POO, Projeto e Análise de Algoritmos, Compiladores,
+      | Teoria da Computação
+MAT   | Álgebra Linear, Cálculo I, Cálculo II, Cálculo III,
+      | Probabilidade e Estatística, Cálculo Numérico,
+      | Fundamentos de Matemática Elementar, Matemática Discreta
+BD    | Banco de Dados I, Banco de Dados II
+SI    | Sistemas Operacionais, Redes de Computadores, IHC
+HW    | Sistemas Digitais, Organização de Computadores,
+      | Arquitetura de Computadores, Microcontroladores,
+      | Sistemas Embarcados
+IA    | Inteligência Artificial, Aprendizado de Máquina,
+      | Redes Neurais, Ciência de Dados
+ENG   | Introdução à Engenharia de Software, Gestão de Projetos
+HUM   | Escrita Científica, CTS, Atitude Empreendedora
+
+SEÇÃO 6 — PARÂMETROS INSTITUCIONAIS EC UFMT (PARA ÁRVORE DE DECISÃO)
+
+  - Frequência mínima            : 75% da carga horária
+  - Aprovação direta             : Média Final ≥ 7,0
+  - Aprovação com Prova Final    : ≥ 5,0 (entre nota parcial e prova final)
+  - Crédito padrão               : 1 crédito = 16h teórico (mesmo padrão CC UFMT)
+  - CH padrão disciplina         : 64h (maioria) ou 96h (Cálculo I/II/III)
+  - Estágio Supervisionado       : 160h (OBRIGATÓRIO — diferente do CC UFMT que é opcional)
+  - TCC I + TCC II               : 16h cada (muito menor que UNEMAT 60h cada)
+  - Atividades Complementares    : 160h obrigatórias
+  - Extensão (AEC)               : 384h obrigatórias
+
+  ATENÇÃO: 1 crédito EC UFMT = 16h (igual CC UFMT). 1 crédito UNEMAT = 15h.
+  Comparação de CH é mais relevante que comparação de créditos entre cursos.
+
+SEÇÃO 7 — ANÁLISE COMPARATIVA EC UFMT × CC UNEMAT (PARA O DATASET)
+
+7.1 PARES COM ALTA PROBABILIDADE DE EQUIVALÊNCIA (candidatos ao dataset positivo)
+
+  EC UFMT (CH)                         | CC UNEMAT (CH)
+  -------------------------------------+------------------------------------------
+  Alg. e ED I (64h)                    | Alg. e Lab. Prog. I (60h) — similar
+  Alg. e ED II (64h)                   | Alg. e Lab. Prog. II (60h) — similar
+  Alg. e ED III (64h)                  | Estrutura de Dados I + II (2×60h) — similar
+  Programação Orientada a Objetos(64h) | Programação Orientada a Objetos (60h) — quase idêntica
+  Projeto e Análise de Algoritmos(64h) | Análise de Algoritmos (60h) — similar
+  Cálculo I (96h)                      | Cálculo Diferencial e Integral I (60h) — similar
+  Cálculo II (96h)                     | Cálculo Diferencial e Integral II (60h) — parcial*
+  Álgebra Linear (64h)                 | Álgebra Linear (60h) — similar
+  Probabilidade e Estatística (64h)    | Estatística I (60h) — similar
+  Matemática Discreta (64h)            | Matemática Discreta (60h) — similar
+  Cálculo Numérico (64h)               | Cálculo Numérico (60h) — similar
+  Banco de Dados I (64h)               | Introdução a Banco de Dados (60h) — similar
+  Banco de Dados II (64h)              | Laboratório de Banco de Dados (60h) — similar
+  Sistemas Operacionais (64h)          | Sistemas Operacionais (60h) — similar
+  Redes de Computadores (64h)          | Introdução à Rede de Computadores (60h) — similar
+  Teoria da Computação (64h)           | Teoria da Computação (60h) — similar
+  Inteligência Artificial (64h)        | Inteligência Computacional (60h) — similar
+  Sistemas Digitais (64h)              | Sistemas Digitais (60h) — similar
+  IHC (64h)                            | Interação Homem e Computador (60h) — similar
+  Introdução à Eng. de Software (64h)  | Engenharia de Software I (60h) — similar
+  Escrita Científica (64h)             | Metodologia de Pesquisa Científica (60h) — parcial*
+
+  (*) Parcial: CH de origem maior mas escopo diferente no conteúdo específico.
+
+7.2 PARES COM BAIXA PROBABILIDADE DE EQUIVALÊNCIA (candidatos ao dataset negativo)
+
+  EC UFMT                              | CC UNEMAT (tentativa de equiv.)
+  -------------------------------------+------------------------------------------
+  Cálculo III (96h)                    | Cálculo Diferencial e Integral II (60h)
+    → EC Cálculo III = séries + EDO + Laplace; CC Cálculo II = funções de várias
+      variáveis. Conteúdos completamente diferentes.
+  Organização de Computadores (64h)    | Arquitetura e Org. de Computadores (60h)
+    → EC foca em linguagem de montagem, SO e chipset; CC abrange RISC/CISC, pipeline.
+      Sobreposição parcial, não total.
+  Arquitetura de Computadores (64h)    | Arquitetura e Org. de Computadores (60h)
+    → EC EC mais detalhada (Laplace, DMA, multiprocessamento). Sobreposição alta
+      mas EC inclui conteúdo de Org. de Computadores UNEMAT + extras.
+  Ciência, Tecnologia e Sociedade (32h)| Metodologia de Pesquisa Científica (60h)
+    → Conteúdos distintos (CTS vs. pesquisa científica). Mesma área HUM mas
+      ementas sem sobreposição relevante.
+
+7.3 INFERÊNCIAS PARA O THRESHOLD DO SISTEMA
+
+  a) EC UFMT usa 64h para maioria e 96h para Cálculo. CC UNEMAT usa 60h para tudo.
+     Razão CH típica: 64/60 = 1.07 → sempre favorável ao aproveitamento.
+
+  b) EC e CC são cursos distintos (Engenharia vs. Bacharelado). Para o sistema:
+     o campo "curso_origem" deve ser armazenado; a área e ementa são os
+     determinantes, não o nome do curso.
+
+  c) O Cálculo III do EC (séries + EDO) não equivale ao Cálculo II do CC UNEMAT
+     (multivariável). Esse é um caso importante para o NLP distinguir: os títulos
+     são parecidos mas as ementas são substancialmente diferentes.
+
+SEÇÃO 8 — CABEÇALHO CSV PARA DISCIPLINAS EC UFMT
+
+Usar o mesmo cabeçalho do PPC UFMT CC e UNEMAT:
+
+id_disc, nome_disciplina, instituicao, curso, semestre, ch_total, ch_teorica,
+ch_pratica, ch_ead, creditos, pre_requisito, area_conhecimento, nucleo,
+ementa_raw, ementa_normalizada, fonte_ppc, ano_ppc
+
+Campos específicos EC UFMT:
+  - instituicao : "UFMT"
+  - curso       : "Engenharia de Computação"   ← diferente de "Ciência da Computação"
+  - nucleo      : "basico", "especifico", "profissionalizante", "optativa"
+  - ano_ppc     : 2026

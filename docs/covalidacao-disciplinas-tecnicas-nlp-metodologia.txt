@@ -1,0 +1,145 @@
+Resumo Executivo
+
+A análise de ementas acadêmicas exige lidar com textos estruturados (título, objetivos, conteúdo programático, bibliografia, créditos, etc.) que variam amplamente em formato e estilo entre instituições. O processo manual é lento e sujeito a erros humanos; sistemas baseados em IA/PLN podem acelerar a equivalência curricular comparando semântica e léxico das ementas【10†L72-L80】【39†L1-L4】. Soluções recomendadas incluem desde técnicas clássicas (bag-of-words, TF-IDF) até modelos de linguagem contextualizados (BERT, SBERT) e mecanismos de busca vetorial (Faiss, Elasticsearch). Um pipeline típico envolve pré-processamento (limpeza, tokenização, normalização), extração de features (TF-IDF ou embeddings), indexação (índice invertido ou vetorial) e busca de similaridade (cosseno, dot-product)【15†L25-L33】【23†L98-L104】. Métricas padrão (similaridade de cosseno, BLEU/ROUGE para overlap textual, BERTScore semântico, F1/AUC para classificação) servem para avaliar resultados. Há trade-offs claros: TF-IDF é rápido e barato porém captura pouco de semântica, enquanto BERT/SBERT obtêm melhor precisão semântica às custas de maior latência e custo computacional【15†L81-L90】【26†L119-L127】.
+
+Recomendações práticas incluem uso de bibliotecas consolidadas (scikit-learn para vetorização e ML clássica; spaCy para pré-processamento linguístico; Hugging Face/Sentence-Transformers para embeddings; Faiss/Annoy ou ElasticSearch/OpenSearch para busca vetorial) e pipelines híbridos. Propomos três abordagens candidatas: (i) TF-IDF + busca lexical (baixo esforço, semântica limitada); (ii) FastText/SBERT multilingue + busca vetorial (equilíbrio semântica/desempenho); (iii) SBERT fine-tunado + feedback iterativo (alta acurácia, alto custo). A estratégia de validação envolve conjunto de ementas já equivalentes para medir precisão/recall ou métricas de ranking (ex.: recall@k). O roadmap prevê cenários Mínimo (implementação simples em ~3 meses), Médio (pipeline híbrido em 5–6 meses) e Ideal (fine-tuning e ciclos de feedback em ~8–12 meses), conforme detalhado nas recomendações finais.
+
+1. Problema e Requisitos das Ementas
+
+Contexto. Ementas de disciplinas (aka programas acadêmicos) normalmente contêm campos como título, descrição do conteúdo, objetivos, bibliografia, carga horária, entre outros. Esses campos podem ser semi-estruturados e variar muito de instituição para instituição (por exemplo, algumas usam listas, outras parágrafos, há abreviações, formatações distintas etc.). Em geral, tratam-se de textos curtos a médios em linguagem natural. O idioma predominante no Brasil é o português, mas, em universidades internacionais, pode haver ementas em inglês ou outras línguas. Suposições: Não há volume de dados especificado (pode variar de poucas centenas a milhares de registros), nem restrições fixas de infraestrutura. Trataremos o idioma como variável (cenário monolíngue PT vs. multilíngue) e o volume de dados como parâmetro nos cenários.
+
+Desafio. O objetivo do módulo de comparação é identificar equivalências ou similaridades semânticas entre ementas (ex.: reconhecer que “Fundamentos de Programação” em uma IES equivale a “Programação Básica” em outra). Como apontado por Silva et al. (2025), “a equivalência curricular entre disciplinas é um desafio” pois a análise manual é demorada e inconsistente【10†L72-L80】. O sistema precisa sugerir pares de ementas equivalentes ou similares de forma automática, reduzindo semanas de trabalho para segundos de resposta【39†L1-L4】.
+
+Requisitos típicos de ementas:
+- Campos relevantes: título (frequentemente curto), ementa descrição (texto corrido ou marcadores), objetivos, pré-requisitos, bibliografia, créditos/hora.
+- Variação de formato: texto livre, listas, tabelas. Possibilidade de termos técnicos e siglas.
+- Idiomas: foco em português (pt-BR), mas considerar opções multilíngues se corpora internacionais. Modelos multilingues (p. ex. mBERT, XLM-R) suportam PT/EN.
+- Dados sensíveis: ementas contêm poucas informações pessoais (apenas nomes de autores nas referências, mas geralmente público). Portanto, privacidade é baixa, o foco é semântica textual.
+
+2. Técnicas e Algoritmos de NLP
+
+Bag-of-Words e TF-IDF. Técnicas clássicas transformam texto em vetores esparsos de contagem. O Bag-of-Words (BoW) conta ocorrências de termos ignorando ordem; o TF-IDF pondera cada termo pela frequência inversa no corpus, reduzindo peso de palavras comuns【15†L81-L90】. Essas abordagens são simples e eficientes, usadas como baseline em muitas aplicações de similaridade textual. Limitações: falham em capturar contexto ou sinônimos (p. ex., “rede neural” e “deep learning” são irreconhecíveis como similares em BoW).
+
+Embeddings estáticos (Word2Vec, FastText). Modelos como Word2Vec (Mikolov et al.) treinam vetores densos por palavra a partir de coocorrências. FastText (Facebook) estende isso usando n-gramas de caracteres, tornando-o robusto a palavras morfológicas ou não vistas【37†L40-L48】. FastText é útil para português morfologicamente rico: fragmenta palavras em subpalavras para que “amigo” e “amigos” compartilhem substrings. Para ementas, esses vetores permitem agregação (média/vetorizador ponderado por TF-IDF) que retém alguma semântica dos termos【37†L40-L48】. Vantagem: baixo custo inferência, pode ser multilingue (há modelos em PT) e fácil de treinar ou usar pré-treinado. Desvantagem: perde contexto (uma palavra tem um vetor fixo) e ainda depende de boa tokenização de termos-chave.
+
+Embeddings contextualizados (BERT, mBERT, etc.). Modelos Transformer (BERT, RoBERTa, mBERT, XLM-RoBERTa) produzem embeddings que variam com o contexto. Por exemplo, o português “BERTimbau” (Souza et al. 2020) alcança SOTA em várias tarefas em PT【29†L62-L65】. Esses modelos, ao gerar vetores de sentenças (via pooling), capturam relações semânticas sutis. Versões multilingues (mBERT) suportam vários idiomas, mas tendem a ter desempenho inferior a modelos monolingues dedicados【26†L109-L117】. O Sentence-BERT (SBERT) adapta BERT para criar embeddins de sentença eficientes, sendo “desenhado para gerar embeddings de sentenças significativos para similaridade semântica, clustering ou recuperação”【26†L87-L92】. Há variantes SBERT em português (ex. Legal-BERTimbau treinado em sentenças jurídicas【29†L62-L65】). Modelos SBERT facilitam cálculo de similaridade (cosseno) diretamente entre sentenças/ementas.
+
+Comparação de técnicas:
+
+() Exemplos e fontes: A literatura destaca que embeddings baseados em BERT fine-tunados em tarefas de NLI ou STS (e.g. bert-base-nli-mean-tokens) superam Word2Vec em STS benchmarks【26†L119-L127】. Contudo, “Modelos menores como paraphrase-MiniLM-L6-v2 sacrifica precisão por velocidade” (≈5x mais rápido, 75% menos memória)【26†L119-L127】, sendo interessante para cenários com restrições de latência.
+
+3. Arquiteturas e Pipelines Recomendadas
+
+Um pipeline típico de comparação de ementas deve incluir: (a) Pré-processamento do texto, (b) extração de features, (c) indexação/armazenamento, e (d) busca/avaliação de similaridade.
+
+- (a) Pré-processamento: limpeza (remoção de HTML, símbolos desnecessários), normalização (minusculização, remoção de acentos se desejado para unificação), tokenização (usando spaCy ou NLTK), remoção de stopwords e talvez lematização/stemming. Esse passo melhora qualidade dos vetores e reduz ruído. Para português, spaCy oferece bom suporte à tokenização e lematização【29†L62-L65】.
+
+- (b) Extração de Features: com o texto pré-processado, converte-se em vetores:
+- TF-IDF: usar TfidfVectorizer do scikit-learn para obter vetores esparsos de dimensão igual ao vocabulário.
+- Embeddings: para Word2Vec/FastText, pode-se usar vetores pré-treinados (ex.: repositórios de embeddings em português【27†L0-L2】) e agregar palavras de cada ementa (por média ou soma ponderada por TF-IDF). Para BERT/SBERT, usar modelos HuggingFace (sentence-transformers) para codificar cada ementa/ sentença em vetor denso. Por exemplo, o SBERT stjiris/bert-large-portuguese-cased-legal-mlm-sts-v1.0 foi criado justamente para similaridade de sentenças em PT【29†L62-L65】. Vetores resultantes (tipicamente dimensão 768–1024) representam semanticamente cada ementa completa ou blocos de texto.
+
+- (c) Indexação: dependendo da abordagem:
+- Indexação vetorial: armazene os vetores em uma estrutura eficiente de busca por similaridade (ex.: FAISS, Annoy, Milvus). Por exemplo, o Facebook FAISS permite buscas rápidas de vizinhos mais próximos em milhões de vetores.
+- Elasticsearch/OpenSearch: integra indexação de texto tradicional (para consulta de palavras-chave) e, via plugins, indexação de vetores de embedding【21†L551-L560】【34†L1461-L1464】. Documentos (ementas) são indexados com campos de texto e, opcionalmente, um campo vetorial. Pode-se configurar um pipeline de ingestão que utiliza um modelo de embedding no momento do index (e.g. usando processador de textembedding do OpenSearch【34†L1461-L1464】).
+
+- (d) Busca semântica / similaridade: Para uma dada ementa de consulta, calcula-se seu vetor e busca no índice:
+- Busca lexical: combina palavras-chave ou TF-IDF clásico (BM25) para encontrar documentos que compartilham termos.
+- Busca vetorial: calcula similaridade (cosseno ou dot-product) entre o vetor da consulta e os vetores indexados, retornando ementas semanticamente próximas【23†L98-L104】. Pode usar Faiss (similaridade L2 ou cosseno) ou o recurso de “vector search” do Elasticsearch/OpenSearch.
+- Em aplicações híbridas, primeiro filtra por algum critério (p.ex. créditos, departamento), depois ordena por similaridade vetorial.
+
+- (e) Classificação/Clustering: Para aperfeiçoar, modelos de ML podem classificar automaticamente se uma ementa é equivalente a outra (aprendizado supervisionado). Alternativamente, técnicas de clustering (p.ex. K-means) podem agrupar ementas por tema, auxiliando visualização de agrupamentos de disciplinas similares. Esses passos usam o mesmo vetor de features (p.ex. embeddings) como entrada.
+
+!Pipeline de processamento de ementas e geração de similaridade
+Figura: Pipeline recomendado. Documentos de ementas passam por pré-processamento (remoção de ruído, normalização), extração de features (TF-IDF ou embeddings), indexação (índice vetorial ou texto) e finalmente consultas de similaridade retornam ementas semelhantes (busca semântica ou lexical).
+
+4. Métricas de Similaridade e Avaliação
+
+- Similaridade Vetorial: O mais comum é medir similaridade de cosseno entre vetores de ementas【15†L25-L33】, que varia de -1 a 1 e é robusto em espaços de alta dimensão. Também pode-se usar distância euclidiana (L2) especialmente em embeddings normalizados. Outras métricas como Jaccard (sobreposição de termos) são mais simples, mas menos informativas semanticamente.
+
+- Métricas de Avaliação de Texto: Para avaliar sobreposição lexical (útil se estiver comparando textos semelhantes com pequenas diferenças), usam-se BLEU, ROUGE e METEOR – métricas padrão em tradução/PNL de sequência que calculam correspondência de n-gramas entre textos de referência【13†L90-L98】. Embora essas métricas não captem semântica profunda, podem indicar quão próxima lexicalmente uma ementa está de outra. Para semântica mais avançada, BERTScore compara embeddings de cada palavra (contextual) usando BERT, dando um score de similaridade contextual.
+
+- Avaliação de Tarefas: Se for tarefa de classificação (“equivalente” vs “não equivalente”), utilizam-se precisão, recall, F1 e AUC (ROC) tradicionais. Se for tarefa de ranking (dada ementa, retornar top-K equivalentes), métricas como Recall@K, Mean Average Precision (mAP) e nDCG são apropriadas. Também são úteis análises qualitativas com especialistas: por exemplo, verificar a proporção de sugestões aceitas pelos usuários.
+
+As métricas escolhidas devem refletir o uso final: e.g. se o sistema sugere pares de equivalência, F1-score em um conjunto anotado de pares verdadeiros (ground truth) é crucial; se devolve lista ordenada, recall@k e precisão no top-10 medem utilidade prática.
+
+5. Trade-offs
+
+Ao escolher abordagem há compromissos entre vários fatores:
+
+- Acurácia vs Complexidade: Modelos simples (TF-IDF, FastText) são rápidos e requerem pouco dado, porém podem falhar em casos de sinônimos/paráfrases. Modelos profundos (BERT/SBERT) entendem contexto, melhorando precisão de detecção de similaridade, mas consomem muito mais recursos. Conforme Zilliz (2023), modelos SBERT grandes alcançam STS≈86–87, enquanto MiniLM lite≈84, mas MiniLM é ~5x mais veloz e usa ~75% menos memória【26†L119-L127】.
+
+- Latência/Custo Computacional: Sistemas baseados em TF-IDF e busca invertida têm latência baixa e implementações maduras (Elasticsearch). Buscas vetoriais com grandes modelos exigem GPUs ou máquinas robustas para produzir embeddings em tempo real. Indexação de vetores (e.g. Faiss) acelera consultas, mas a construção inicial do índice (e eventuais atualizações) também tem custo. Deve-se avaliar o trade-off entre custo de hardware e ganho de precisão.
+
+- Dados e Anotação: Para métodos supervisionados (p. ex. treinar classificador que recebe duas ementas e prediz “equivalentes”), é preciso um conjunto anotado de pares equivalentes/não-equivalentes, o que demanda esforço manual (fórum de especialistas ou crowdsourcing). Abordagens não supervisionadas (só vetores e threshold) não precisam de anotações, mas calibrar limiares pode ser subjetivo.
+
+- Escalabilidade: Com poucos ementas, métodos exaustivos (comparar todos vs. todos) são viáveis. Em escala grande (10^4–10^6 documentos), torna-se necessária indexação (faiss, ANN) e arquitetura distribuída (OpenSearch). A performance deve ser testada conforme o volume esperado.
+
+- Privacidade/Dados Sensíveis: Ementas acadêmicas são majoritariamente públicas e não contêm informações pessoais sensíveis, minimizando questões de privacidade. Porém, se o sistema fosse aplicado em contextos administrativos (e.g. equivalência de dados estudantis confidenciais), seria preciso criptografia ou configurações on-premise. Neste caso, assumimos dados públicos – portanto, foco em privacidade é baixo.
+
+6. Bibliotecas e Ferramentas Práticas
+
+- scikit-learn: Biblioteca Python de ML que oferece CountVectorizer e TfidfVectorizer prontos, além de vários classificadores (SVM, Random Forest) e clusterizadores (KMeans) que podem ser usados nas features de texto. Bom para prototipagem rápida de baselines textuais.
+
+- spaCy: Framework de NLP que suporta tokenização, lematização e POS tagging em português. Facilita pipeline de pré-processamento. Oferece também vetores estáticos e recursos para similarity (e.g. doc.similarity).
+
+- HuggingFace Transformers / Sentence-Transformers: Provê ampla gama de modelos pré-treinados (BERTimbau, XLM-R, RoBERTa) e uma API de alto nível para gerar embeddings de sentenças. Por exemplo, com Sentence-Transformers é fácil carregar um SBERT específico em PT e codificar sentenças em vetores【29†L62-L65】.
+
+- Faiss (Facebook AI): Biblioteca C++/Python para busca de vetores de alta dimensão. Suporta índices exatos e aproximados (IVF, HNSW) e acelera busca de “k-vizinhos” em grande escala. Ideal para sistemas com muitos vetores de ementas.
+
+- Annoy (Spotify): Biblioteca para vizinhança aproximada em memória. Menos otimizada que Faiss, mas fácil de usar. Útil se não precisar de GPU e para cenários de tamanho médio (até alguns milhões).
+
+- Elasticsearch / OpenSearch: Ferramentas de busca distribuída que combinam pesquisa textual (BM25, full-text) com vetores de embeddings em versões recentes. Elas permitem criar pipelines de ingestão que geram embeddings (via plugins ou APIs) e armazenam vetores em índices【21†L551-L560】【34†L1461-L1464】. Por exemplo, o Elastic demonstra como importar um modelo HuggingFace (msmarco-MiniLM) para buscar semanticamente【21†L551-L560】.
+
+- Outros: Dependendo da stack, bibliotecas adicionais como Gensim (Word2Vec/FastText), PyTorch/TensorFlow (customização avançada de modelos), ou ferramentas de RAG e LLM podem ser consideradas, mas foco aqui são casos mais diretos.
+
+7. Abordagens Candidatas
+
+Com base nos trade-offs, recomendamos explorar duas a três estratégias paralelas:
+
+1. Abordagem 1 – Baseline TF-IDF: Cria vetores TF-IDF para ementas completas (ou campos selecionados) e usa similaridade de cosseno em um índice invertido (p.ex. Elasticsearch). Essa solução exige pouca anotação (bastam as ementas) e esforço de implementação baixo. É rápida e interpretável (baseada em termos em comum). Dados necessários: apenas corpus bruto de ementas. Esforço: ~1–2 desenvolvedores por ~2–3 semanas para protótipo e fine-tuning de parâmetros (pesos de campo, stopwords). Riscos: baixa eficácia com sinônimos ou formulações distintas. Requer que textos tenham vocabulários bem alinhados. Serve como linha de base de produtividade.
+
+2. Abordagem 2 – Embeddings estáticos/SBERT multilingue: Usa FastText (ou SBERT multilingue) para mapear ementas a vetores semânticos, buscando vizinhos próximos via Faiss. Exemplo: modelo SBERT multilíngue (distiluse-base-multilingual) ou BERTimbau para PT. Dados necessários: corpus de ementas para criar índices; possível pequeno conjunto de validação para calibrar limiares. Esforço: médio. Configuração de pipeline de geração de embeddings e indexação (2-4 semanas), seguido por testes comparativos (sim vs nao) e eventuais ajustes de modelo e parâmetros. Riscos: custo computacional (geração de embeddings). Dependência de qualidade do modelo pré-treinado: sem fine-tune específico, pode ter falhas em termos técnicos de nicho. Mas tende a superar TF-IDF em semântica superficial.
+
+3. Abordagem 3 – SBERT fine-tunado + feedback: Treina ou ajusta um modelo SBERT especificamente em um subconjunto anotado de ementas equivalentes (por exemplo, pares de ementas já reconhecidos como equivalentes por especialistas). Em paralelo, o sistema pode usar learning to rank ou reforço com feedback do usuário final. Dados necessários: conjunto de pares (ou tripletas) anotados de ementas (requer colaboração de especialistas). Esforço: alto. Fine-tuning de modelo (p.ex. SBERT português) leva semanas, além de tempo para coletar/limpar dados anotados. Riscos: Sobretudo se os dados anotados forem escassos ou enviesados. Custo de treinamento elevado (GPU). Porém, entrega precisão semântica ótima para domínio específico.
+
+8. Plano de Validação e Métricas de Aceitação
+
+A validação deve avaliar se o módulo atende aos requisitos de precisão e eficiência. Recomenda-se:
+
+- Dados de teste: Montar um conjunto de ementas “ground truth” com pares etiquetados (equivalentes ou não) por peritos. Esse conjunto separado servirá para medir métricas. Se forem fornecidos requisitos quantitativos, ex.: atingir ≥80% de F1. Caso não haja metas predefinidas, sugerir metas baseadas em estudos similares ou em iterações com usuários.
+
+- Métricas: Para cada abordagem, calcule F1, precisão e recall da detecção de equivalência (no conjunto de pares). Para busca/ranking, calcule Recall@K (porcentagem de equivalências verdadeiras nos top-K sugeridos), MAP ou MRR. Monitorar a evolução de métricas como AUC para variar limiares de similaridade.
+
+- Teste com usuários: Além dos testes automáticos, realizar validação qualitativa com usuários finais (ou revisores acadêmicos), solicitando que avaliem sugestões de equivalência (aceitar/rejeitar). O feedback pode ser usado como métricas de aceitação (p.ex., “>70% de sugestões úteis”) e também realimentar o sistema.
+
+- Critérios de aceitação: Definir thresholds que indiquem sucesso: p.ex., nível aceitável de precisão (percentual de sugestões corretas) e cobertura* (capacidade de encontrar todas as equivalências relevantes). Essas metas devem ser acordadas com stakeholders. Caso haja comparativos com método anterior (manual ou heurístico), esperar ganho claro em tempo/precisão.
+
+9. Recomendações Finais e Roadmap de Implementação
+
+Cenários (Mínimo, Médio, Ideal): Dado o escopo indefinido de recursos, propomos três cenários hipotéticos:
+
+- Cenário Mínimo: Foco em prover funcionalidade básica rapidamente. Implementar pipeline de pré-processamento e TF-IDF + Elasticsearch. Cronograma ~3 meses com 1–2 desenvolvedores. Meta: protótipo operacional que retorna ementas similares por palavras-chave e similaridade de cosseno.
+
+- Cenário Médio: Pipeline híbrido. Além de TF-IDF, incorpora embeddings pré-treinados (p.ex. SBERT multilíngue) e busca vetorial (Faiss ou ES vetor). Inclui validação de métricas, mas sem fine-tune extensivo. Cronograma ~5–6 meses, equipe de 2–3 devs. Requer máquina com GPU para geração de embeddings.
+
+- Cenário Ideal: Desenvolvimento completo. Inclui coleta/anotação de dados de equivalência, fine-tuning de SBERT em domínio de ementas, feedback loop com usuários. Cronograma ~8–12 meses, equipe de 3–4 devs+analistas. Possível uso de soluções em nuvem para escalar.
+
+A tabela abaixo resume o roadmap com milestones em cada cenário.
+
+Milestones Chave:
+- Levantamento de requisitos e dados (mapeamento inicial de formatos de ementas, idiomas e volume).
+- Desenvolvimento do protótipo (TF-IDF e, subsequentemente, pipeline de embeddings).
+- Validação intermediária (cálculo de métricas, revisão com especialistas).
+- Implementação em produção_ (deployment do serviço, integração com base de dados institucional).
+
+Recomendações Práticas:
+1. Iniciar pelo simples: validar conceitos com TF-IDF e similaridade de cosseno antes de investir em modelos profundos.
+2. Gradual upgrades: após baseline, adicionar embeddings estáticos (FastText) e medir ganho; só então partir para BERT/SBERT.
+3. Modularidade: projetar pipeline em etapas desacopladas (pluggable), facilitando trocar componentes (por ex. vetor de embedding diferente).
+4. Recursos computacionais: prever GPU para cálculo de embeddings de BERT. Para indexação, avalie memória/CPU para FAISS e/ou cluster Elasticsearch.
+5. Documentação e testes: produzir conjunto de casos de teste representativos (e.g. ementas típicas de cursos de computação vs. humanas) e avaliar cada versão.
+6. Avaliação contínua: incorporar métricas no CI/CD, monitorar precisão em produção.
+
+Em resumo, sugerimos um desenvolvimento iterativo: começar por abordagens rápidas e de baixo custo (TF-IDF), e expandir progressivamente para métodos avançados (embeddings e ML) conforme obtenção de resultados e feedback. Todas as escolhas devem ser revisadas contra os requisitos (especialmente precisão esperada e restrições de prazo), balanceando acurácia com custo/tempo de desenvolvimento.
+
+Fontes: Além do presente levantamento, recomenda-se consultar literatura de PLN e exemplos práticos de busca semântica (p.ex. documentação do Elastic/OpenSearch【21†L551-L560】【34†L1461-L1464】) e trabalhos acadêmicos recentes de equivalência curricular【10†L72-L80】【39†L1-L4】 para aprimorar a abordagem.

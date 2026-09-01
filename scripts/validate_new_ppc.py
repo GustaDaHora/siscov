@@ -57,12 +57,18 @@ def parse_ucb_ppc(filepath):
 
 def main():
     print("1. Fazendo parse do arquivo UCB...")
-    ucb_courses = parse_ucb_ppc("data/processed/PPCs/PPC_Ciencia_da_Computacao_UCB_Resumo.txt")
+    ucb_path = "data/interim/PPCs/PPC_Ciencia_da_Computacao_UCB_Resumo.txt"
+    if not os.path.exists(ucb_path):
+        ucb_path = "../data/interim/PPCs/PPC_Ciencia_da_Computacao_UCB_Resumo.txt"
+    ucb_courses = parse_ucb_ppc(ucb_path)
     print(f"Foram encontradas {len(ucb_courses)} disciplinas na UCB.")
 
     print("2. Carregando catálogo de destinos (UNEMAT)...")
     # Usa o CSV já gerado para pegar as disciplinas de destino únicas
-    df_pares = pd.read_csv('dataset_pares.csv')
+    csv_path = "data/processed/dataset_pares.csv"
+    if not os.path.exists(csv_path):
+        csv_path = "../data/processed/dataset_pares.csv"
+    df_pares = pd.read_csv(csv_path)
     df_dest = df_pares[df_pares['ies_destino'] == 'UNEMAT'].drop_duplicates('disciplina_destino')
     dest_courses = df_dest.to_dict('records')
     print(f"Foram encontradas {len(dest_courses)} disciplinas destino únicas da UNEMAT.")

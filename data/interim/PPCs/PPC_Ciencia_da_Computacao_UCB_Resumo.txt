@@ -1,0 +1,395 @@
+RESUMO ESTRUTURADO — PPC CIÊNCIA DA COMPUTAÇÃO (UCB)
+Produzido para uso no projeto ProvaIA / Covalidação de Disciplinas
+Fonte: PPC_Ciencia_da_Computacao_UCB.pdf (vigência 2023, campus Águas Claras – Brasília/DF)
+
+NOTA: O PPC da UCB não detalha por disciplina a separação CH_Teórica / CH_Prática / CH_EaD,
+nem lista créditos individuais ou pré-requisitos no ementário. Esses campos são marcados N/D.
+
+
+SEÇÃO 1 — IDENTIFICAÇÃO DO CURSO
+
+Instituição         : Universidade Católica de Brasília (UCB)
+Curso               : Bacharelado em Ciência da Computação
+Unidade acadêmica   : GPTA (Grupo de Pesquisa em Tecnologia Aplicada)
+Campus              : Águas Claras, Brasília – DF
+Código do Currículo : GPE02B02T – Ciência da Computação 02 1º/2023 M/N Seriado
+Modalidade          : Presencial (Matutino / Noturno)
+Carga horária total : 3.180 horas  (CH Básica: 2.920h | CH Optativa mínima: 60h | Ativ. Compl.: 200h)
+Integralização      : 4 anos (8 semestres)
+Vagas autorizadas   : 90 vagas anuais
+Regime              : Seriado
+Implementação PPC   : 2023
+
+
+SEÇÃO 3 — DATASET DE DISCIPLINAS
+Formato de cada registro:
+  NOME | SEMESTRE | CH_TOTAL | CH_T | CH_PD | CH_EaD | CRÉDITOS | PRÉ-REQUISITO | ÁREA
+  EMENTA (texto completo para NLP)
+
+
+--------------------------------------------------------------------------------
+1º SEMESTRE
+--------------------------------------------------------------------------------
+
+[1] COMPUTAÇÃO E SOCIEDADE
+  Semestre    : 1º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Computação e Sociedade / IHC
+  EMENTA      : Primórdios da computação. Evolução e futuro da tecnologia da informação, seus impactos no indivíduo e na sociedade. Informatização, acesso, segurança, privacidade, direito de propriedade. Mercado, políticas e aspectos legais da tecnologia da informação.
+
+[2] DESENVOLVIMENTO FRONT- END
+  Semestre    : 1º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Algoritmos e Programação
+  EMENTA      : Introdução ao desenvolvimento para web com a implementação de páginas estáticas HTML e estilização utilizando CSS. Responsividade, usabilidade e acessibilidade. Evolução da Internet e do processo de desenvolvimento web e suas tecnologias. Frameworks front-end. Introdução a versionamento de software.
+
+[3] INTERAÇÃO HUMANO COMPUTADOR
+  Semestre    : 1º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Computação e Sociedade / IHC
+  EMENTA      : Fundamentos da interação humano computador. Construção de uma interface gráfica simples. Aspectos de interação homem-máquina para sistemas multimídia. Usabilidade de Software baseada na ISO 9241. Design e projeto de interface focada na experiência do usuário.
+
+[4] EXTENSÃO - CIÊNCIA, COMUNICAÇÃO E SUSTENTABILIDADE
+  Semestre    : 1º
+  CH_Total    : 120h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Extensão Universitária
+  EMENTA      : Ciência e fundamentos do conhecimento científico. Método científico. Investigação científica baseada em evidências. Etapas de elaboração da pesquisa científica. Estudo das práticas de Comunicação, narrativas e oralidade. Aprendizagem baseada em experimentação e os conceitos de aprendizagem criativa. Cultura Maker e Design Thinking. Extensão Universitária e Intervenção Sociocultural a partir dos Objetivos do Desenvolvimento Sustentável.
+
+[5] SERVIÇOS COMPUTACIONAIS EM NUVEM
+  Semestre    : 1º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Fundamentos de Computação
+  EMENTA      : Evolução tecnológica e paradigmas que permitiram cloud computing; Fundamentos de virtualização de servidores; Fundamentos de computação em nuvem; Tipos de Nuvens; IaaS; PaaS; SaaS; Aplicabilidade, desenvolvimento e armazenamento em nuvem; Vantagens e Desafios.
+
+
+--------------------------------------------------------------------------------
+2º SEMESTRE
+--------------------------------------------------------------------------------
+
+[6] ALGORITMOS E PROGRAMAÇÃO ESTRUTURADA
+  Semestre    : 2º
+  CH_Total    : 160h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Algoritmos e Programação
+  EMENTA      : Lógica de programação e algoritmos, sintaxe e semântica de uma linguagem de alto nível. Aplicação de estrutura de dados fundamentais: declarações e tipos, vetores, matrizes, registros, strings e processamento de strings e Ponteiros. Representação dos dados na memória: Alocação estática e Alocação Dinâmica. Mecanismos de Abstração: Procedimentos, funções e iterações como mecanismos de abstração. Mecanismos de parametrização utilizando referência e valor. Manipulação de dados em arquivos sequenciais (texto e binário). Versionamento de software.
+
+[7] ENGENHARIA DE SOFTWARE
+  Semestre    : 2º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Engenharia de Software
+  EMENTA      : Introdução a Engenharia de Software. Importância da Engenharia de Software para o Desenvolvimento de Softwares. Modelos de Ciclo de Vida e de Processos de Software. Definição das Fases de um Processo e das Atividades de Apoio do Processo de Software. Processo Unificado. Metodologias Ágeis. Gestão da Configuração de Software.
+
+[8] MATEMÁTICA DISCRETA
+  Semestre    : 2º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Matemática
+  EMENTA      : Introdução à Teoria de Conjuntos: definições de conjuntos, operações sobre conjuntos, cardinalidade de conjuntos. Funções: conceitos básicos, composição, funções recursivas. Sequências, somatórios e produtórios. Números inteiros. Análise combinatória. Funções geratrizes. Técnicas de prova. Indução e Recursão. Relações em conjuntos. Noções de Grafos.
+
+[9] RELAÇÃO: PRINCÍPIOS E VALORES
+  Semestre    : 2º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Formação Geral (PPV/UCB)
+  EMENTA      : Programa Propósito de Vida (Inspirações). Projeto de vida. Relacionamento do eu, outro, planeta e transcendente. História de vida. Fundamentos da ética. Felicidade. Espiritualidade Existencial. Consciência da Educação Superior. Competências acadêmicas. Habilidades educacionais.
+
+[10] SISTEMAS COMPUTACIONAIS
+  Semestre    : 2º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Infraestrutura / Hardware
+  EMENTA      : Tecnologias da Informação e Comunicação no Ambiente Organizacional. Classificação dos Sistemas Computacionais. Tecnologias de Desenvolvimento de Sistemas. Gestão do Conhecimento. Representação de dados numéricos e base. Operações aritméticas envolvendo bases. Sistema de ponto flutuante e ponto fixo. Representação sinalizada e complemento a dois. Representação de dados não numéricos. Álgebra booleana. Noções básicas de arquitetura e organização de computadores.
+
+
+--------------------------------------------------------------------------------
+3º SEMESTRE
+--------------------------------------------------------------------------------
+
+[11] ARQUITETURA DE COMPUTADORES
+  Semestre    : 3º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Infraestrutura / Hardware
+  EMENTA      : Sistemas de armazenamento e suas tecnologias. Hierarquia de memórias. Organização e operações da memória principal. Registradores. Latência, tempo de ciclo, largura de banda; intercalação. Memórias cache. Memória secundária. Organização da CPU. Unidade lógica e aritmética. Unidade de controle. Ciclo de instrução. Conjuntos e tipos de instruções. Formato de instruções. Modos de endereçamento. Chamadas de sub-rotina e mecanismos de retorno. E/S e interrupções. Programação em linguagem de baixo nível. Processadores pipeline e superescalar. Multiprocessadores. Arquitetura Risc e Cisc. Circuitos digitais.
+
+[12] ESTRUTURA DE DADOS
+  Semestre    : 3º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Algoritmos e Programação
+  EMENTA      : Variáveis compostas homogêneas e heterogêneas. Tipos de Dados Estruturados. Manipulação de dados em arquivos. Tipo de Dados Abstratos. Estruturas de Dados Lineares e suas Generalizações: Listas Ordenadas, Listas Encadeadas, Listas circulares, Pilhas e Filas. Tabelas Hash. Algoritmos para Pesquisa e Ordenação. Versionamento de software.
+
+[13] LÓGICA MATEMÁTICA
+  Semestre    : 3º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Matemática
+  EMENTA      : Conectivos Lógicos Fundamentais, Proposições, Operadores Lógicos, Tabela-Verdade, Implicação e Equivalência, Argumento Válido, Regras Dedutivas, Predicados de 1ª Ordem, Aplicações da Lógica Matemática.
+
+[14] MODELAGEM DE BANCO DE DADOS
+  Semestre    : 3º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Banco de Dados
+  EMENTA      : Modelo e Sistema de informação. Sistemas de banco de dados. Modelagem de Dados. Bancos de dados Relacional. Projeto de Banco de dados relacional. Bancos de dados distribuídos.
+
+
+--------------------------------------------------------------------------------
+4º SEMESTRE
+--------------------------------------------------------------------------------
+
+[15] LABORATÓRIO DE BANCO DE DADOS
+  Semestre    : 4º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Banco de Dados
+  EMENTA      : Projeto de banco de dados físico. Processamento de transações. Linguagem de consultas de banco de dados. Otimização de consultas. Segurança de Banco de Dados.
+
+[16] LINGUAGENS FORMAIS, AUTÔMATOS E COMPILADORES
+  Semestre    : 4º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Algoritmos e Programação
+  EMENTA      : Linguagens Regulares, Livres-de-Contexto e Sensíveis-ao-Contexto. Tipos de Reconhecedores. Operações com Linguagens. Propriedades das Linguagens. Autômatos de Estados Finitos Determinísticos e não Determinístico. Autômatos de Pilha. Máquina de Turing. Hierarquia de Chomsky. Paradigmas de programação. Autômato Finito e Análise Léxica. Análise Sintática. Tabela de Símbolos e Análise Semântica. Detecção e Recuperação de Erros. Geração de Código.
+
+[17] PROFISSÃO: COMPETÊNCIAS E HABILIDADES
+  Semestre    : 4º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Formação Geral (PPV/UCB)
+  EMENTA      : Programa Propósito de Vida (Proposições). Qualificação profissional. Ética profissional. Felicidade do bem viver e bem-estar. Espiritualidade profissional. Hard and Soft Skills. Criatividade. Inovação. Empreendedorismo. Liderança.
+
+[18] PROGRAMAÇÃO ORIENTADA A OBJETOS
+  Semestre    : 4º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Algoritmos e Programação
+  EMENTA      : Paradigmas de Programação. Introdução ao Paradigma de Programação Orientada a Objetos. Classe e objeto. Atributos e métodos. Abstração. Encapsulamento. Herança. Polimorfismo. Acoplamento e coesão. Controle de Exceções. Ambiente de desenvolvimento integrado. Aplicação dos conceitos em Linguagem de Programação. Versionamento de software.
+
+
+--------------------------------------------------------------------------------
+5º SEMESTRE
+--------------------------------------------------------------------------------
+
+[19] ESTATÍSTICA
+  Semestre    : 5º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Matemática
+  EMENTA      : Coleta de dados. Técnica de Amostragem. Distribuição de Frequência. Gráficos. Tabelas. Medidas de posição e dispersão, medidas de assimetria e curtose. Probabilidade condicional. Teorema de Bayes. Distribuições amostrais: funções de probabilidade, distribuição de média, distribuições discretas (Bernoulli, Binomial, Poisson e Geométrica). Intervalo de Confiança. Teste de Hipótese. Regressão.
+
+[20] NOVAS TECNOLOGIAS
+  Semestre    : 5º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Engenharia de Software
+  EMENTA      : Tecnologias Disruptivas. Big Data. Internet das Coisas. Blockchain. 5g. Inteligência Artificial.
+
+[21] PROGRAMAÇÃO CONCORRENTE E DISTRIBUÍDA
+  Semestre    : 5º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Algoritmos e Programação
+  EMENTA      : Paradigma de Programação. Programação Paralela. Programação Distribuída. Sistemas Embarcados. Versionamento de Software.
+
+[22] EXTENSÃO - PROGRAMAÇÃO PARA WEB
+  Semestre    : 5º
+  CH_Total    : 120h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Extensão Universitária
+  EMENTA      : Projetos de Sistemas para Web: modelo cliente-servidor, padrão MVC, arquitetura em camadas, protocolo http. Servidores web. Linguagens de programação para Internet. Tecnologias de apoio à programação para Internet. Frameworks de programação para Internet. Versionamento de software.
+
+[23] SISTEMAS OPERACIONAIS
+  Semestre    : 5º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Engenharia de Software
+  EMENTA      : Visão geral de sistemas operacionais, princípios de sistemas operacionais, concorrência, escalonamento de processos, gerência de memória, gerência de dispositivos de E/S, sistemas de arquivos.
+
+
+--------------------------------------------------------------------------------
+6º SEMESTRE
+--------------------------------------------------------------------------------
+
+[24] ÁLGEBRA LINEAR
+  Semestre    : 6º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Matemática
+  EMENTA      : Matrizes. Determinantes. Sistemas de Equações Algébricas Lineares. Espaços Vetoriais. Transformações Lineares. Autovalores e Autovetores. Espaços com Produto Interno.
+
+[25] EXTENSÃO - COOPERAÇÃO: HUMANISMO SOLIDÁRIO, REDES E COMUNIDADES
+  Semestre    : 6º
+  CH_Total    : 120h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Extensão Universitária
+  EMENTA      : Programa Propósito de Vida (Atuação comunitária). Ética comunitária. Felicidade comunitária. Aprendizagem participativa. Inserção, responsabilidade e compromisso social. Ecologia Integral. Exercício da cidadania. Atuação profissional comunitária.
+
+[26] REDES DE COMPUTADORES
+  Semestre    : 6º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Infraestrutura / Redes
+  EMENTA      : Camada de Rede: Roteamento Estático e Roteamento Dinâmico e seus principais protocolos. Camada de Transporte: estudo do TCP e do UDP, QoS, Buffer, Segmento; Camada de Aplicação: principais serviços e protocolos.
+
+[27] STARTUPS
+  Semestre    : 6º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Gestão e Negócios
+  EMENTA      : Introdução ao empreendedorismo. Startups e métodos de gestão. Identificação de uma ideia de negócio. Inovação. Gerenciamento de startups. Desenvolvimento de um modelo de negócio. Iniciando a startup. Modelos de negócios tecnológicos. Customer Development. Lean Startup. Validação de um modelo de negócio. Métodos ágeis. Captação de Investimento para startups.
+
+
+--------------------------------------------------------------------------------
+7º SEMESTRE
+--------------------------------------------------------------------------------
+
+[28] ANÁLISE DE ALGORITMOS
+  Semestre    : 7º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Algoritmos e Programação
+  EMENTA      : Medidas de Complexidade, Análise Assintótica de Limites de Complexidade, Técnicas de Prova de Cotas Inferiores. Notação “Big O”, “Omega” e “Theta”. Medidas Empíricas de Performance. O Uso de Relações de Recorrência para Análise de Algoritmos Recursivos. Análise de Algoritmos Iterativos e Recursivos. Técnicas de Projeto de Algoritmos: Método da Força Bruta, Pesquisa Exaustiva, Algoritmo Guloso, Dividir e Conquistar, Programação Dinâmica e Heurística.
+
+[29] ANÁLISE E PROJETO DE SOFTWARE
+  Semestre    : 7º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Engenharia de Software
+  EMENTA      : Metodologia de análise e projeto de software orientado a objetos. A Linguagem UML. Análise de requisitos. Modelagem organizacional e conceitual. Ferramentas CASE orientadas a objetos. Projeto arquitetural. Análise de Pontos de função, medição e estimativas.
+
+[30] INTELIGÊNCIA ARTIFICIAL
+  Semestre    : 7º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Inteligência Artificial
+  EMENTA      : História e fundamentos da Inteligência Artificial (IA), Métodos de resolução de problemas, Representação do conhecimento, Aprendizagem de Máquina Simbólica e Numérica, Aprendizado de máquina, Aprendizado supervisionado, Aprendizado não-supervisionado, Aplicações de IA, Tratamento de Incerteza. Processamento de linguagem Natural, Algoritmos Genéticos, Sistemas Inteligentes.
+
+[31] SISTEMAS DIGITAIS
+  Semestre    : 7º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Infraestrutura / Hardware
+  EMENTA      : Correntes, tensões, resistências, circuitos RC e RLC. Estruturas de portas lógicas. Circuitos combinacionais. Circuitos sequenciais (flip-flop e contadores), conversão A/D e D/A. Conceitos Básicos de Eletrônica; Protoboard; Mantendo o padrão de cores dos fios; Resistência com o código de cores; Multímetro; Resistência, Tensão e Corrente. Entradas e Saídas Digitais; Saídas digitais do Arduino; Utilizando PWM para controlar cores do LED; Fundamentos básicos de eletrônica e lógica digital; Operações básicas; Funções lógicas; LCD. Conversores analógico-digitais do Arduino; Lendo dados de sensores; Potenciômetro; Luminosidade; Temperatura; Controle de motores; Motores DC; Controlando a velocidade de motores DC com PWM; Controle com relés; Linguagem de Programação do arduino; Tipos de dados; Sintaxe básica; Controle de fluxo; Funções da biblioteca padrão; Principais bibliotecas Comunicação Serial/USB com o PC; Utilização do Serial Monitor da IDE; Armazenamento; EEPROM.
+
+
+--------------------------------------------------------------------------------
+8º SEMESTRE
+--------------------------------------------------------------------------------
+
+[32] PESQUISA OPERACIONAL
+  Semestre    : 8º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Matemática
+  EMENTA      : Noções sobre espaço vetorial. Programação Linear. Modelagem. Método Simplex. Dualidade. Problema do Transporte. Problema da Designação. Análise de Sensibilidade.
+
+[33] SOLUÇÕES COMPUTACIONAIS
+  Semestre    : 8º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Engenharia de Software
+  EMENTA      : Concepção da solução computacional. Definição do MVP (Minimum Viable Product) e planejamento de iterações. Definição arquitetural da solução computacional. Construção do MVP da solução. Testes do MVP da solução. Entrega do MVP da solução desenvolvida.
+
+[34] LABORATÓRIO DE REDES DE COMPUTADORES
+  Semestre    : 8º
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Infraestrutura / Redes
+  EMENTA      : Camada Física e meios de transmissão, Estrutura da Camada de Enlace de Dados e noções de controle de congestionamento. Serviços de camada de Rede. Caracterização das camadas de transporte e aplicação. Estudo do TCP e do UDP. Estudo dos principais protocolos de aplicação. Camada de aplicação: principais serviços.
+
+
+--------------------------------------------------------------------------------
+OPTATIVAS
+--------------------------------------------------------------------------------
+
+[35] LIDERANÇA, NEGOCIAÇÃO E GRANDES NEGÓCIOS
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Gestão e Negócios
+  EMENTA      : Liderança e habilidades. Estilos e eficácia da liderança. Valores e ética profissional. Motivação e comprometimento. Estratégias participativas. Comunicação empática. Comunicação empresarial. Negociação. Fases de uma negociação eficaz. Mapeamento de espaços de negociação.
+
+[36] QUALIFICAÇÃO PESSOAL E PROFISSIONAL
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Gestão e Negócios
+  EMENTA      : O novo mundo do trabalho; tendências do mercado; habilidades comportamentais; ética profissional; networking e demais fatores que contribuem para o sucesso na vida pessoal e profissional. Relações sociais, multiculturalismo, diversidade e liderança nas relações de trabalho. Design thinking aplicado a gestão de projetos; inovação e criatividade no mundo corporativo; formação continuada e desenvolvimento profissional.
+
+[37] ORATÓRIA
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Formação Geral
+  EMENTA      : Diferenças entre o ato de falar em público e a conversação. Falar em público como arte. Processo de comunicação oral. Etapas da preparação do discurso. Adaptação de mensagens para diferentes públicos. Construção do roteiro do discurso (organização e esboço). O uso de recursos tecnológicos para apresentação. Técnicas de comunicação verbal e não-verbal que possibilitam a comunicação eficaz. Apresentação de discursos temáticos, palestras, trabalhos acadêmicos, discursos para grupos pequenos. Gestão emocional para falar em público. Oratória em um mundo multicultural e democrático. Oratória e o exercício da liderança. Autopoiese e aprendizagem contínua na arte de falar em público.
+
+[38] MARKETING DE MÍDIAS SOCIAIS E DIGITAIS
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Gestão e Negócios
+  EMENTA      : A importância do planejamento; Frameworks para o plano de marketing; Alocação de recursos e pessoas; Ferramentas para a gestão colaborativa de projetos; Estimativa de ROI; Elementos de tráfego em mídias próprias, pagas e espontâneas; Mecanismos de busca; Google Page Rank e atualizações do Google; Elementos de força no Ranking do Google; SEO contemporâneo e melhores práticas; Google, Youtube, Amazon, Tripadvisor, Booking e outras ferramentas de busca específicas; PPC/Rede de display.
+
+[39] LÍNGUA BRASILEIRA DE SINAIS - LIBRAS
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Formação Geral
+  EMENTA      : A história da educação dos surdos. Aspectos fonológicos, morfológicos e sintáticos da Língua Brasileira de Sinais. A relação entre Libras e a Língua Portuguesa. Processos de significação e subjetivação. O ensino- aprendizagem em Libras. A linguagem viso-gestual e suas implicações em produções escritas.
+
+[40] INGLÊS INSTRUMENTAL
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Formação Geral
+  EMENTA      : Estratégias de leitura. Estudo das estruturas básicas da língua inglesa: tempos verbais; verbos de modalização; referência pronominal; voz passiva; estrutura nominal. Processo de formação de palavras. Leitura e interpretação de textos acadêmicos de diversas áreas em inglês. Estudos sobre as formas de desenvolvimento do parágrafo e das diferentes organizações textuais.
+
+[41] DESIGN THINKING E A BUSCA DA INOVAÇÃO
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Gestão e Negócios
+  EMENTA      : A abordagem design thinking; espaços de aplicação; etapas de produção na abordagem do design; Ideação, identificação do problema; de que forma ela interfere na resolução do problema e quais os estimulos que se pode utilizar; Imesão, pesquisa de campo aplicada, mapa da empatia; criação da persona;. prototipação, metodologia de projeto e intervenção a partir do design.
+
+[42] CÁLCULO I
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Matemática
+  EMENTA      : Introdução à Álgebra linear. Matrizes. Determinantes. Autovetores. Autovalores. Limites. Derivadas. Regras de derivação. Aplicações de derivada. Aplicações da Derivada. Taxas relacionadas. Valores máximos e mínimos de uma função (Absoluto e Relativo). Regra de L’Hospital. Funções crescentes e decrescentes e o teste da derivada primeira. Teste da derivada segunda p/máximos e mínimos relativos. Problemas de máximos e mínimos. Concavidade e ponto de inflexão. Esboço de gráficos. Integral Definida. Propriedades da integral. Integração por substituição. Teorema do valor médio para integrais. Teorema fundamental do cálculo.
+
+[43] PROCESSOS DE NEGÓCIO
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Gestão e Negócios
+  EMENTA      : Visão de processos para agregar valor à organização. Identificação e classificação de processos organizacionais. Modelagem de processos. Técnicas de análise e melhoria de processo. Inovação de processos com abordagem centrado na pessoa. Captura de requisitos de software a partir dos processos.
+
+[44] PROGRAMAÇÃO DE APP
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Algoritmos e Programação
+  EMENTA      : Introdução à programação para dispositivos móveis. Ambiente de desenvolvimento. Gerenciadores de layout. Ciclo de vida. Notificações. Persistência. Comunicação com servidor. Publicação. Versionamento de software.
+
+[45] CONSULTORIA ORGANIZACIONAL
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Gestão e Negócios
+  EMENTA      : Visão estratégica da consultoria organizacional. A compreensão das diversas variáveis que compõem o processo administrativo - áreas básicas para consultoria em gestão de negócios: financeira, marketing, recursos humanos e produção. Conceitos, histórico e modelos de consultoria. Modelos e processos de intervenção organizacional. Consultoria interna e consultoria externa. Perfil do consultor. O desenvolvimento de capacidade crítica na análise das principais funções das organizações e a percepção da sua importância para o alcance da efetividade administrativa em ambiente globalizado.
+
+[46] ADMINISTRAÇÃO DE SISTEMAS OPERACIONAIS
+  Semestre    : Optativa
+  CH_Total    : 80h | CH_T: N/D | CH_PD: N/D | CH_EaD: N/D | Créditos: N/D
+  Pré-req     : N/D
+  Área        : Engenharia de Software
+  EMENTA      : Instalação e configuração de sistemas operacionais, administração de usuários, sistemas de arquivos, sistemas de diretórios, quotas de disco, compartilhamento de arquivos entre sistemas, sistema de e-mail.
+

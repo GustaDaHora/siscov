@@ -4,7 +4,13 @@ import numpy as np
 from sentence_transformers import SentenceTransformer, util
 from sklearn.metrics import roc_auc_score, roc_curve
 
-df = pd.read_csv("notebooks/dataset_pares.csv")
+import os
+
+csv_path = "data/processed/dataset_pares.csv"
+if not os.path.exists(csv_path):
+    csv_path = "../data/processed/dataset_pares.csv"
+
+df = pd.read_csv(csv_path)
 print(f"Dataset: {len(df)} pares")
 print(f"Ementas vazias origem:  {df['ementa_origem'].isna().sum()}")
 print(f"Ementas vazias destino: {df['ementa_destino'].isna().sum()}")

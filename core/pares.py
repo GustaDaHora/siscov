@@ -1,5 +1,8 @@
 from datetime import date
-from ementas import UNEMAT_EMENTAS, UFMT_EMENTAS, EC_UFMT_EMENTAS, UFR_EMENTAS
+try:
+    from core.ementas import UNEMAT_EMENTAS, UFMT_EMENTAS, EC_UFMT_EMENTAS, UFR_EMENTAS
+except ImportError:
+    from ementas import UNEMAT_EMENTAS, UFMT_EMENTAS, EC_UFMT_EMENTAS, UFR_EMENTAS
 
 HOJE = date.today().isoformat()
 

@@ -1,0 +1,786 @@
+RESUMO ESTRUTURADO — PPC CIÊNCIA DA COMPUTAÇÃO (UFMT)
+Produzido para uso no projeto de Estágio: Automação da Covalidação de Disciplinas
+Fonte: PPC_Ciencia_da_Computacao_UFMT.pdf (vigência 2024–2032, campus Cuiabá)
+
+SEÇÃO 1 — IDENTIFICAÇÃO DO CURSO
+
+Instituição         : Universidade Federal de Mato Grosso (UFMT)
+Curso               : Bacharelado em Ciência da Computação
+Unidade acadêmica   : Instituto de Computação (IC)
+Campus              : Cuiabá
+Código e-MEC        : 36
+Modalidade          : Presencial (com até 20% EaD)
+Turno               : Integral (vespertino e noturno)
+Regime              : Crédito semestral
+Vagas               : 52 (entrada única no 1º semestre)
+Carga horária total : 3.360 horas / 210 créditos
+Integralização      : Mínimo 8 semestres / Máximo 12 semestres
+Implementação PPC   : 2024/1
+
+Composição da carga horária:
+  - Disciplinas obrigatórias : 2.656 horas
+  - Disciplinas optativas    :   320 horas  (5 optativas, 64h cada)
+  - TCC                      :    64 horas  (TCC I + TCC II, 32h cada)
+  - Atividades Complementares:    48 horas
+  - Ações de Extensão (AEC)  :   336 horas  (10% da carga total)
+  - Estágio curricular       : NÃO obrigatório
+
+SEÇÃO 2 — ESTRUTURA CURRICULAR (NÚCLEOS)
+
+1º Núcleo — Estudos de Formação Geral
+2º Núcleo — Aprofundamento e Diversificação de Estudos
+3º Núcleo — Estudos Integradores (optativas I a V)
+
+SEÇÃO 3 — DATASET DE DISCIPLINAS OBRIGATÓRIAS
+Formato de cada registro:
+  NOME | SEMESTRE | CH_TOTAL | CH_T | CH_PD | CH_EaD | CRÉDITOS | PRÉ-REQUISITO | ÁREA
+  EMENTA (texto completo para NLP)
+
+NOTA PARA O SCRIPT:
+  - CH_T  = carga horária teórica
+  - CH_PD = carga horária de prática de disciplina
+  - CH_EaD= carga horária a distância
+  - Pré-requisito "—" indica sem pré-requisito
+
+--------------------------------------------------------------------------------
+1º SEMESTRE
+--------------------------------------------------------------------------------
+
+[1] Algoritmos I
+  Semestre    : 1
+  CH_Total    : 96h | CH_T: 64h | CH_PD: 32h | CH_EaD: 0h | Créditos: 6
+  Pré-req     : —
+  Área        : Algoritmos e Programação
+  EMENTA      : Conceito de algoritmos e programação. Tipos de dados: conceituação,
+                representação e manipulação. Algoritmos: representação, técnicas e
+                estruturas de controle e repetição. Solução de problemas numéricos e
+                não-numéricos através de algoritmos. Variáveis Compostas Homogêneas e
+                Heterogêneas (vetores, matrizes e registros). Aplicação dos assuntos
+                abordados na disciplina em alguma linguagem de programação.
+
+[2] Cálculo I
+  Semestre    : 1
+  CH_Total    : 96h | CH_T: 96h | CH_PD: 0h | CH_EaD: 0h | Créditos: 6
+  Pré-req     : —
+  Área        : Matemática
+  UA ofertante: ICET
+  EMENTA      : Funções e gráficos. Limites e continuidade. Derivadas e aplicações.
+                Diferenciais e aplicações. Integrais definidas. Integrais indefinidas.
+
+[3] Vetores e Geometria Analítica A
+  Semestre    : 1
+  CH_Total    : 64h | CH_T: 64h | CH_PD: 0h | CH_EaD: 0h | Créditos: 4
+  Pré-req     : —
+  Área        : Matemática
+  UA ofertante: ICET
+  EMENTA      : Matrizes. Determinante. Sistemas lineares. Vetores no plano e no
+                espaço. Produto escalar, vetorial e misto. Retas e planos.
+                Cônicas e Quadráticas.
+
+[4] Fundamentos da Computação
+  Semestre    : 1
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 0h | CH_EaD: 32h | Créditos: 4
+  Pré-req     : —
+  Área        : Fundamentos de Computação
+  EMENTA      : Breve histórico dos computadores. Um modelo de computadores: memória,
+                registradores e periféricos. Sistemas de Numeração. Algoritmos e
+                programas. Linguagem de alto nível e de montagem (exemplos). O ambiente
+                de execução: noções de sistemas operacionais e compiladores. O uso de
+                computadores, impacto social. Áreas de aplicações em informática:
+                banco de dados, inteligência artificial, análise numérica, etc.
+
+[5] Lógica
+  Semestre    : 1
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Fundamentos de Computação / Matemática
+  EMENTA      : Sentido lógico-matemático convencional dos conectivos. Argumentos.
+                Lógica sentencial. Regras de formação de fórmulas. Sistemas dedutivos.
+                Decidibilidade da lógica sentencial. A lógica de predicados de primeira
+                ordem. Valores-verdade. Funções de avaliação. Programação Lógica.
+
+--------------------------------------------------------------------------------
+2º SEMESTRE
+--------------------------------------------------------------------------------
+
+[6] Algoritmos II
+  Semestre    : 2
+  CH_Total    : 96h | CH_T: 64h | CH_PD: 32h | CH_EaD: 0h | Créditos: 6
+  Pré-req     : Algoritmos I
+  Área        : Algoritmos e Programação
+  EMENTA      : Métodos simples de busca e ordenação de dados. Refinamento de
+                algoritmos. Modularização: blocos e sub-programas. Parâmetros e formas
+                de passagem. Escopo de identificadores: tempo de vida e visibilidade.
+                Operações com arquivos. Recursividade. Variáveis dinâmicas. Abstração
+                de dados. Estruturas de dados dinâmicas: listas lineares. Aplicação dos
+                assuntos abordados na disciplina em alguma linguagem de programação.
+
+[7] Cálculo II
+  Semestre    : 2
+  CH_Total    : 96h | CH_T: 96h | CH_PD: 0h | CH_EaD: 0h | Créditos: 6
+  Pré-req     : Cálculo I
+  Área        : Matemática
+  UA ofertante: ICET
+  EMENTA      : Técnicas de Integração. Aplicações do Cálculo Integral. Sequências e
+                séries. Séries de Potência.
+
+[8] Lógica Digital e Circuitos
+  Semestre    : 2
+  CH_Total    : 64h | CH_T: 16h | CH_PD: 32h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Hardware / Arquitetura
+  EMENTA      : Instrumentação eletrônica digital. Eletrônica analógica e digital
+                básica. Circuitos elétricos e circuitos eletrônicos básicos.
+                Implementação de portas lógicas com transistores e diodos. Famílias
+                lógicas. Flip-flops, registradores, contadores e memórias. Osciladores
+                e relógios. Circuitos combinacionais: análise e síntese. Circuitos
+                sequenciais: análise e síntese.
+
+[9] Metodologia Científica
+  Semestre    : 2
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Metodologia / Formação Geral
+  EMENTA      : Organização de documentos técnicos e científicos. Leitura seletiva e
+                correção de textos técnicos e científicos. Diagramação, confecção,
+                apresentação de textos técnicos e científicos. Importância e objetivos
+                da metodologia científica, tipos de pesquisa, elementos de um projeto
+                de pesquisa, elaboração de um projeto de pesquisa, Normatização.
+
+[10] Introdução à Álgebra Linear
+  Semestre    : 2
+  CH_Total    : 64h | CH_T: 64h | CH_PD: 0h | CH_EaD: 0h | Créditos: 4
+  Pré-req     : Vetores e Geometria Analítica A
+  Área        : Matemática
+  UA ofertante: ICET
+  EMENTA      : Matrizes. Sistemas de equações lineares. Vetores. Espaços vetoriais.
+                Dependência e independência linear. Transformações lineares. Equações
+                diferenciais lineares. Sistemas lineares. Autovalores e autovetores.
+
+--------------------------------------------------------------------------------
+3º SEMESTRE
+--------------------------------------------------------------------------------
+
+[11] Banco de Dados
+  Semestre    : 3
+  CH_Total    : 64h | CH_T: 16h | CH_PD: 32h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Banco de Dados
+  EMENTA      : Introdução aos conceitos fundamentais de Sistemas de Gerenciamento de
+                Banco de Dados. Modelagem e Projeto de Banco de Dados. Modelo de Dados
+                Relacional: conceitos, álgebra relacional, mapeamento e normalização.
+                Linguagem SQL. Noções de modelos não-convencionais de banco de dados.
+
+[12] Arquitetura de Computadores I
+  Semestre    : 3
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Arquitetura e Organização de Computadores
+  EMENTA      : Organização de computadores: memórias, unidades centrais de
+                processamento, entrada e saída. Modos de endereçamento, noções de
+                conjunto de instruções. Mecanismos de interrupção e de exceção.
+                Barramento, comunicações, interfaces e periféricos. Organização de
+                memória. Memória auxiliar.
+
+[13] Conceitos de Linguagens de Programação
+  Semestre    : 3
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Linguagens de Programação
+  EMENTA      : Introdução às linguagens de programação: evolução das linguagens,
+                critérios de avaliação, tipos de dados, sintaxe e semântica, nomes,
+                vinculações, escopos, estruturas de controle, expressões, atribuições,
+                subprogramas. Métodos de implementação (compiladores, interpretadores,
+                híbridos, etc.). Paradigmas.
+
+[14] Estrutura de Dados
+  Semestre    : 3
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 32h | CH_EaD: 0h | Créditos: 4
+  Pré-req     : Algoritmos II
+  Área        : Algoritmos e Programação
+  EMENTA      : Introdução a análise de complexidade. Listas lineares e suas
+                generalizações: listas ordenadas, listas encadeadas, pilhas e filas.
+                Aplicações de listas. Árvores e suas generalizações: árvores binárias,
+                árvores de busca, árvores balanceadas (AVL), árvores B e B+, outras.
+                Aplicações de árvores. Hashing. Algoritmos de ordenação: insertion
+                sort, selection sort, heap sort, merge sort, quick sort, radix sort, e
+                outros. Pesquisa sequencial e pesquisa binária.
+
+[15] Probabilidade e Estatística
+  Semestre    : 3
+  CH_Total    : 64h | CH_T: 64h | CH_PD: 0h | CH_EaD: 0h | Créditos: 4
+  Pré-req     : —
+  Área        : Matemática / Estatística
+  UA ofertante: ICET
+  EMENTA      : Conceitos Básicos. Análise Exploratória de Dados. Teoria das
+                Probabilidades. Variáveis Aleatórias Discretas e Contínuas e suas
+                respectivas distribuições de probabilidade. Técnicas de Amostragem.
+                Teoria da Estimação. Testes de Hipóteses para Média e Proporção.
+                Regressão Linear Simples e Correlação.
+
+[16] Fundamentos Matemáticos da Computação
+  Semestre    : 3
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Matemática / Fundamentos de Computação
+  EMENTA      : Conjuntos. Relações sobre conjuntos: relações de equivalência e de
+                ordem. Funções. Estratégias de prova. Indução matemática. Prova por
+                indução. Recorrências. Teoria dos números. Sistemas algébricos. Grupos.
+                Anéis e Corpos. Análise Combinatória: Contagem, Permutação e
+                Combinação.
+
+--------------------------------------------------------------------------------
+4º SEMESTRE
+--------------------------------------------------------------------------------
+
+[17] Arquitetura de Computadores II
+  Semestre    : 4
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Arquitetura de Computadores I
+  Área        : Arquitetura e Organização de Computadores
+  EMENTA      : Arquitetura do Conjunto de Instruções (ISA). Estrutura e Função do
+                processador. Unidade de Controle. Pipeline e Hazards. Paralelismo em
+                nível de instruções. Arquiteturas RISC. Processamento superescalar.
+                Processamento Paralelo. Computadores Multicore.
+
+[18] Tecnologia e Sociedade
+  Semestre    : 4
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Humanidades / Computação e Sociedade
+  EMENTA      : Aspectos sociais, econômicos, legais e profissionais de computação.
+                Grupos minoritários na computação. Computação, sustentabilidade e meio
+                ambiente. Direitos humanos na era digital. Aspectos estratégicos do
+                controle da tecnologia. Mercado de trabalho. Aplicações da computação:
+                educação, medicina, inclusão e acessibilidade, etc. Previsões de
+                evolução da computação. Ética profissional. Segurança, privacidade,
+                direitos de propriedades, acesso não autorizado.
+
+[19] Engenharia de Software
+  Semestre    : 4
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Engenharia de Software
+  EMENTA      : Processo de desenvolvimento de software. Aplicações corporativas e
+                mono-usuário. Ciclo de vida de desenvolvimento de software. Qualidade
+                de software. Técnicas de planejamento e gerenciamento de software.
+                Gerenciamento de configuração de software. Garantia de qualidade de
+                software. Verificação, validação e teste. Manutenção. Documentação.
+                Padrões de desenvolvimento. Reuso. Engenharia reversa. Reengenharia.
+                Ambientes de desenvolvimento de software. Engenharia de Software
+                Apoiada por Computador.
+
+[20] Métodos Computacionais
+  Semestre    : 4
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Métodos Numéricos / Computação Científica
+  EMENTA      : Raízes de Funções. Soluções de equações e sistemas de equações:
+                métodos iterativos. Sistemas lineares: métodos diretos. Ajuste de
+                Curvas. Implementação de técnicas de Integração Numérica. Métodos para
+                análise de dados.
+
+[21] Programação Orientada a Objetos
+  Semestre    : 4
+  CH_Total    : 64h | CH_T: 16h | CH_PD: 32h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Algoritmos II
+  Área        : Algoritmos e Programação
+  EMENTA      : Paradigma de programação orientada a objetos: classes e objetos;
+                mensagens e encapsulamento; modificadores de acesso e modificadores
+                não referentes ao acesso; polimorfismo; sobrecarga e sobrescrita de
+                métodos; herança; classes abstratas e interfaces; coleções; arquivos;
+                exceções; interface gráfica; e persistência de dados.
+
+[22] Projeto de Banco de Dados
+  Semestre    : 4
+  CH_Total    : 64h | CH_T: 16h | CH_PD: 32h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Banco de Dados
+  Área        : Banco de Dados
+  EMENTA      : Arquitetura de um SGBD. Linguagem SQL. Processamento de Consultas.
+                Procedimentos Armazenados. Gatilhos. Cursores. Índices. Otimização de
+                Consultas. Arquitetura Cliente/Servidor. Conexão com Banco de Dados.
+                Controle de Transações. Administração de Banco de Dados. Administração
+                de Usuários e de Papéis.
+
+--------------------------------------------------------------------------------
+5º SEMESTRE
+--------------------------------------------------------------------------------
+
+[23] Interação Humano-Computador
+  Semestre    : 5
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Interação Humano-Computador
+  EMENTA      : Conceitos de usabilidade. Elementos do projeto de interface
+                humano-computador. Projeto de interface humano-computador. Avaliação
+                de interfaces.
+
+[24] Teoria das Linguagens Formais, Autômatos e Computabilidade
+  Semestre    : 5
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Teoria da Computação
+  EMENTA      : Linguagens Regulares: autômatos finitos determinísticos e
+                não-determinísticos; expressões regulares; gramáticas regulares;
+                conversões. Linguagens Livres de Contexto: gramáticas livres de
+                contexto; autômatos de pilha. Linguagens Sensíveis ao Contexto e
+                Linguagens Recursivamente Enumeráveis: máquinas de Turing; gramáticas.
+                Tese de Church-Turing. Indecibilidade: máquinas de Turing Universais.
+
+[25] Teoria dos Grafos
+  Semestre    : 5
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Estrutura de Dados
+  Área        : Teoria da Computação / Matemática
+  EMENTA      : Definições e conceitos básicos. Isomorfismo. Conexidade. Árvores e
+                Florestas. Planaridade. Coloração. Ordenação Topológica. Árvores
+                geradoras mínimas. Problema do caminho mínimo. Trilhas eulerianas e
+                ciclos hamiltonianos. Emparelhamentos. Problema do fluxo máximo.
+
+[26] Sistemas Operacionais
+  Semestre    : 5
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Arquitetura de Computadores I
+  Área        : Sistemas Operacionais
+  EMENTA      : Histórico e evolução. Tipos e estruturas de sistemas operacionais.
+                Conceitos de processos. Concorrência. Sincronização de processos.
+                Gerenciamento de memória. Memória virtual. Escalonamento de processos.
+                Monoprocessamento e multiprocessamento. Alocação de recursos e
+                deadlocks. Gerenciamento de arquivos. Técnicas de E/S. Métodos de
+                acesso. Análise de desempenho.
+
+[27] Optativa I
+  Semestre    : 5
+  CH_Total    : 64h | Créditos: 4 | Pré-req: — | Ver Seção 5
+
+--------------------------------------------------------------------------------
+6º SEMESTRE
+--------------------------------------------------------------------------------
+
+[28] Computação Gráfica
+  Semestre    : 6
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Computação Gráfica
+  EMENTA      : Técnicas incrementais de traçado. Transformações bidimensionais.
+                Windows e Viewports. Segmentação. Modelamento geométrico. Técnicas
+                iterativas. Técnicas raster. Métodos tridimensionais. Apagamento de
+                superfícies invisíveis e sombreamento. Equipamentos gráficos GKS.
+
+[29] Inteligência Artificial
+  Semestre    : 6
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Algoritmos II
+  Área        : Inteligência Artificial
+  EMENTA      : Conceitos básicos de Inteligência Artificial. Características de
+                programas de Inteligência Artificial. Áreas e aplicação de Inteligência
+                Artificial. Métodos de resolução de problemas e técnicas de busca: não
+                informada, informada (heurística) e competitiva (jogos). Representação
+                do conhecimento. Paradigmas e técnicas de aprendizado de máquina.
+
+[30] Projeto e Análise de Algoritmos
+  Semestre    : 6
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Estrutura de Dados
+  Área        : Algoritmos e Programação
+  EMENTA      : Complexidade de algoritmos: medida de complexidade, ordens de
+                complexidade, notações O, Ômega, Theta, análise assintótica de limites
+                de complexidade. Análise de algoritmos iterativos e recursivos.
+                Técnicas de projeto de algoritmos eficientes. Algoritmos Gulosos e
+                Programação Dinâmica. Teoria da Complexidade Computacional. Teoria da
+                intratabilidade. Teorema da Satisfiability.
+
+[31] Redes de Computadores I
+  Semestre    : 6
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Redes de Computadores
+  EMENTA      : Terminologia. Topologias e serviços de redes de computadores.
+                Arquiteturas de redes de computadores. Tecnologias de redes de
+                computadores. Interconexão de redes. Redes de alta velocidade.
+
+[32] Sistemas de Informação
+  Semestre    : 6
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Sistemas de Informação
+  EMENTA      : Teoria da informação, conceitos básicos sobre informação e dados.
+                Tecnologias da informação (TI) e as dimensões organizacional e humana
+                dos sistemas de informação. Tipologia dos sistemas de informação.
+                Conceitos, objetivos e componentes dos sistemas de informação.
+                Planejamento estratégico de sistemas de informação. Sistemas de
+                informação e inteligência empresarial e competitiva. Processo decisório
+                e sistemas de informação. Gestão da segurança da informação.
+                Governança de TI. Gestão de serviços e de infraestrutura de TI.
+
+[33] Optativa II
+  Semestre    : 6
+  CH_Total    : 64h | Créditos: 4 | Pré-req: — | Ver Seção 5
+
+--------------------------------------------------------------------------------
+7º SEMESTRE
+--------------------------------------------------------------------------------
+
+[34] Análise e Projeto de Sistemas
+  Semestre    : 7
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Engenharia de Software
+  Área        : Engenharia de Software
+  EMENTA      : Engenharia de requisitos. Análise e projeto de sistemas orientados a
+                objetos. Linguagens de modelagem UML e OCL. Padrões de projeto.
+                Técnicas avançadas de análise e projeto para sistemas modulares,
+                ubíquos e móveis.
+
+[35] Compiladores
+  Semestre    : 7
+  CH_Total    : 64h | CH_T: 48h | CH_PD: 0h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Teoria das Linguagens Formais, Autômatos e Computabilidade
+  Área        : Linguagens de Programação / Teoria da Computação
+  EMENTA      : Análise léxica. Análise sintática. Análise semântica e tabela de
+                símbolos. Tratamento de erros léxicos, sintáticos e semânticos.
+                Tradução dirigida por sintaxe. Noções de geração de código
+                intermediário e otimização. Noções de geração de código objeto.
+
+[36] Sistemas Distribuídos
+  Semestre    : 7
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Redes de Computadores I
+  Área        : Sistemas Distribuídos
+  EMENTA      : Problemas básicos em computação distribuída: coordenação e
+                sincronização de processos, exclusão mútua, difusão de mensagens.
+                Compartilhamento de informação: controle de concorrência, transações
+                distribuídas. Comunicação entre processos. Tolerância a falhas.
+                Sistemas operacionais distribuídos: sistemas de arquivos, servidores
+                de nomes, memória compartilhada, segurança, estudos de casos.
+
+[37] Redes de Computadores II
+  Semestre    : 7
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Redes de Computadores I
+  Área        : Redes de Computadores
+  EMENTA      : Redes móveis e sem fio. Redes multimídia. Redes definidas por software
+                (SDN). Captura e análise de pacotes de dados para estudo de protocolos
+                das diferentes camadas da arquitetura TCP/IP. Configuração de funções
+                de rede como roteamento e encaminhamento de pacotes.
+
+[38] Ciência de Dados
+  Semestre    : 7
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Inteligência Artificial
+  Área        : Inteligência Artificial / Ciência de Dados
+  EMENTA      : Definição de Ciência de Dados. Aquisição e pré-processamento de dados.
+                Análise exploratória de dados. Técnicas de Aprendizado de Máquina.
+                Aprendizado Profundo e Estatística. Governança de Dados, Big Data,
+                Visualização de dados. Aplicações. Desenvolvimento de um projeto.
+
+[39] Trabalho de Conclusão de Curso I
+  Semestre    : 7
+  CH_Total    : 32h | CH_T: 16h | CH_PD: 0h | CH_EaD: 16h | Créditos: 2
+  Pré-req     : Metodologia Científica
+  Área        : TCC
+  EMENTA      : Proposta de projeto científico em computação.
+
+[40] Optativa III
+  Semestre    : 7
+  CH_Total    : 64h | Créditos: 4 | Pré-req: — | Ver Seção 5
+
+--------------------------------------------------------------------------------
+8º SEMESTRE
+--------------------------------------------------------------------------------
+
+[41] Segurança de Redes
+  Semestre    : 8
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : Redes de Computadores I
+  Área        : Redes de Computadores / Segurança
+  EMENTA      : Políticas de segurança. Planejamento e gerência de redes.
+                Vulnerabilidade em redes TCP/IP. Tipos de ataque. Arquiteturas e
+                configuração de Firewalls. Internet e Intranets. Técnicas
+                Criptográficas. Sistemas de Detecção de Intrusão.
+
+[42] Projeto de Compiladores
+  Semestre    : 8
+  CH_Total    : 32h | CH_T: 0h | CH_PD: 32h | CH_EaD: 0h | Créditos: 2
+  Pré-req     : Compiladores
+  Área        : Linguagens de Programação
+  EMENTA      : Definição de uma linguagem e implementação de um compilador para uma
+                máquina hipotética.
+
+[43] Inovação e Empreendedorismo
+  Semestre    : 8
+  CH_Total    : 64h | CH_T: 32h | CH_PD: 16h | CH_EaD: 16h | Créditos: 4
+  Pré-req     : —
+  Área        : Empreendedorismo / Formação Geral
+  EMENTA      : Estudo dos mecanismos e procedimentos para criação de empresas. Perfil
+                do empreendedor. Sistemas de gerenciamento, técnicas de negociação.
+                Qualidade e competitividade. Marketing. Seminários e Workshops.
+                Facilitação de envolvimento com setores de fomento ao empreendedor.
+                Mecanismos governamentais para o desenvolvimento de empreendimentos.
+                Conhecimentos básicos de legislação específica e contabilidade de
+                empresa. O mercado globalizado do empreendedor de Informática. Ciência
+                e tecnologia. Inovação tecnológica. Indicadores de inovação
+                tecnológica. Gestão tecnológica. Estratégias Tecnológicas.
+
+[44] Trabalho de Conclusão de Curso II
+  Semestre    : 8
+  CH_Total    : 32h | CH_T: 16h | CH_PD: 0h | CH_EaD: 16h | Créditos: 2
+  Pré-req     : TCC I
+  Área        : TCC
+  EMENTA      : Desenvolvimento de monografia acerca de um tema de pesquisa
+                relacionado à área de ciência da computação.
+
+[45] Optativa IV
+  Semestre    : 8
+  CH_Total    : 64h | Créditos: 4 | Pré-req: — | Ver Seção 5
+
+[46] Optativa V
+  Semestre    : 8
+  CH_Total    : 64h | Créditos: 4 | Pré-req: — | Ver Seção 5
+
+SEÇÃO 4 — DISCIPLINAS OPTATIVAS (ROL COMPLETO)
+Todas têm CH_Total: 64h e Créditos: 4.
+Abaixo: NOME | CH_T | CH_EaD | PRÉ-REQUISITO | ÁREA
+
+LIBRAS                                         | 64h | 0h  | —                          | Humanidades
+Antropologia e Diversidade Étnico-Racial       | 64h | 0h  | —                          | Humanidades
+Educação Ambiental                             | 64h | 0h  | —                          | Humanidades
+História da Computação                         | 64h | 0h  | —                          | Fundamentos
+Tópicos Especiais em Ciências Exatas I         | 64h | 0h  | —                          | Matemática
+Tópicos Especiais em Ciências Exatas II        | 64h | 0h  | —                          | Matemática
+Tópicos Especiais em Ciências Exatas III       | 64h | 0h  | —                          | Matemática
+Tópicos Especiais em Educação e Informática I  | 64h | 0h  | —                          | Educação/TI
+Tópicos Especiais em Educação e Informática II | 32h | 32h | —                          | Educação/TI
+Tópicos Especiais em Educação e Informática III| 32h | 32h | —                          | Educação/TI
+Tópicos Especiais em Educação e Informática IV | 32h | 32h | —                          | Educação/TI
+Tópicos Especiais em IA I                      | 32h | 32h | Inteligência Artificial     | IA
+Tópicos Especiais em IA II                     | 32h | 32h | Inteligência Artificial     | IA
+Tópicos Especiais em IA III                    | 32h | 32h | Inteligência Artificial     | IA
+Tópicos Especiais em IA IV                     | 32h | 32h | Inteligência Artificial     | IA
+Tópicos Especiais em BD I                      | 64h | 0h  | Banco de Dados              | BD
+Tópicos Especiais em BD II                     | 32h | 32h | Banco de Dados              | BD
+Tópicos Especiais em BD III                    | 32h | 32h | Banco de Dados              | BD
+Tópicos Especiais em BD IV                     | 32h | 32h | Banco de Dados              | BD
+Tópicos Especiais em Redes I                   | 32h | 32h | Redes de Computadores II    | Redes
+Tópicos Especiais em Redes II                  | 32h | 32h | Redes de Computadores II    | Redes
+Tópicos Especiais em Redes III                 | 32h | 32h | Redes de Computadores II    | Redes
+Tópicos Especiais em Redes IV                  | 32h | 32h | Redes de Computadores II    | Redes
+Tópicos Especiais em ES I                      | 64h | 0h  | Engenharia de Software      | ES
+Tópicos Especiais em ES II                     | 32h | 32h | Engenharia de Software      | ES
+Tópicos Especiais em ES III                    | 32h | 32h | Engenharia de Software      | ES
+Tópicos Especiais em ES IV                     | 32h | 32h | Engenharia de Software      | ES
+Tópicos Especiais em IHC I                     | 32h | 32h | Interação Humano-Computador | IHC
+Tópicos Especiais em IHC II                    | 32h | 32h | Interação Humano-Computador | IHC
+Tópicos Especiais em IHC III                   | 32h | 32h | Interação Humano-Computador | IHC
+Tópicos Especiais em IHC IV                    | 32h | 32h | Interação Humano-Computador | IHC
+Tópicos Especiais em CG I                      | 32h | 32h | Computação Gráfica          | CG
+Tópicos Especiais em CG II                     | 32h | 32h | Computação Gráfica          | CG
+Tópicos Especiais em CG III                    | 32h | 32h | Computação Gráfica          | CG
+Tópicos Especiais em CG IV                     | 32h | 32h | Computação Gráfica          | CG
+Tópicos Especiais em Dev. Sistemas I           | 64h | 0h  | POO                         | Desenvolvimento
+Tópicos Especiais em Dev. Sistemas II          | 32h | 32h | POO                         | Desenvolvimento
+Tópicos Especiais em Dev. Sistemas III         | 32h | 32h | POO                         | Desenvolvimento
+Tópicos Especiais em Dev. Sistemas IV          | 32h | 32h | POO                         | Desenvolvimento
+Tópicos Especiais em Algoritmos I              | 64h | 0h  | Estrutura de Dados          | Algoritmos
+Tópicos Especiais em Algoritmos II             | 32h | 32h | Estrutura de Dados          | Algoritmos
+Tópicos Especiais em Algoritmos III            | 32h | 32h | Estrutura de Dados          | Algoritmos
+Tópicos Especiais em Algoritmos IV             | 32h | 32h | Estrutura de Dados          | Algoritmos
+Tópicos Especiais em SO I                      | 32h | 32h | Sistemas Operacionais       | SO
+Tópicos Especiais em SO II                     | 32h | 32h | Sistemas Operacionais       | SO
+Tópicos Especiais em SO III                    | 32h | 32h | Sistemas Operacionais       | SO
+Tópicos Especiais em SO IV                     | 32h | 32h | Sistemas Operacionais       | SO
+Tópicos Especiais em SD I                      | 32h | 32h | Sistemas Distribuídos       | SD
+Tópicos Especiais em SD II                     | 32h | 32h | Sistemas Distribuídos       | SD
+Tópicos Especiais em SD III                    | 32h | 32h | Sistemas Distribuídos       | SD
+Tópicos Especiais em SD IV                     | 32h | 32h | Sistemas Distribuídos       | SD
+Tópicos Especiais em Arq. Comp. I              | 64h | 0h  | Arquitetura de Comp. II     | Arquitetura
+Tópicos Especiais em Arq. Comp. II             | 32h | 32h | Arquitetura de Comp. II     | Arquitetura
+Tópicos Especiais em Arq. Comp. III            | 32h | 32h | Arquitetura de Comp. II     | Arquitetura
+Tópicos Especiais em Arq. Comp. IV             | 32h | 32h | Arquitetura de Comp. II     | Arquitetura
+Tópicos Especiais em SI I                      | 32h | 32h | Sistemas de Informação      | SI
+Tópicos Especiais em SI II                     | 32h | 32h | Sistemas de Informação      | SI
+Tópicos Especiais em SI III                    | 32h | 32h | Sistemas de Informação      | SI
+Tópicos Especiais em SI IV                     | 32h | 32h | Sistemas de Informação      | SI
+Optativa Livre (outras áreas)                  | 64h | 0h  | —                          | Livre
+
+SEÇÃO 5 — MAPEAMENTO DE ÁREAS DE CONHECIMENTO (PARA ÁRVORE DE DECISÃO)
+Esta seção organiza as 44 disciplinas obrigatórias em grandes áreas,
+relevante para o critério "área do conhecimento" da árvore de decisão.
+
+ÁREA                                  | DISCIPLINAS OBRIGATÓRIAS (UFMT)
+--------------------------------------+----------------------------------------------
+Algoritmos e Programação              | Algoritmos I, Algoritmos II, Estrutura de Dados,
+                                      | Programação Orientada a Objetos,
+                                      | Projeto e Análise de Algoritmos
+Arquitetura e Organização             | Arquitetura de Computadores I,
+                                      | Arquitetura de Computadores II,
+                                      | Lógica Digital e Circuitos
+Banco de Dados                        | Banco de Dados, Projeto de Banco de Dados
+Ciência de Dados / IA                 | Inteligência Artificial, Ciência de Dados
+Engenharia de Software                | Engenharia de Software, Análise e Projeto de Sistemas
+Fundamentos de Computação             | Fundamentos da Computação, Lógica
+Humanidades / Computação e Sociedade  | Tecnologia e Sociedade, Inovação e Empreendedorismo
+IHC                                   | Interação Humano-Computador
+Linguagens de Programação             | Conceitos de Linguagens de Programação,
+                                      | Compiladores, Projeto de Compiladores
+Matemática                            | Cálculo I, Cálculo II, Vetores e Geometria Analítica A,
+                                      | Introdução à Álgebra Linear,
+                                      | Probabilidade e Estatística,
+                                      | Fundamentos Matemáticos da Computação,
+                                      | Métodos Computacionais
+Redes de Computadores                 | Redes de Computadores I, Redes de Computadores II,
+                                      | Segurança de Redes
+Sistemas Distribuídos                 | Sistemas Distribuídos
+Sistemas de Informação                | Sistemas de Informação
+Sistemas Operacionais                 | Sistemas Operacionais
+Teoria da Computação                  | Teoria das Linguagens Formais + Autômatos,
+                                      | Teoria dos Grafos
+Computação Gráfica                    | Computação Gráfica
+TCC / Metodologia                     | Metodologia Científica, TCC I, TCC II
+
+SEÇÃO 6 — TABELA DE EQUIVALÊNCIA (CURRÍCULO 2004 → CURRÍCULO 2024)
+Relevante para o projeto: demonstra como a PRÓPRIA UFMT trata covalidação interna.
+Pode ser usado como ground truth de pares equivalentes para treinar/validar o modelo.
+
+CURRÍCULO 2004 (CH antiga)        → CURRÍCULO 2024 (CH nova)         | TIPO
+----------------------------------+-----------------------------------+--------
+Algoritmos I (60h)                | Algoritmos I (96h)                | Total
+Algoritmos II (60h)               | Algoritmos II (96h)               | Total
+Cálculo I (90h)                   | Cálculo I (96h)                   | Total
+Cálculo II (90h)                  | Cálculo II (96h)                  | Total
+Vetores e Geometria Analítica (90)| Vetores e Geometria Analítica A(64)| Total
+Fundamentos da Computação (60h)   | Fundamentos da Computação (64h)   | Total
+Lógica (60h)                      | Lógica (64h)                      | Total
+Matemática Discreta (60h)         | Fundamentos Matemáticos (64h)     | Total
+Álgebra Linear (60h)              | Introdução à Álgebra Linear (64h) | Total
+Lógica Digital e Circuitos (60h)  | Lógica Digital e Circuitos (64h)  | Total
+Estrutura de Dados (60h)          | Estrutura de Dados (64h)          | Total
+Algoritmos III (60h)              | Programação Orientada a Objetos   | Total
+Banco de Dados (60h)              | Banco de Dados (64h)              | Total
+Métodos Computacionais (60h)      | Métodos Computacionais (64h)      | Total
+Conceitos de LP (60h)             | Conceitos de LP (64h)             | Total
+Cálculo III (90h)                 | Tóp. Esp. em Ciências Exatas III  | Total
+Probabilidade e Estatística (60h) | Probabilidade e Estatística (64h) | Total
+Arquitetura de Comp. I (60h)      | Arquitetura de Comp. I (64h)      | Total
+Laboratório de BD (60h)           | Projeto de Banco de Dados (64h)   | Parcial(*)
+Teoria dos Grafos (60h)           | Teoria dos Grafos (64h)           | Total
+TLF, Autômatos e Computabilidade  | TLF, Autômatos e Computabilidade  | Total
+Filosofia da Ciência (60h)        | Optativa Livre (64h)              | Total
+Computação Gráfica (60h)          | Computação Gráfica (64h)          | Total
+Sistemas Operacionais (60h)       | Sistemas Operacionais (64h)       | Total
+Arquitetura de Comp. II (60h)     | Arquitetura de Comp. II (64h)     | Total
+Metodologia do Trabalho Cient.(60)| Metodologia Científica (64h)      | Total
+Engenharia de Software (60h)      | Engenharia de Software (64h)      | Total
+Projeto e Análise de Algoritmos   | Projeto e Análise de Algoritmos   | Total
+Inteligência Artificial (60h)     | Inteligência Artificial (64h)     | Total
+Compiladores I (60h)              | Compiladores (64h)                | Total
+Compiladores II (30h)             | Projeto de Compiladores (32h)     | Total
+Sistemas de Informação (60h)      | Sistemas de Informação (64h)      | Total
+Análise e Projeto de Sistemas I   | Análise e Projeto de Sistemas     | Total
+Sistemas Distribuídos (60h)       | Sistemas Distribuídos (64h)       | Total
+Empreendedorismo em Informática   | Inovação e Empreendedorismo       | Total
+Redes de Computadores (60h)       | Redes de Computadores I (64h)     | Total
+TCC (270h)                        | TCC II (32h)                      | Parcial(*)
+Física para Comp. I (60h)         | Tóp. Esp. em Ciências Exatas I    | Total
+Física para Comp. II (60h)        | Tóp. Esp. em Ciências Exatas II   | Total
+Laboratório de Programação (60h)  | (sem aproveitamento)              | Nenhum
+Estágio Supervisionado (300h)     | (sem aproveitamento)              | Nenhum
+Equações Diferenciais (60h)       | (sem aproveitamento)              | Nenhum
+
+(*) Parcial = aproveitamento reconhecido mas com diferença de CH ou escopo.
+
+SEÇÃO 7 — PARÂMETROS INSTITUCIONAIS DA UFMT (PARA ÁRVORE DE DECISÃO)
+
+7.1 AVALIAÇÃO DISCENTE
+  - Frequência mínima             : 75% da carga horária
+  - Aprovação direta              : Média Final ≥ 7,0
+  - Aprovação com Prova Final     : Média entre Prova Final e média parcial ≥ 5,0
+  - Mínimo de avaliações parciais : 2
+
+7.2 CRÉDITOS E CARGA HORÁRIA
+  - Máximo de créditos/semestre   : 34
+  - Mínimo de créditos/semestre   :  4
+  - Proporção padrão              : 1 crédito = 16h (teórico) ou variável (prático)
+
+7.3 INTEGRALIZAÇÃO
+  - Mínimo: 8 semestres | Máximo: 12 semestres
+  - Atividades Complementares obrigatórias: 48h
+  - Ações de Extensão obrigatórias        : 336h (10% da carga total)
+  - Estágio: não obrigatório (opcional ao aluno)
+
+7.4 QUEBRA DE PRÉ-REQUISITO
+  - Permitida apenas para formandos ou pré-formandos (≤ 4 disciplinas restantes)
+  - Máximo de 2 disciplinas com pré-req quebrado simultaneamente
+  - Concedida no máximo em 2 semestres (consecutivos ou não)
+  - Aluno com quebra concedida que reprova NÃO pode pedir novamente para a mesma disc.
+
+7.5 APROVEITAMENTO EXTRAORDINÁRIO DE ESTUDOS
+  - Regido pela Resolução CONSEPE nº 44/2010
+  - Exige banca examinadora especial
+  - Avaliação por prova teórico-prática e/ou outros instrumentos
+
+SEÇÃO 8 — REGRAS DE COVALIDAÇÃO INTERNA (APROVEITAMENTO DE ESTUDOS)
+Não há resolução UFMT específica para covalidação de alunos transferidos citada
+explicitamente neste PPC. O PPC cita apenas o mecanismo de migração interna
+(currículo 2004→2024) e o aproveitamento extraordinário de estudos.
+
+INFERÊNCIAS RELEVANTES PARA O PROJETO:
+  a) A equivalência interna demonstra que mesmo quando a CH muda (ex.: 60h→64h),
+     a UFMT aceita o aproveitamento TOTAL se o conteúdo (ementa) for compatível.
+     → Para o sistema: variação de CH de até ~7% não deve ser fator bloqueante.
+
+  b) Quando a CH de origem é menor (ex.: Algoritmos III 60h → POO 64h), a UFMT
+     ainda aceita equivalência total desde que a ementa seja suficientemente similar.
+     → Para o sistema: o threshold de CH pode ser definido como razão mínima ~0,8
+       (CH_origem / CH_destino ≥ 0,80 para aprovação automática).
+
+  c) Disciplinas com denominações muito diferentes mas ementas equivalentes
+     (ex.: "Matemática Discreta" → "Fundamentos Matemáticos da Computação") são
+     aproveitadas integralmente.
+     → Reforça a necessidade do NLP como camada principal de decisão.
+
+  d) Disciplinas sem equivalência (Laboratório de Programação, Estágio, Equações
+     Diferenciais) ficam registradas como "Atividade Acadêmica Complementar".
+     → Para o sistema: saída "sem equivalência" deve sugerir isso.
+
+SEÇÃO 9 — GRUPOS DE PESQUISA DO IC/UFMT (CONTEXTO INSTITUCIONAL)
+Relevante para justificativa do projeto e contextualização acadêmica.
+
+  COBRA  — Computational Bioacoustic Research Unit
+  TIDENE — Tratamento Inteligente de Dados Estruturados e Não Estruturados
+  LAVI   — Laboratório de Ambientes Virtuais Interativos
+  TABA   — Tratamento de Bases Ambientais
+  CAP    — Computação em Agricultura de Precisão
+  IARA   — Grupo de Inteligência Artificial, Robótica e Automação
+  GPE-CA — Grupo de Pesquisa e Extensão em Computação Aplicada
+
+  TIDENE e IARA são os grupos mais relacionados ao projeto de covalidação.
+
+SEÇÃO 10 — CABEÇALHO SUGERIDO PARA O CSV DO DATASET
+Os campos abaixo devem compor cada linha do dataset de disciplinas:
+
+id_disc, nome_disciplina, instituicao, curso, semestre, ch_total, ch_teorica,
+ch_pratica, ch_ead, creditos, pre_requisito, area_conhecimento, nucleo,
+ementa_raw, ementa_normalizada, fonte_ppc, ano_ppc
+
+OBSERVAÇÕES PARA O SCRIPT:
+  - ementa_raw    : texto completo copiado do PPC (exatamente como consta aqui)
+  - ementa_normalizada: versão pré-processada (lowercase, sem stopwords, stemizada)
+                        — gerada pelo script, não inserida manualmente
+  - instituicao   : "UFMT" ou "UNEMAT" (duas instituições do projeto)
+  - nucleo        : "1" (Formação Geral), "2" (Aprofundamento), "3" (Integradores),
+                    "OPT" (Optativa)
+  - fonte_ppc     : nome do arquivo PDF de origem
+  - ano_ppc       : ano de vigência do PPC
+
+SEÇÃO 11 — NOTAS SOBRE O PPC DA UNEMAT (REFERÊNCIA CRUZADA)
+O PPC da UNEMAT (PPC_Ciencia_da_Computacao_UNEMAT.pdf) está disponível como
+arquivo de projeto. Os dados da UNEMAT devem ser extraídos separadamente e
+adicionados ao mesmo CSV com o campo instituicao="UNEMAT".
+
+A coluna "pre_requisito" é importante pois pode indicar a sequência lógica das
+disciplinas e reforçar a análise de compatibilidade de nível/profundidade.
+
+Para a covalidação UNEMAT→UFMT (aluno que cursa na UNEMAT e pede aproveitamento
+na UFMT), o sistema compara:
+  - linha com instituicao="UNEMAT" (disciplina cursada)
+  - linha com instituicao="UFMT"   (disciplina a ser covalidada)

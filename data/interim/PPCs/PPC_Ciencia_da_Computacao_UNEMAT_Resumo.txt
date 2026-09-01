@@ -1,0 +1,895 @@
+RESUMO ESTRUTURADO — PPC CIÊNCIA DA COMPUTAÇÃO (UNEMAT)
+Produzido para uso no projeto de Estágio: Automação da Covalidação de Disciplinas
+Fonte: PPC_Ciencia_da_Computacao_UNEMAT.pdf
+Resolução nº 028/2021 – CONEPE | vigência a partir de 2022/1
+
+SEÇÃO 1 — IDENTIFICAÇÃO DO CURSO
+
+Instituição         : Universidade do Estado de Mato Grosso (UNEMAT)
+                      "Carlos Alberto Reyes Maldonado"
+Curso               : Bacharelado em Ciência da Computação
+Unidade acadêmica   : Faculdade de Ciências Exatas e Tecnológicas (FACET)
+Campus              : Deputado Estadual "Rene Barbour" — Barra do Bugres, MT
+Resolução aprovação : Nº 028/2021 – CONEPE (29 e 30 de junho de 2021)
+Ano de criação      : 1999 (como "Tecnologia em Informática"; renomeado em 2002)
+Modalidade          : Presencial e a Distância
+Turno               : Noturno
+Regime              : Semestral (créditos)
+Vagas               : 40 vagas anuais
+Forma de ingresso   : SISU e Vestibular
+Carga horária total : 3.735 horas
+Integralização      : Mínimo 4 anos (8 semestres)
+Implementação PPC   : 2022/1 (alunos anteriores migram por equivalência)
+
+Composição da carga horária:
+  - UC I  Formação Geral e Humanística   :   180 horas (3 disciplinas × 60h)
+  - UC II Formação Específica            : 2.820 horas (disciplinas obrigatórias)
+  - UC III Formação Complementar         :   375 horas (Estágios I/II/III + TCC I/II + Ativ. Compl.)
+  - UC IV Livre Escolha                  :   180 horas (3 disciplinas × 60h livres)
+  - Atividades Complementares            :    60 horas
+  - Atividades Curriculares de Extensão  :   375 horas (10% da CH total, mínimo)
+  - TCC I + TCC II                       :   120 horas (60h cada)
+  - Estágio Supervisionado I/II/III      :   180 horas (60h cada, OBRIGATÓRIO)
+
+ATENÇÃO — DIFERENÇA CRÍTICA EM RELAÇÃO À UFMT:
+  O estágio supervisionado é OBRIGATÓRIO na UNEMAT (3 disciplinas de 60h).
+  Na UFMT, o estágio é OPCIONAL (não obrigatório).
+  Para fins de covalidação, disciplinas de estágio NÃO devem ser comparadas
+  entre si como equivalentes de disciplinas regulares do outro curso.
+
+SEÇÃO 2 — ESTRUTURA CURRICULAR (UNIDADES CURRICULARES)
+
+UC I  — Formação Geral e Humanística
+UC II — Formação Específica (disciplinas técnicas da computação)
+UC III — Formação Complementar Integradora (TCC, Estágio, Extensão)
+UC IV — Créditos de Livre Escolha (mínimo 1 da área de Ciências Humanas:
+         Filosofia, Sociologia, Ciência Política, Antropologia ou Psicologia)
+
+SEÇÃO 3 — DATASET DE DISCIPLINAS
+Formato de cada registro:
+  NOME | UC | CH_TOTAL | T | P | PRES | EAD | CRÉDITOS | PRÉ-REQUISITO | ÁREA | EMENTA
+
+NOTA PARA O SCRIPT:
+  - T = créditos/horas teóricos
+  - P = créditos/horas práticos (laboratório)
+  - PRES = horas presenciais
+  - EAD = horas à distância
+  - Na UNEMAT: 1 crédito = 15 horas-aula
+  - Todas as disciplinas têm CH = 60h (4 créditos), exceto Sistemas Multimídia (2T+2P)
+
+--------------------------------------------------------------------------------
+UC I — FORMAÇÃO GERAL E HUMANÍSTICA
+--------------------------------------------------------------------------------
+
+[1] Inglês Instrumental
+  UC          : I
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Línguas / Formação Geral
+  EMENTA      : Conscientização do Processo de Leitura; Exploração de Informação
+                Não-Linear; Não-Linguística; Cognatos e Contextos; Seletividade do Tipo
+                de Leitura; Skimming/Scanning; Levantamento de Hipótese sobre o Texto;
+                Abordagem de Pontos Gramaticais Problemáticos para Leitura; Uso do
+                Dicionário como Estratégia de Leitura.
+
+[2] Produção de Texto e Leitura
+  UC          : I
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Português / Formação Geral
+  EMENTA      : Estudo do texto: intertextualidade, texto verbal e não-verbal. Tipologia
+                textual, argumentação, estruturação de parágrafos. Prática de leitura e
+                interpretação de textos voltados para o curso. Produção de gêneros
+                acadêmicos (resumos, resenhas, artigos, relatórios, seminários, painéis).
+
+[3] Metodologia de Pesquisa Científica
+  UC          : I
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Metodologia / Formação Geral
+  EMENTA      : Estudo dos fundamentos epistemológicos e metodológicos da pesquisa
+                científica e tecnológica como atividade profissional; dos paradigmas
+                metodológicos da pesquisa (quantitativo, qualitativo e misto); dos métodos
+                e as técnicas de coleta e análise de dados quantitativos; dos métodos e as
+                técnicas de coleta e de análise de dados qualitativa; dos métodos e as
+                técnicas de coleta e de análise de dados mistos; do planejamento da
+                pesquisa (projeto de pesquisa e normalização aplicada); dos softwares de
+                apoio à pesquisa e banco de dados online; da ética aplicada à pesquisa
+                científica e tecnológica; da análise de artigos científicos, resumos simples
+                e expandido; da aplicabilidade da Pesquisa Experimental, Modelagem,
+                Desenvolvimento e Inovação Tecnológica.
+
+--------------------------------------------------------------------------------
+UC II — FORMAÇÃO ESPECÍFICA (todas CH=60h salvo Sistemas Multimídia)
+--------------------------------------------------------------------------------
+
+[4] Fundamentos da Matemática
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Matemática
+  EMENTA      : Definição de funções e suas aplicações. Função afim, quadrática,
+                modular, exponencial, logarítmica (Domínio, Imagem, gráficos), função
+                composta, funções injetivas, sobrejetivas e bijetivas, funções inversas.
+
+[5] Estatística I
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Estatística / Matemática
+  EMENTA      : Estatística Descritiva; Probabilidade; Variáveis Aleatórias Discretas e
+                suas Aplicações; Variáveis Aleatórias Contínuas e suas Aplicações;
+                Amostragem; Estimação de Parâmetros; Principais Distribuições de
+                Probabilidade.
+
+[6] Cálculo Diferencial e Integral I
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Matemática
+  EMENTA      : Funções de uma variável: Derivadas e Aplicações de Derivadas.
+                Integral Indefinida. Integral Definida. Técnicas de Integração.
+                Aplicações de Integral.
+
+[7] Matemática Discreta
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Matemática / Fundamentos de Computação
+  EMENTA      : Iteração, Indução e Recursão. Conjuntos e Álgebra de Conjuntos como
+                uma Teoria Axiomática. Par Ordenado. Funções. Funções e Formas
+                Booleanas, Álgebra Booleana, Minimização de Funções Booleanas.
+                Relações sobre Conjuntos, Relações de Equivalência e Ordem. Reticulados,
+                Monóides, Grupos, Anéis. Teoria dos Códigos, Canal Binário, Canal
+                Simétrico, Código de Blocos, Matrizes Geradoras e Verificadoras, Códigos
+                de Grupo, Códigos de Hamming. Teoria dos Domínios: Ordens Parciais
+                Completas, Continuidade, Ponto Fixo, Domínios, Espaço das Funções.
+
+[8] Geometria Analítica
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Matemática
+  EMENTA      : Conceito de vetores e seus respectivos tratamentos geométrico e
+                algébrico. Aspectos geométricos e algébricos no desenvolvimento dos
+                conceitos e aplicações de produto escalar, vetorial e misto. Estudo da
+                reta, estudo do plano e das distâncias. Estudo das Cônicas.
+
+[9] Cálculo Diferencial e Integral II
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : Cálculo Diferencial e Integral I
+  Área        : Matemática
+  EMENTA      : Funções Reais de Várias Variáveis Reais: Limites. Derivadas Parciais,
+                Derivadas Direcionais, Diferencial Total e Aplicação de Derivadas Parciais.
+                Integrais Múltiplas e suas Aplicações.
+
+[10] Álgebra Linear
+  UC          : II
+  CH_Total    : 60h | T: 3 créditos | P: 1 crédito | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Matemática
+  EMENTA      : Espaços vetoriais Euclidianos. Transformações lineares.
+                Operadores Lineares.
+
+[11] Física
+  UC          : II
+  CH_Total    : 60h | T: 3 créditos | P: 1 crédito | Pres: 60h | EaD: 0h
+  Pré-req     : Cálculo Diferencial e Integral I
+  Área        : Física
+  EMENTA      : Carga Elétrica e Campo elétrico; Lei de Coulomb; Lei de Gauss;
+                Potencial elétrico; Capacitores e dielétricos; Corrente elétrica e circuitos
+                elétricos; Campo magnético; Lei de Ampère; Lei de Faraday; Noções de
+                eletricidade de corrente alternada.
+
+[12] Introdução à Computação
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 30h | EaD: 30h
+  Pré-req     : —
+  Área        : Fundamentos de Computação
+  EMENTA      : A evolução do computador e sistemas computacionais. Sistemas e bases
+                de numeração: Base Binária e Hexadecimal. Conversão entre Bases de
+                Numeração (inteiros e não inteiros). Operações aritméticas na base
+                binária. Hardware de Computador: conceito e classificação. Software:
+                Conceito e Sistema Operacional (operação). Aspectos da profissão e do
+                mercado de trabalho na área de Ciência da Computação.
+
+[13] Algoritmo e Laboratório de Programação I
+  UC          : II
+  CH_Total    : 60h | T: 2 créditos | P: 2 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Algoritmos e Programação
+  EMENTA      : Introdução de conceitos de algoritmos e desenvolvimento de algoritmos.
+                Conceitos de variáveis e constantes, operadores aritméticos, expressões.
+                Atribuições e estruturas de controle. Metodologias para o desenvolvimento
+                de programas. Representação gráfica e textual de algoritmos. Estrutura de
+                uma linguagem procedural. Implementação de algoritmos através de
+                ferramentas auxiliares. Conceitos de estruturas básicas de dados: vetor e
+                matriz. Atividades em aulas Práticas Laboratoriais.
+
+[14] Algoritmo e Laboratório de Programação II
+  UC          : II
+  CH_Total    : 60h | T: 2 créditos | P: 2 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : Algoritmo e Laboratório de Programação I
+  Área        : Algoritmos e Programação
+  EMENTA      : Introdução aos conceitos de subprogramas, passagem de parâmetros,
+                variáveis locais e globais, recursividade. Aprofundamento nos conceitos de
+                estruturas básicas de dados: vetor, registros e matriz. Variáveis dinâmicas,
+                ponteiros. O conceito de abstração. Programação estruturada. Refinamentos
+                sucessivos. Manipulação de arquivos. Atividades em aulas Práticas
+                Laboratoriais.
+
+[15] Introdução à Rede de Computadores
+  UC          : II
+  CH_Total    : 60h | T: 3 créditos | P: 1 crédito | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Redes de Computadores
+  EMENTA      : Evolução das redes de computadores: enlace, modos e meios de
+                transmissão. Tecnologias, topologias, modelos de Arquitetura (centralizada,
+                colaborativa e distribuída) e tecnologias de transmissão LAN, MAN e WAN.
+                Pilha de Protocolos: Modelo OSI e arquitetura TCP/IP. Visão geral de
+                avaliação de redes: testbed, modelos analíticos e simulação. Desempenho:
+                vazão, atraso e jitter. Interconexão de redes: conceitos básicos de
+                comutação (switching) e Endereçamento IPv4/IPv6. Entrega,
+                Encaminhamento e Roteamento Unicast (cabeado e MANET). Comunicação
+                process-to-process: TCP e UDP.
+
+[16] Linguagens de Programação
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 30h | EaD: 30h
+  Pré-req     : —
+  Área        : Linguagens de Programação
+  EMENTA      : Conceitos. Paradigmas de linguagens de programação: (Estruturada,
+                Orientada a objetos, Funcionais, Lógicas, Orientada a eventos, Orientada a
+                aspectos). Teoria dos tipos, estrutura básica das linguagens de
+                programação.
+
+[17] Estrutura de Dados I
+  UC          : II
+  CH_Total    : 60h | T: 2 créditos | P: 2 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : Algoritmo e Laboratório de Programação II
+  Área        : Algoritmos e Programação
+  EMENTA      : Estratégias de Depuração. Estruturas de Dados Lineares e suas
+                Generalizações: Listas Ordenadas, Listas Encadeadas, Pilhas, Filas e
+                Deque. Atividades em aulas Práticas Laboratoriais.
+
+[18] Programação Orientada a Objetos
+  UC          : II
+  CH_Total    : 60h | T: 2 créditos | P: 2 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Algoritmos e Programação
+  EMENTA      : Estudo de uma linguagem de programação orientada a objetos. Paradigma
+                orientado a objetos: classes, objetos, encapsulamento, polimorfismo,
+                herança, classes abstratas, interfaces, agregação e composição. Estruturas
+                da linguagem.
+
+[19] Fundamentos de Sistemas
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 0h | EaD: 60h
+  Pré-req     : —
+  Área        : Sistemas de Informação
+  EMENTA      : Origem e Conceito da Teoria Geral dos Sistemas. Conceitos de Sistema.
+                Componentes e Relacionamentos de Sistema. Custo, Valor e Qualidade da
+                Informação. Fundamentos e Classificação de Sistemas de Informação.
+                Vantagem Competitiva da Informação. Sistemas de Informações Gerenciais
+                e de Apoio à Decisão. Componentes de Sistemas de Informação. Métodos
+                de Análise e Especificação de Requisitos de Sistemas de Informação.
+
+[20] Introdução a Banco de Dados
+  UC          : II
+  CH_Total    : 60h | T: 3 créditos | P: 1 crédito | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Banco de Dados
+  EMENTA      : Introdução a Banco de Dados: Conceito de Banco de Dados; Conceito de
+                Sistema de Gerenciamento de Banco de Dados; Administrador do Banco de
+                Dados. Arquitetura de Sistemas de Banco de Dados: Níveis da Arquitetura;
+                Arquitetura Cliente/Servidor. Modelo Relacional: Conceitos; Restrições;
+                Operações; Álgebra Relacional. Modelagem e Projeto de Banco de Dados:
+                Modelagem Conceitual. Normalização.
+
+[21] Laboratório de Redes de Computadores
+  UC          : II
+  CH_Total    : 60h | T: 0 | P: 4 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : Introdução à Rede de Computadores
+  Área        : Redes de Computadores
+  EMENTA      : Introdução aos Sistemas operacionais de Redes Windows Server e Linux
+                Based Debian. Serviço de Redes básicos: DHCP, DNS, FTP, SSH,
+                Servidor de Aplicação, Servidor de Arquivos (Controle de Domínio e
+                Gerência de usuários) e Firewall. Avaliação de desempenho de redes por
+                simulação.
+
+[22] Estrutura de Dados II
+  UC          : II
+  CH_Total    : 60h | T: 2 créditos | P: 2 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : Estrutura de Dados I
+  Área        : Algoritmos e Programação
+  EMENTA      : Árvores e suas Generalizações: Árvores Binárias, Árvores de Busca e
+                Árvores Balanceadas. Tabelas Hash. Grafos. Técnicas de Projeto de
+                Algoritmos: Método da Força Bruta, Pesquisa Exaustiva, Algoritmo Guloso,
+                Dividir e Conquistar, Backtracking. Atividades práticas laboratoriais.
+
+[23] Fundamentos da Eletrônica
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 30h | EaD: 30h
+  Pré-req     : —
+  Área        : Hardware / Eletrônica
+  EMENTA      : Propriedades Eletrônicas de Materiais. Semicondutores, Junções
+                Semicondutoras e Diodos Semicondutores. Transistores Bipolares e de
+                Efeito de Campo. Circuitos Integrados Lineares. Amplificadores
+                Operacionais. Multivibradores e Osciladores.
+
+[24] Engenharia de Software I
+  UC          : II
+  CH_Total    : 60h | T: 3 créditos | P: 1 crédito | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Engenharia de Software
+  EMENTA      : Introdução à Engenharia de Software. Processos de desenvolvimento de
+                software: cascata; espiral, Incremental, métodos ágeis; orientado reuso;
+                prototipação; UML; Projeto de Software com UML.
+
+[25] Arquitetura e Organização de Computadores
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 30h | EaD: 30h
+  Pré-req     : —
+  Área        : Arquitetura e Organização de Computadores
+  EMENTA      : Organização de Computadores: Memórias, Unidades Centrais de
+                Processamento, Entrada e Saída. Modos de Endereçamento, Mecanismos
+                de Interrupção e de Exceção. Barramento, Comunicações, Interfaces e
+                Periféricos. Organização de Memória. Memória Auxiliar. Arquiteturas RISC
+                e CISC. Pipeline. Paralelismo de Baixa Granularidade. Processadores
+                Superescalares e Superpipeline. Multiprocessadores. Multicomputadores.
+                Arquiteturas Paralelas e não Convencionais. Sistemas de Numeração e
+                Códigos. Aritmética Binária.
+
+[26] Teoria da Computação
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h (*)
+  Pré-req     : —
+  Área        : Teoria da Computação
+  EMENTA      : Introdução à Linguagens Formais: Operações, fechamento kleene,
+                gramáticas, linguagens regulares; expressões regulares e autômatos finitos
+                determinísticos (AFD) e não determinísticos (AFND); Máquinas de Turing;
+                Linguagens livres de contexto; Decidibilidade e Redutibilidade.
+  (*) Nota: na tabela de equivalência aparece como "Linguagens Formais e Autômatos"
+      que mapeou para "Teoria da Computação" no PPC atual.
+
+[27] Laboratório de Banco de Dados
+  UC          : II
+  CH_Total    : 60h | T: 0 | P: 4 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : — (pré-req não explicitado no ementário, mas logicamente requer Intro BD)
+  Área        : Banco de Dados
+  EMENTA      : Linguagens de Consulta: Comandos de Definição; Comandos de
+                Manipulação; Comandos de Controle; Expressões. Sistemas de
+                Gerenciamento de Bancos de Dados (SGBD): Principais SGBDs;
+                Armazenamento e Indexação; Sintonização (Tuning); Gerenciamento de
+                Transações; Controle de Concorrência; Recuperação após Falha;
+                Segurança e Integridade.
+
+[28] Análise de Algoritmos
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 30h | EaD: 30h
+  Pré-req     : —
+  Área        : Algoritmos e Programação
+  EMENTA      : Medidas de Complexidade, Análise Assintótica de Limites de
+                Complexidade, Técnicas de Prova de Cotas Inferiores. Notação "Big O",
+                "Little o", "Omega" e "Theta". Medidas Empíricas de Performance. O Uso
+                de Relações de Recorrência para Análise de Algoritmos Recursivos.
+                Análise de Algoritmos Iterativos e Recursivos.
+
+[29] Sistemas Operacionais
+  UC          : II
+  CH_Total    : 60h | T: 3 créditos | P: 1 crédito | Pres: 45h | EaD: 15h
+  Pré-req     : —
+  Área        : Sistemas Operacionais
+  EMENTA      : Conceito de Processo. Gerência de Processos/Processador. Comunicação,
+                Concorrência e Sincronização de Processos. Gerenciamento de Memória:
+                Memória Virtual, Paginação, Segmentação e Swap. Gerenciamento de
+                Arquivos. Gerenciamento de Dispositivos de Entrada/Saída. Alocação de
+                Recursos.
+
+[30] Sistemas Multimídia
+  UC          : II
+  CH_Total    : 60h | T: 2 créditos | P: 2 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Multimídia / Computação
+  EMENTA      : Introdução a Sistemas Multimídia/Hipermídia. Autoria: Plataformas para
+                Multimídia; Processo de Desenvolvimento de Aplicações Multimídia.
+                Ferramentas de Desenvolvimento. Áudio: Propriedades Físicas do Som,
+                Representação Digital, Processamento e Síntese de Som. Imagens:
+                Representação Digital, Dispositivos Gráficos, Processamento. Desenhos:
+                Representação de Figuras. Vídeo: Interfaces, Processamento. Animação.
+                Aulas práticas laboratoriais.
+
+[31] Computação Gráfica
+  UC          : II
+  CH_Total    : 60h | T: 2 créditos | P: 2 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Computação Gráfica
+  EMENTA      : Origem e objetivos da computação gráfica. Dispositivos e primitivas de
+                entrada e saída. Sistemas e equipamentos gráficos. Algoritmos para
+                conversão matricial e preenchimento de primitivas gráficas. Transformações
+                bidimensionais e tridimensionais. Transformações de projeção paralela e
+                perspectiva; câmera virtual; transformação entre sistemas de coordenadas
+                3D. Visualização 3D: projeções, modelos, iluminação e eliminação de
+                superfícies ocultas.
+
+[32] Sistemas Digitais
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : Matemática Discreta
+  Área        : Hardware / Arquitetura
+  EMENTA      : Funções e Portas Lógicas. Circuitos Lógicos, Álgebra de Boole e
+                Simplificação de Circuitos. Circuitos Combinacionais. Circuitos
+                Sequenciais. Introdução aos microcontroladores.
+
+[33] Engenharia de Software II
+  UC          : II
+  CH_Total    : 60h | T: 3 créditos | P: 1 crédito | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Engenharia de Software
+  EMENTA      : Gerência de Projetos. Verificação e Validação. Qualidade de Software.
+                Melhoria de Processos: CMMI, MPSBr. Evolução de Software.
+                Gerenciamento de configuração e Mudanças.
+
+[34] Tópicos Especiais em Banco de Dados
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 0h | EaD: 60h
+  Pré-req     : —
+  Área        : Banco de Dados
+  EMENTA      : Bancos de Dados de Objetos: Conceitos; Padrões, Linguagens e Projeto;
+                Bancos de Dados Objeto-Relacional. Banco de Dados Distribuídos:
+                Conceitos; Tipos; Controle de Concorrência e Recuperação. Business
+                Intelligence: Conceitos; Data Warehouse e OLAP; Data Mining. Tecnologias
+                Emergentes: Banco de Dados Temporais; Bancos de Dados Dedutivos;
+                Bancos de Dados de Internet e XML; Bancos de Dados Móveis; Bancos de
+                Dados de Multimídia; Banco de Dados NoSQL; Big Data.
+
+[35] Interação Homem e Computador
+  UC          : II
+  CH_Total    : 60h | T: 3 créditos | P: 1 crédito | Pres: 30h | EaD: 30h
+  Pré-req     : —
+  Área        : IHC
+  EMENTA      : Fatores Humanos em Software Interativo: Teoria, Princípios e Regras
+                Básicas. Estilos Interativos. Linguagens de Comandos. Manipulação Direta.
+                Dispositivos de Interação. Padrões para Interface. Usabilidade: Definição
+                e Métodos para Avaliação. Realidade Virtual: Natureza e Benefícios.
+                Componentes: Gráficos e Sons. A Natureza da Interação com o Usuário e
+                Ambientes Virtuais. Ergonomia.
+
+[36] Inteligência Computacional
+  UC          : II
+  CH_Total    : 60h | T: 2 créditos | P: 2 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Inteligência Artificial
+  EMENTA      : Fundamentos da Inteligência computacional. Lógica de primeira ordem.
+                Representação do conhecimento. Sistemas Especialistas. Agentes e
+                Problemas de Buscas. Lógica Fuzzy. Redes Neurais e Algoritmos
+                Genéticos. Aprendizado de Máquina. Processamento de Linguagem Natural.
+
+[37] Sistemas Distribuídos
+  UC          : II
+  CH_Total    : 60h | T: 3 créditos | P: 1 crédito | Pres: 30h | EaD: 30h
+  Pré-req     : Introdução à Rede de Computadores
+  Área        : Sistemas Distribuídos
+  EMENTA      : Conceito de Sistemas Distribuídos: Gerência de processos, middleware,
+                Computação em Nuvem, Computação em Grade, Redes de Sensores,
+                desafios e tendências. Primitivas de Sistema: funções execs, fork, e
+                controle de processos. Problemas Básicos em Computação Distribuída:
+                Concorrência de Processos, Exclusão Mútua (threads e semáforos),
+                deadlock e algoritmos de exclusão mútua. Comunicação distribuída:
+                sockets, Difusão de Mensagens, comunicação de grupo e Remote Procedure
+                Call (RPC). Sincronização de Relógios: algoritmos de sincronização de
+                relógios. Tolerância a Falhas. Segurança: mecanismos de segurança
+                e Firewall.
+
+[38] Computação Forense
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 0h | EaD: 60h
+  Pré-req     : —
+  Área        : Segurança / Computação
+  EMENTA      : Introdução à Computação Forense. Modelos de Processo de Investigação;
+                Procedimentos: preparação; coleta de dados; análise dos dados;
+                apresentação dos resultados. Ferramentas Periciais. Crimes Digitais e
+                Ameaças Digitais. Mecanismos de Proteção. Desafios e Oportunidades.
+
+[39] Gerenciamento de Projetos de Software
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 0h | EaD: 60h
+  Pré-req     : —
+  Área        : Engenharia de Software
+  EMENTA      : Definição de projeto e gerência de projetos. O Guia PMBOK. Áreas de
+                conhecimento da gerência de projetos. Iniciação, planejamento, execução,
+                controle e encerramento de projetos. Estimativas de tempo e custos de
+                projetos de software. Ferramentas de gerenciamento de projetos.
+                Gerenciamento de riscos em projetos de desenvolvimento de software.
+                Metodologia SCRUM (origem, papéis e cerimônias). Modelos de Melhoria
+                de processo de software.
+
+[40] Realidade Virtual e Aumentada
+  UC          : II (*)
+  CH_Total    : 60h | T: 2 créditos | P: 2 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Inteligência Artificial / Computação Gráfica
+  EMENTA      : Lógica Fuzzy. Redes Neurais e Algoritmos Genéticos. Aprendizado de
+                Máquina. Aprendizado Indutivo. Sistemas Especialistas. Processamento de
+                Linguagem Natural. Agentes Inteligentes. Robótica.
+  (*) ATENÇÃO: A ementa desta disciplina descreve IA avançada (não RV/RA).
+      É provável que a ementa da disciplina "Realidade Virtual e Aumentada"
+      tenha sido trocada com a de outra disciplina (possivelmente "Inteligência
+      Computacional II" do currículo anterior). O nome é RV e Aumentada mas
+      o conteúdo da ementa é de IA. Para o NLP, considerar ambas as áreas.
+
+[41] Jogos e Entretenimento Digital
+  UC          : II
+  CH_Total    : 60h | T: 0 | P: 4 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Computação Gráfica / Desenvolvimento de Sistemas
+  EMENTA      : Introdução aos Jogos Digitais: conceitos básicos; histórico; categorias;
+                mercado. Projeto de Jogos: arquitetura; ferramentas; processo de
+                desenvolvimento. Desenvolvimento de Jogos: game design; estrutura;
+                algoritmos; componentes. Outros Aplicativos de Entretenimento. Redes
+                Sociais. TV Digital.
+
+[42] Automação e Controle
+  UC          : II
+  CH_Total    : 60h | T: 2 créditos | P: 2 créditos | Pres: 60h | EaD: 0h
+  Pré-req     : —
+  Área        : Sistemas Embarcados / Hardware
+  EMENTA      : Sistemas em Malha Aberta e Fechada. Controladores e Compensadores.
+                Sensores, Transdutores e Atuadores. Sistemas de Aquisição de Dados,
+                Monitoração e Controle. Simulação de Modelos de Sistemas. Elementos e
+                Sistemas de Automação Industrial (CNC, Máquinas, Manipuladores, Robôs
+                Industriais, Inspeção e Medição). Ambiente de Manufatura Integrada por
+                Computadores (CIM, CAE, CAD, CAM). Tópicos de Robótica.
+
+[43] Governança em TI
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 30h | EaD: 30h
+  Pré-req     : —
+  Área        : Sistemas de Informação / Gestão
+  EMENTA      : Empreendedorismo: Conceito e Estudo dos Mecanismos e Procedimentos
+                para Criação de Empresas. Perfil do Empreendedor. Plano de negócios.
+                Sistemas de Gerenciamento, Técnicas de Negociação. Qualidade e
+                Competitividade. Marketing, Business Project Management - BPM.
+                COBIT: Conceito e relação de Governança corporativa e Governança de TI.
+                ITIL: Visão geral do ITIL V3 e seus principais conceitos e benefícios;
+                Conceitos de serviços, gerenciamento de serviço, processos, funções e
+                papéis. Gestão de projetos – PMBOK: Gerência de Projetos.
+
+[44] Telecomunicações
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 0h | EaD: 60h
+  Pré-req     : —
+  Área        : Redes / Telecomunicações
+  EMENTA      : Princípios da Teoria da Informação: Codificação da Informação e sua
+                Medida, Entropia de Código. Transmissão da Informação e Modelagem do
+                Sistema de Transmissão, Fluxo de Informação por um Canal. Transmissão
+                Analógica e Digital. Princípios Básicos de Telefonia, Sistemas de
+                Comutação. Técnicas de Modulação. Técnicas de Multiplexação.
+                Comunicações sem Fio. Comunicação Ótica.
+
+[45] Introdução à Internet das Coisas (IoT)
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 30h | EaD: 30h
+  Pré-req     : —
+  Área        : Sistemas Distribuídos / Redes
+  EMENTA      : Conceito de internet das coisas - IoT. Histórico e evolução. Topologia.
+                Tecnologias para suporte ao IoT, protocolos. Interoperabilidade de
+                sistemas. Conexão de equipamentos: computadores, celulares, objetos,
+                equipamentos, eletrodomésticos, sensores, dispositivos diversos.
+                Desenvolvimento de soluções e tendências de mercado na IoT.
+                Plataformas de Computação na Nuvem para IoT.
+
+[46] Inovação em Tecnologias Digitais
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 30h | EaD: 30h
+  Pré-req     : —
+  Área        : Empreendedorismo / Formação Geral
+  EMENTA      : Conceito de Inovação. Tipos de Inovação. Gerenciamento do processo de
+                inovação. Inovação disruptiva. Políticas de inovação e desenvolvimento.
+                Produção e transferência de conhecimento. Desafios do desenvolvimento
+                tecnológico no Brasil. Tendências em tecnologias digitais.
+
+[47] Cálculo Numérico
+  UC          : II
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : Cálculo Diferencial e Integral II
+  Área        : Métodos Numéricos / Matemática
+  EMENTA      : Análise de erro, Zero ou Raízes de funções Reais, Sistemas Lineares,
+                Interpolação Polinomial, Ajuste de Curvas e Aproximação de funções,
+                Integração Numérica.
+
+--------------------------------------------------------------------------------
+UC III — FORMAÇÃO COMPLEMENTAR INTEGRADORA
+--------------------------------------------------------------------------------
+
+[48] Estágio Supervisionado I
+  UC          : III
+  CH_Total    : 60h | T: 0 | P: 4 créditos | Campo: 60h
+  Pré-req     : 55% dos créditos do curso
+  Área        : Estágio (não comparar com disciplinas regulares)
+  EMENTA      : Definição do local do estágio e documentação necessária; Plano de
+                Atividades; Coleta de dados. Desenvolvimento das atividades relacionadas
+                à Resolução Interna sobre Atividades de Estágio Supervisionado do Curso
+                de Ciência da Computação.
+
+[49] Estágio Supervisionado II
+  UC          : III
+  CH_Total    : 60h | T: 0 | P: 4 créditos | Campo: 60h
+  Pré-req     : Estágio Supervisionado I
+  Área        : Estágio
+  EMENTA      : Execução do Plano de Atividades; Desenvolvimento das atividades
+                relacionadas à Resolução Interna sobre Atividades de Estágio
+                Supervisionado do Curso de Ciência da Computação.
+
+[50] Estágio Supervisionado III
+  UC          : III
+  CH_Total    : 60h | T: 0 | P: 4 créditos | Campo: 60h
+  Pré-req     : Estágio Supervisionado II
+  Área        : Estágio
+  EMENTA      : Execução do Plano de Atividades; Escrita do Relatório Final do Estágio
+                Supervisionado. Desenvolvimento das atividades relacionadas à Resolução
+                Interna sobre Atividades de Estágio Supervisionado do Curso de Ciência
+                da Computação.
+
+[51] Trabalho de Conclusão de Curso I
+  UC          : III
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 60h | EaD: 0h
+  Pré-req     : Metodologia de Pesquisa Científica + 75% dos créditos
+  Área        : TCC
+  EMENTA      : Elaboração de projeto de pesquisa ao nível de graduação.
+
+[52] Trabalho de Conclusão de Curso II
+  UC          : III
+  CH_Total    : 60h | T: 4 créditos | P: 0 | Pres: 0h | EaD: 60h
+  Pré-req     : Trabalho de Conclusão de Curso I
+  Área        : TCC
+  EMENTA      : Elaboração de monografia de conclusão de curso: Estrutura e
+                normalização; coesão e coerência textual.
+
+--------------------------------------------------------------------------------
+UC IV — LIVRE ESCOLHA (mínimo 180h, ao menos 1 de Ciências Humanas)
+Disciplinas livres não têm ementa fixa no PPC; são escolhidas pelo aluno.
+Obrigatoriamente ao menos 1 de: Filosofia, Sociologia, Ciência Política,
+Antropologia ou Psicologia (todas 60h).
+--------------------------------------------------------------------------------
+
+SEÇÃO 4 — MAPEAMENTO DE ÁREAS DE CONHECIMENTO (PARA ÁRVORE DE DECISÃO)
+
+ÁREA                                  | DISCIPLINAS UNEMAT
+--------------------------------------+----------------------------------------------
+Algoritmos e Programação              | Algoritmo e Lab. Prog. I, Algoritmo e Lab. Prog. II,
+                                      | Estrutura de Dados I, Estrutura de Dados II,
+                                      | Programação Orientada a Objetos, Análise de Algoritmos
+Arquitetura e Organização             | Arquitetura e Organização de Computadores,
+                                      | Sistemas Digitais, Fundamentos da Eletrônica
+Banco de Dados                        | Introdução a Banco de Dados,
+                                      | Laboratório de Banco de Dados,
+                                      | Tópicos Especiais em Banco de Dados
+Computação Gráfica / Multimídia       | Computação Gráfica, Sistemas Multimídia,
+                                      | Jogos e Entretenimento Digital
+Engenharia de Software                | Engenharia de Software I, Engenharia de Software II,
+                                      | Gerenciamento de Projetos de Software
+Fundamentos de Computação             | Introdução à Computação, Teoria da Computação
+Humanidades / Gestão                  | Governança em TI, Inovação em Tecnologias Digitais
+IHC                                   | Interação Homem e Computador
+Inteligência Artificial               | Inteligência Computacional, Realidade Virtual e Aumentada (*)
+Linguagens de Programação             | Linguagens de Programação
+Matemática                            | Fundamentos da Matemática, Geometria Analítica,
+                                      | Cálculo I, Cálculo II, Álgebra Linear,
+                                      | Matemática Discreta, Cálculo Numérico,
+                                      | Estatística I, Física
+Metodologia                           | Metodologia de Pesquisa Científica
+Redes de Computadores                 | Introdução à Rede de Computadores,
+                                      | Laboratório de Redes de Computadores,
+                                      | Telecomunicações
+Segurança / Forense                   | Computação Forense
+Sistemas Distribuídos                 | Sistemas Distribuídos, Introdução à IoT
+Sistemas de Informação                | Fundamentos de Sistemas
+Sistemas Embarcados / Hardware        | Automação e Controle
+Sistemas Operacionais                 | Sistemas Operacionais
+TCC / Formação Complementar           | TCC I, TCC II (+ Estágios, fora da comparação)
+Formação Geral                        | Inglês Instrumental, Produção de Texto e Leitura
+
+SEÇÃO 5 — TABELA DE EQUIVALÊNCIA INTERNA (currículo antigo → PPC 2022)
+Fonte: Seção 3.3 do PPC — demonstra como a própria UNEMAT trata covalidação.
+Pode ser usado como ground truth para validar o modelo.
+
+Antiga (pré-2022)                     | Atual (2022)                              | CH
+--------------------------------------+-------------------------------------------+----
+Fundamentos da Matemática Elementar   | Fundamentos da Matemática                 | 60
+Probabilidade e Estatística           | Estatística I                             | 60
+Língua Portuguesa                     | Eletiva livre I (UC IV)                   | 60
+Inglês Instrumental                   | Inglês Instrumental                       | 60
+Introdução à Computação               | Introdução à Computação                   | 60
+Algoritmo e Lab. Prog. I              | Algoritmo e Lab. Prog. I                  | 60
+Cálculo Diferencial e Integral I      | Cálculo Diferencial e Integral I          | 60
+Geometria Analítica                   | Geometria Analítica                       | 60
+Produção de Texto e Leitura           | Produção de Texto e Leitura               | 60
+Algoritmo e Lab. Prog. II             | Algoritmo e Lab. Prog. II                 | 60
+Introdução à Rede de Computadores     | Introdução à Rede de Computadores         | 60
+Linguagens de Programação             | Linguagens de Programação                 | 60
+Cálculo II                            | Cálculo Diferencial e Integral II         | 60
+Álgebra Linear                        | Álgebra Linear                            | 60
+Estrutura de Dados I                  | Estrutura de Dados I                      | 60
+Linguagens Formais e Autômatos        | Teoria da Computação                      | 60
+Fundamentos de Sistemas               | Fundamentos de Sistemas                   | 60
+Matemática Discreta                   | Matemática Discreta                       | 60
+Cálculo Numérico                      | Cálculo Numérico                          | 60
+Introdução a Banco de Dados           | Introdução a Banco de Dados               | 60
+Laboratório de Redes de Computadores  | Laboratório de Redes de Computadores      | 60
+Estrutura de Dados II                 | Estrutura de Dados II                     | 60
+Fundamentos da Eletrônica             | Fundamentos da Eletrônica                 | 60
+Física I                              | Física                                    | 60
+Engenharia de Software I              | Engenharia de Software I                  | 60
+Arq. e Organização de Computadores   | Arq. e Organização de Computadores        | 60
+Compiladores                          | Programação Orientada a Objetos           | 60 (*)
+Laboratório de Banco de Dados         | Laboratório de Banco de Dados             | 60
+Análise de Algoritmos                 | Análise de Algoritmos                     | 60
+Sistemas Operacionais                 | Sistemas Operacionais                     | 60
+Sistemas Multimídia                   | Sistemas Multimídia                       | 60
+Computação Gráfica                    | Computação Gráfica                        | 60
+Sistemas Digitais                     | Sistemas Digitais                         | 60
+Engenharia de Software II             | Engenharia de Software II                 | 60
+Tópicos Especiais em BD               | Tópicos Especiais em Banco de Dados       | 60
+Interação Homem e Computador          | Interação Homem e Computador              | 60
+Inteligência Computacional I          | Inteligência Computacional                | 60
+Sistemas Distribuídos                 | Sistemas Distribuídos                     | 60
+Computação Forense                    | Computação Forense                        | 60
+Gerenciamento de Projetos de Software | Gerenciamento de Projetos de Software     | 60
+Estágio Supervisionado II (120h)      | Estágio Sup. II + Introdução a IoT (120h) | equiv. parcial
+Inteligência Computacional II (60h)   | Realidade Virtual e Aumentada             | 60
+Jogos e Entretenimento Digital        | Jogos e Entretenimento Digital            | 60
+Sistemas Embarcados                   | Automação e Controle                      | 60
+Governança em TI                      | Governança em TI                          | 60
+Telecomunicações                      | Telecomunicações                          | 60
+Estágio Supervisionado III (120h)     | Estágio Sup. III + Inovação Tec. Dig.    | equiv. parcial
+Teoria e Métodos de Pesquisa          | Metodologia de Pesquisa Científica        | 60
+TCC I                                 | TCC I                                     | 60
+TCC II                                | TCC II                                    | 60
+
+(*) "Compiladores" mapeou para "Programação Orientada a Objetos" — indica que
+    ementas muito diferentes podem ter sido equivalenciadas por necessidade curricular,
+    não por semelhança de conteúdo. Validar com atenção no sistema.
+
+SEÇÃO 6 — PARÂMETROS INSTITUCIONAIS DA UNEMAT (PARA ÁRVORE DE DECISÃO)
+
+6.1 AVALIAÇÃO DISCENTE
+  - Frequência mínima          : 75% da carga horária
+  - Sistema de avaliação       : nota ou conceito (contínuo, cumulativo)
+  - Nota mínima para aprovação : conforme Normatização Acadêmica da UNEMAT
+    (não especificada numericamente no PPC — consultar Resolução CONEPE nº 54/2011)
+
+6.2 CRÉDITOS E CARGA HORÁRIA
+  - Padrão de cada disciplina  : 60 horas / 4 créditos (salvo Estágio e TCC)
+  - 1 crédito UNEMAT           : 15 horas-aula
+  - TODAS as disciplinas regulares têm EXATAMENTE 60h na UNEMAT
+    → Isso simplifica muito a comparação de CH com a UFMT
+
+6.3 INTEGRALIZAÇÃO
+  - Mínimo: 8 semestres (4 anos) | Máximo: 14 semestres (7 anos)
+  - Atividades Complementares obrigatórias : 60 horas
+  - Atividades Curriculares de Extensão    : 375 horas (10% da CH total)
+  - Estágio Supervisionado                 : 180 horas (OBRIGATÓRIO)
+
+6.4 MOBILIDADE ESTUDANTIL
+  - Prevista resolução 087/2015-UNEMAT
+  - Mínimo 10% dos créditos podem ser cursados em outros Cursos/Campi/IES
+  - Instrução Normativa 003/2019-UNEMAT rege procedimentos de migração
+
+6.5 COVALIDAÇÃO DE ESTÁGIO
+  - Acadêmico com mínimo 12 meses ininterruptos de atividade profissional
+    na área de Computação pode solicitar convalidação (Art. 9º do Reg. de Estágio).
+  - Pede-se relatório escrito + apresentação de seminário.
+
+SEÇÃO 7 — ANÁLISE COMPARATIVA UNEMAT × UFMT (PARA O SISTEMA)
+
+7.1 DISCIPLINAS COM NOME IDÊNTICO OU QUASE IDÊNTICO (candidatas a equivalência total)
+    Comparação: UNEMAT (60h) × UFMT (64h) — diferença de CH ≈ 6,25% → abaixo do threshold
+
+  UNEMAT                               | UFMT
+  -------------------------------------+------------------------------------------
+  Algoritmo e Lab. Prog. I (60h)       | Algoritmos I (96h) — CH maior; ementa similar
+  Algoritmo e Lab. Prog. II (60h)      | Algoritmos II (96h) — CH maior; ementa similar
+  Cálculo Diferencial e Integral I     | Cálculo I (96h) — CH maior; ementa similar
+  Cálculo Diferencial e Integral II    | Cálculo II (96h) — CH maior; ementa similar
+  Geometria Analítica (60h)            | Vetores e Geometria Analítica A (64h) — similar
+  Álgebra Linear (60h)                 | Introdução à Álgebra Linear (64h) — similar
+  Matemática Discreta (60h)            | Fund. Matemáticos da Computação (64h) — similar
+  Estatística I (60h)                  | Probabilidade e Estatística (64h) — similar
+  Introdução à Computação (60h)        | Fundamentos da Computação (64h) — similar
+  Estrutura de Dados I + II (2×60h)    | Estrutura de Dados (64h) — UNEMAT separa em 2
+  Introdução a Banco de Dados (60h)    | Banco de Dados (64h) — similar
+  Laboratório de Banco de Dados (60h)  | Projeto de Banco de Dados (64h) — similar
+  Análise de Algoritmos (60h)          | Projeto e Análise de Algoritmos (64h) — similar
+  Sistemas Operacionais (60h)          | Sistemas Operacionais (64h) — similar
+  Computação Gráfica (60h)             | Computação Gráfica (64h) — similar
+  Engenharia de Software I (60h)       | Engenharia de Software (64h) — similar (parte)
+  Arquitetura e Org. Computadores(60h) | Arquitetura de Computadores I + II (2×64h)
+  Programação Orientada a Objetos(60h) | Programação Orientada a Objetos (64h) — similar
+  Teoria da Computação (60h)           | TLF, Autômatos e Computabilidade (64h) — similar
+  Interação Homem e Computador (60h)   | Interação Humano-Computador (64h) — similar
+  Inteligência Computacional (60h)     | Inteligência Artificial (64h) — similar
+  Sistemas Distribuídos (60h)          | Sistemas Distribuídos (64h) — similar
+  Introdução à Rede Computadores(60h)  | Redes de Computadores I (64h) — similar
+  Metodologia de Pesquisa Cient.(60h)  | Metodologia Científica (64h) — similar
+  TCC I (60h)                          | TCC I (32h) — CH DIFERENTE (UNEMAT 60h, UFMT 32h)
+  TCC II (60h)                         | TCC II (32h) — CH DIFERENTE (UNEMAT 60h, UFMT 32h)
+
+7.2 DISCIPLINAS EXCLUSIVAS DA UNEMAT (sem equivalente óbvio na UFMT)
+  - Física (60h)
+  - Fundamentos da Eletrônica (60h)
+  - Sistemas Digitais (60h) → parcialmente coberto por Lógica Digital e Circuitos (UFMT)
+  - Linguagens de Programação (60h) → similar a Conceitos de LP (UFMT)
+  - Fundamentos de Sistemas (60h) → similar a Sistemas de Informação (UFMT)
+  - Sistemas Multimídia (60h) → sem equivalente direto na UFMT
+  - Tópicos Especiais em BD (60h) → sem equivalente direto
+  - Laboratório de Redes (60h) → sem equivalente direto
+  - Computação Forense (60h) → sem equivalente direto
+  - Gerenciamento de Projetos de Software → similar a Engenharia de Software (UFMT)
+  - Governança em TI (60h) → sem equivalente direto
+  - Telecomunicações (60h) → sem equivalente direto
+  - Introdução à IoT (60h) → sem equivalente direto
+  - Inovação em Tecnologias Digitais (60h) → similar a Inovação e Empreendedorismo (UFMT)
+  - Automação e Controle (60h) → sem equivalente direto
+  - Jogos e Entretenimento Digital → sem equivalente direto
+  - Realidade Virtual e Aumentada (60h) → sem equivalente direto
+
+7.3 DISCIPLINAS EXCLUSIVAS DA UFMT (sem equivalente óbvio na UNEMAT)
+  - Lógica (64h) → parcialmente em Matemática Discreta (UNEMAT)
+  - Lógica Digital e Circuitos (64h) → parcialmente em Sistemas Digitais (UNEMAT)
+  - Compiladores (64h) + Projeto de Compiladores (32h) → sem equivalente direto
+  - Ciência de Dados (64h) → parcialmente em Inteligência Computacional (UNEMAT)
+  - Segurança de Redes (64h) → parcialmente em Computação Forense (UNEMAT)
+  - Redes de Computadores II (64h) → sem equivalente direto (UNEMAT só tem Lab. Redes)
+  - Tecnologia e Sociedade (64h) → sem equivalente direto
+  - Inovação e Empreendedorismo (64h) → similar a Inovação Tecnologias Digitais (UNEMAT)
+  - Interação Humano-Computador (64h UFMT) ≈ Interação Homem e Computador (60h UNEMAT)
+
+7.4 INFERÊNCIAS CRÍTICAS PARA O THRESHOLD DO SISTEMA
+  a) UNEMAT usa 60h para tudo; UFMT usa 64h para maioria das disciplinas.
+     Razão CH: 60/64 = 0,9375 — bem acima do threshold de 0,80 → equivalência plena OK.
+
+  b) Casos onde UNEMAT divide em 2 disciplinas o que UFMT faz em 1:
+     - Estrutura de Dados I + II (2×60h = 120h) vs Estrutura de Dados UFMT (64h)
+     - Engenharia de Software I + II (2×60h = 120h) vs Engenharia de Software UFMT (64h)
+     - Arq. e Org. de Computadores (60h) vs Arq. Computadores I + II (2×64h = 128h)
+     → Nesses casos o sistema precisa tratar equivalências 2-para-1 ou 1-para-2.
+     → Regra sugerida: se soma das CH das disciplinas de origem ≥ 0,80 da CH destino,
+       aproveitamento pode ser parcial ou total conforme ementa.
+
+  c) TCC: UNEMAT = 60h cada (TCC I + TCC II). UFMT = 32h cada.
+     → UNEMAT tem carga maior; aluno da UNEMAT pedindo aproveitamento na UFMT
+       tem CH superior à exigida — favorável ao aproveitamento.
+
+  d) Estágio: obrigatório UNEMAT (180h), opcional UFMT.
+     → Estágio cursado na UNEMAT NÃO deve ser comparado a disciplinas regulares da UFMT
+       para fins de covalidação de conteúdo. Trata-se de modalidade diferente.
+
+SEÇÃO 8 — CABEÇALHO SUGERIDO PARA O CSV (MESMO DO PPC UFMT)
+
+id_disc, nome_disciplina, instituicao, curso, semestre, ch_total, ch_teorica,
+ch_pratica, ch_ead, creditos, pre_requisito, area_conhecimento, nucleo,
+ementa_raw, ementa_normalizada, fonte_ppc, ano_ppc
+
+CAMPOS ESPECÍFICOS DA UNEMAT:
+  - instituicao   : "UNEMAT"
+  - nucleo        : "UC_I", "UC_II", "UC_III", "UC_IV"
+  - semestre      : não definido explicitamente no PPC; usar 0 se não for possível mapear
+  - ch_teorica    : baseado em créditos × 15h (para T)
+  - ch_pratica    : baseado em créditos × 15h (para P)
+
+SEÇÃO 9 — DADOS NORMATIVOS RELEVANTES DO ESTÁGIO (RESOLUÇÃO 028/2012-CONEPE)
+
+ATENÇÃO — Esta é a mesma resolução que governa o ESTÁGIO DO PROJETO DE COVALIDAÇÃO
+(Estágio Supervisionado I/II/III do curso). O número 028/2012 (estágio) é diferente
+do 028/2021 (aprovação do PPC).
+
+Para o projeto de estágio supervisionado do aluno (Gustav), a norma aplicável é:
+  - Resolução nº 028/2012–CONEPE (Regulamento Geral de Estágio da UNEMAT)
+
+Requisitos do Estágio Supervisionado do curso de Ciência da Computação – UNEMAT:
+  - Pré-req para Estágio I : 55% dos créditos do curso
+  - CH total               : 180h (3 × 60h)
+  - Avaliação              : Relatório Final + Apresentação de Seminário
+  - Convalidação possível  : Sim, com 12 meses de experiência profissional na área

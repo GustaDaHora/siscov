@@ -104,7 +104,9 @@ print()
 
 # EXPORTAR
 base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUTPUT = os.path.join(base_dir, "data", "dataset_pares.csv")
+output_dir = os.path.join(base_dir, "data", "processed")
+os.makedirs(output_dir, exist_ok=True)
+OUTPUT = os.path.join(output_dir, "dataset_pares.csv")
 df.to_csv(OUTPUT, index=False, encoding="utf-8-sig")
 print(f"Arquivo salvo: {OUTPUT}")
 print(f"Colunas: {list(df.columns)}")

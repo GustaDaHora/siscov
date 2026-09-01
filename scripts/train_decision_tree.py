@@ -56,9 +56,9 @@ def prepare_features(df):
     return df
 
 def main():
-    csv_path = "data/dataset_pares.csv"
+    csv_path = "data/processed/dataset_pares.csv"
     if not os.path.exists(csv_path):
-        csv_path = "../data/dataset_pares.csv"
+        csv_path = "../data/processed/dataset_pares.csv"
         
     print(f"Carregando dataset de {csv_path}...")
     df = pd.read_csv(csv_path)

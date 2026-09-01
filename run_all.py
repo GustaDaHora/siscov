@@ -65,6 +65,12 @@ def main():
             success = run_command([sys.executable, os.path.basename(script)], f, cwd="notebooks")
             if not success:
                 print(f"Warning: Script {script} had errors.")
+            # Limpar o script .py convertido para manter a pasta notebooks/ limpa
+            if os.path.exists(script):
+                try:
+                    os.remove(script)
+                except Exception:
+                    pass
                 
         # Step 3: Run Decision Tree Training
         print("\n[3/4] Running Decision Tree Training...")
