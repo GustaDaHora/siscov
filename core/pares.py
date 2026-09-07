@@ -36,7 +36,6 @@ pares = [
                                  "— proporção > 1 favorece aproveitamento. Ementa de origem cobre "
                                  "tudo que a destino exige.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Algoritmos II",
@@ -57,7 +56,6 @@ pares = [
                                  "dinâmicas, ponteiros e arquivos presentes em ambas as ementas. "
                                  "CH_origem (96h) > CH_destino (60h) — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Estrutura de Dados",
@@ -79,7 +77,6 @@ pares = [
                                  "carga suficiente. Aproveitamento parcial para a disciplina I; "
                                  "conteúdo avançado (árvores, grafos) pode cobrir também ED II.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Estrutura de Dados",
@@ -99,7 +96,6 @@ pares = [
         "motivo":                "Ementa UFMT cobre árvores, hash e grafos — núcleo de ED II UNEMAT. "
                                  "Carga 64h vs 60h favorável. Aproveitamento válido em conjunto com ED I.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Programação Orientada a Objetos",
@@ -119,7 +115,6 @@ pares = [
         "motivo":                "Ementas quase idênticas: classes, objetos, encapsulamento, herança, "
                                  "polimorfismo, interfaces. Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Projeto e Análise de Algoritmos",
@@ -140,7 +135,6 @@ pares = [
                                  "UFMT inclui conteúdo extra (Programação Dinâmica, NP-completude). "
                                  "Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- MAT ---
@@ -162,7 +156,6 @@ pares = [
         "motivo":                "Derivadas, integrais indefinidas e definidas presentes em ambas. "
                                  "UFMT 96h > UNEMAT 60h — favorável ao aproveitamento.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Cálculo II",
@@ -184,7 +177,6 @@ pares = [
                                  "parciais e integrais múltiplas. Títulos iguais, conteúdos diferentes — "
                                  "caso que exige análise manual obrigatória.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Vetores e Geometria Analítica A",
@@ -204,7 +196,6 @@ pares = [
         "motivo":                "Vetores, produto escalar/vetorial/misto, retas, planos e cônicas "
                                  "aparecem em ambas. Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Introdução à Álgebra Linear",
@@ -225,7 +216,6 @@ pares = [
                                  "em ambas. UFMT tem mais conteúdo (autovalores explícitos). "
                                  "Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Fundamentos Matemáticos da Computação",
@@ -246,7 +236,6 @@ pares = [
                                  "UNEMAT inclui Teoria dos Códigos e Domínios não presentes na UFMT, "
                                  "mas o núcleo é compatível. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Probabilidade e Estatística",
@@ -266,7 +255,6 @@ pares = [
         "motivo":                "Probabilidade, distribuições, estimação e inferência presentes "
                                  "em ambas. Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Métodos Computacionais",
@@ -286,7 +274,6 @@ pares = [
         "motivo":                "Raízes de funções, sistemas lineares, ajuste de curvas e integração "
                                  "numérica cobertos em ambas. Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- BD ---
@@ -308,7 +295,6 @@ pares = [
         "motivo":                "Modelo relacional, álgebra relacional, SQL e normalização presentes "
                                  "em ambas. Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Projeto de Banco de Dados",
@@ -329,7 +315,6 @@ pares = [
                                  "tuning presentes em ambas. UFMT mais orientada a projeto, UNEMAT "
                                  "mais a laboratório, mas o núcleo técnico é compatível.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- SI ---
@@ -351,7 +336,6 @@ pares = [
         "motivo":                "Processos, gerência de memória, memória virtual, arquivos e E/S "
                                  "cobertos em ambas. Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Redes de Computadores I",
@@ -372,7 +356,6 @@ pares = [
                                  "presentes em ambas. UNEMAT tem mais detalhe em TCP/UDP. "
                                  "Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Sistemas Distribuídos",
@@ -393,7 +376,6 @@ pares = [
                                  "distribuída cobertos em ambas. UNEMAT inclui middleware e IoT. "
                                  "Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Sistemas de Informação",
@@ -414,7 +396,6 @@ pares = [
                                  "gerenciais e apoio à decisão presentes em ambas. UFMT mais ampla "
                                  "(governança, segurança). Proporção 64/60 = 1.07.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- ENG ---
@@ -437,7 +418,6 @@ pares = [
                                  "cobertos em ambas. UFMT abrange toda a ES I e parte da ES II "
                                  "UNEMAT. Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- IA ---
@@ -460,7 +440,6 @@ pares = [
                                  "redes neurais presentes em ambas. UNEMAT inclui Fuzzy e PLN "
                                  "explicitamente. Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- CG ---
@@ -482,7 +461,6 @@ pares = [
         "motivo":                "Transformações 2D e 3D, projeções, modelos, iluminação e remoção "
                                  "de superfícies ocultas em ambas. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- HW ---
@@ -505,7 +483,6 @@ pares = [
                                  "UNEMAT inclui RISC/CISC e pipeline que são cobertos em Arq II UFMT. "
                                  "Proporção 64/60 = 1.07 — aproveitamento parcial recomendado.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Arquitetura de Computadores II",
@@ -526,7 +503,6 @@ pares = [
                                  "avançado da UNEMAT. Em conjunto com Arq I UFMT, cobre 100% da "
                                  "disciplina UNEMAT. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- HUM ---
@@ -549,7 +525,6 @@ pares = [
                                  "presentes em ambas. UNEMAT mais extensa (paradigmas qualitativos, "
                                  "quantitativos e mistos). Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- IHC ---
@@ -572,7 +547,6 @@ pares = [
                                  "ergonomia presentes em ambas. UFMT mais sintética; UNEMAT inclui "
                                  "realidade virtual e ergonomia explicitamente. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- Teoria da Computação ---
@@ -595,7 +569,6 @@ pares = [
                                  "e Máquinas de Turing cobertos em ambas. UFMT mais detalhada. "
                                  "Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # =========================================================================
@@ -623,7 +596,6 @@ pares = [
                                  "Big Data e machine learning não equivalem a modelagem ER e SQL "
                                  "introdutório. Similaridade de ementa baixa.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Redes de Computadores I",
@@ -644,7 +616,6 @@ pares = [
                                  "distintas mesmo sendo da mesma área de infraestrutura. "
                                  "Ementas sem sobreposição relevante.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Compiladores",
@@ -670,7 +641,6 @@ pares = [
                                  "geração de código). Linguagens de Programação trata paradigmas e "
                                  "teoria dos tipos. Escopo completamente diferente apesar da área.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Engenharia de Software",
@@ -692,7 +662,6 @@ pares = [
                                  "não presente de forma suficiente na ES UFMT. Equivalência parcial "
                                  "para ES I, não para ES II.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Tecnologia e Sociedade",
@@ -716,7 +685,6 @@ pares = [
                                  "Metodologia de Pesquisa trata técnicas de investigação científica "
                                  "e normalização ABNT. Conteúdos distintos apesar da mesma área HUM.",
         "fonte":                 "PPC UFMT 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # =========================================================================
@@ -741,7 +709,6 @@ pares = [
         "equivalente":           1,
         "motivo":                "Listas, pilhas, filas e árvores presentes em ambas. Proporção = 1.0.",
         "fonte":                 "https://uspdigital.usp.br",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Lógica de Programação",
@@ -763,7 +730,6 @@ pares = [
                                  "do mínimo de 75%). Ementa parcial: ausência de recursividade, "
                                  "funções e matrizes. Aproveitamento não recomendado.",
         "fonte":                 "https://dc.ufscar.br",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Cálculo I",
@@ -785,31 +751,7 @@ pares = [
                                  "10 anos (no limite do prazo). Tripla fragilidade: carga, ementa "
                                  "e prazo. Recomenda análise manual.",
         "fonte":                 "https://dcc.ufpr.br",
-        "data_coleta":           HOJE,
     },
-    {
-        "disciplina_origem":     "Programação I",
-        "ies_origem":            "Faculdade XYZ",
-        "credenciado_mec":       0,
-        "ementa_origem":         "Lógica de programação. Algoritmos. Estruturas de controle. "
-                                 "Funções. Vetores.",
-        "carga_horaria_origem":  60,
-        "nota_origem":           9.0,
-        "ano_conclusao":         2023,
-        "area_origem":           "PROG",
-        "disciplina_destino":    "Algoritmo e Laboratório de Programação I",
-        "ies_destino":           "UNEMAT",
-        "ementa_destino":        UNEMAT_EMENTAS["Algoritmo e Laboratório de Programação I"],
-        "carga_horaria_destino": 60,
-        "area_destino":          "PROG",
-        "equivalente":           0,
-        "motivo":                "BLOQUEADO: curso de origem não credenciado no MEC (RQ-NORM-03). "
-                                 "Independente do conteúdo ou carga horária, o aproveitamento "
-                                 "não pode ser concedido.",
-        "fonte":                 "N/A",
-        "data_coleta":           HOJE,
-    },
-
     # =========================================================================
     # BLOCO 4 — EC UFMT → UNEMAT CC  (positivos)
     # Fonte: PPC EC UFMT 2026/1 × PPC CC UNEMAT 2022
@@ -837,7 +779,6 @@ pares = [
                                  "controle e implementação em linguagem de alto nível. Proporção "
                                  "64/60 = 1.07 — favorável.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Algoritmos e Estruturas de Dados II",
@@ -857,7 +798,6 @@ pares = [
         "motivo":                "Ponteiros, alocação dinâmica, recursividade, listas ligadas, "
                                  "filas e pilhas cobertos em ambas. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Algoritmos e Estruturas de Dados III",
@@ -878,7 +818,6 @@ pares = [
                                  "que cobre ED I UNEMAT (listas, pilhas, filas) e vai além. "
                                  "Em conjunto com AED II cobre 100% de ED I. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Algoritmos e Estruturas de Dados III",
@@ -899,7 +838,6 @@ pares = [
                                  "presentes em ambas. Conteúdo de AED III cobre integralmente ED II. "
                                  "Proporção 64/60 = 1.07 — favorável.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Programação Orientada a Objetos EC",
@@ -920,7 +858,6 @@ pares = [
                                  "persistência de dados presentes em ambas. Ementas praticamente "
                                  "idênticas. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Projeto e Análise de Algoritmos EC",
@@ -941,7 +878,6 @@ pares = [
                                  "e algoritmos gulosos cobrem o núcleo de Análise de Algoritmos "
                                  "UNEMAT (notações O, Omega, Theta). Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Teoria da Computação EC",
@@ -961,7 +897,6 @@ pares = [
         "motivo":                "Linguagens regulares, linguagens livres de contexto, Máquinas de "
                                  "Turing e decidibilidade cobertos em ambas. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- MAT ---
@@ -983,7 +918,6 @@ pares = [
         "motivo":                "Limite, derivada, integral definida e indefinida cobertos em "
                                  "ambas. EC tem 96h vs 60h — proporção 1.6, muito favorável.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Álgebra Linear EC",
@@ -1004,7 +938,6 @@ pares = [
                                  "cobertos em ambas. EC inclui mudança de base explicitamente. "
                                  "Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Probabilidade e Estatística EC",
@@ -1024,7 +957,6 @@ pares = [
         "motivo":                "Estatística descritiva, probabilidade, variáveis aleatórias, "
                                  "distribuições e estimação cobertos em ambas. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Matemática Discreta EC",
@@ -1046,7 +978,6 @@ pares = [
                                  "Teoria dos Códigos), mas o núcleo é plenamente coberto. "
                                  "Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Cálculo Numérico EC",
@@ -1067,7 +998,6 @@ pares = [
                                  "curvas e integração numérica cobertos em ambas. EC inclui EDO "
                                  "numericamente. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- BD ---
@@ -1089,7 +1019,6 @@ pares = [
         "motivo":                "Modelo ER, modelo relacional, álgebra relacional, normalização "
                                  "e SQL cobertos em ambas. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Banco de Dados II EC",
@@ -1110,7 +1039,6 @@ pares = [
                                  "recuperação de falhas e tuning cobertos em ambas. "
                                  "Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- SI ---
@@ -1132,7 +1060,6 @@ pares = [
         "motivo":                "Processos, escalonamento, memória virtual, paginação, arquivos "
                                  "e E/S cobertos em ambas. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Redes de Computadores EC",
@@ -1153,7 +1080,6 @@ pares = [
                                  "aplicações cobertas em ambas. EC inclui programação em socket. "
                                  "Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- HW ---
@@ -1179,7 +1105,6 @@ pares = [
                                  "em ambas. EC tem escopo maior (FPGA, memórias). "
                                  "Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- ENG ---
@@ -1202,7 +1127,6 @@ pares = [
                                  "em ambas. EC cobre parte de ES I UNEMAT (processos, UML, métodos "
                                  "ágeis). Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- IA ---
@@ -1225,7 +1149,6 @@ pares = [
                                  "cobertos em ambas. EC mais focada em ML moderno; UNEMAT inclui "
                                  "Fuzzy e PLN. Núcleo compartilhado suficiente. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- HUM ---
@@ -1249,7 +1172,6 @@ pares = [
                                  "produção escrita; UNEMAT inclui paradigmas de pesquisa. "
                                  "Sobreposição suficiente. Proporção 64/60 = 1.07.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # =========================================================================
@@ -1282,7 +1204,6 @@ pares = [
                                  "variáveis, derivadas parciais e integrais múltiplas. Ementas sem "
                                  "sobreposição relevante — score NLP deve ser baixo.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Mesma área (MAT), CH favorável, mas Cálculo II EC ≠ Cálculo I UNEMAT.
@@ -1307,7 +1228,6 @@ pares = [
                                  "diferentes da sequência de cálculo. Apesar da CH favorável, "
                                  "a ementa não cobre o conteúdo exigido.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Organização de Computadores EC foca em linguagem de montagem, chipset, chamadas
@@ -1332,7 +1252,6 @@ pares = [
                                  "multiprocessadores. Sobreposição insuficiente — cada disciplina "
                                  "cobre metades diferentes do espaço de conteúdo.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # CTS = Ciência, Tecnologia e Sociedade ≠ Metodologia de Pesquisa
@@ -1356,7 +1275,6 @@ pares = [
                                  "CTS aborda impacto social da tecnologia, diversidade e legislação; "
                                  "Metodologia aborda tipos de pesquisa, coleta de dados e ABNT.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Microcontroladores EC é hardware embarcado (programação Assembly, ADC, PWM, FPGA).
@@ -1381,7 +1299,6 @@ pares = [
                                  "complexidade computacional e notações assintóticas. Nenhuma "
                                  "sobreposição de conteúdo.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Sistemas Embarcados EC → Computação Gráfica UNEMAT: áreas completamente diferentes.
@@ -1404,7 +1321,6 @@ pares = [
                                  "Gráfica trata transformações geométricas, iluminação e renderização. "
                                  "Zero sobreposição de conteúdo.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Inteligência Artificial EC → Introdução a Banco de Dados UNEMAT.
@@ -1428,7 +1344,6 @@ pares = [
                                  "busca heurística e aprendizado de máquina. Banco de Dados trata "
                                  "modelo relacional, SQL e normalização. Nenhuma sobreposição.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Banco de Dados I EC → Sistemas Operacionais UNEMAT.
@@ -1451,7 +1366,6 @@ pares = [
                                  "álgebra relacional e SQL. Sistemas Operacionais trata processos, "
                                  "memória virtual e escalonamento. Sem sobreposição.",
         "fonte":                 "PPC EC UFMT 2026 / PPC CC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # =========================================================================
@@ -1480,7 +1394,6 @@ pares = [
                                  "geométricas, projeções e renderização. Sistemas Operacionais trata "
                                  "processos, memória e dispositivos. Sem sobreposição.",
         "fonte":                 "PPC UFMT CC 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Inteligência Artificial UFMT CC → Introdução a Banco de Dados UNEMAT.
@@ -1503,7 +1416,6 @@ pares = [
                                  "não equivalem a modelagem relacional e SQL. Área e ementa "
                                  "incompatíveis mesmo com CH favorável.",
         "fonte":                 "PPC UFMT CC 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Sistemas de Informação UFMT → Metodologia de Pesquisa UNEMAT.
@@ -1526,7 +1438,6 @@ pares = [
                                  "planejamento estratégico e inteligência competitiva. Metodologia "
                                  "trata técnicas de pesquisa científica e ABNT. Sem sobreposição.",
         "fonte":                 "PPC UFMT CC 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Engenharia de Software UFMT → Sistemas Distribuídos UNEMAT.
@@ -1549,7 +1460,6 @@ pares = [
                                  "e testes. Sistemas Distribuídos trata concorrência, sockets e "
                                  "tolerância a falhas. Sem sobreposição de conteúdo.",
         "fonte":                 "PPC UFMT CC 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Redes de Computadores UFMT → Engenharia de Software I UNEMAT.
@@ -1572,7 +1482,6 @@ pares = [
                                  "com processos de desenvolvimento de software e UML. "
                                  "Ementa e área incompatíveis.",
         "fonte":                 "PPC UFMT CC 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Algoritmos I UFMT → Sistemas Operacionais UNEMAT.
@@ -1596,7 +1505,6 @@ pares = [
                                  "ementa e área incompatíveis. Caso para validar que CH sozinha "
                                  "não decide a equivalência.",
         "fonte":                 "PPC UFMT CC 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Caso de nota reprovada: ementa e CH ok, mas nota abaixo do mínimo.
@@ -1618,7 +1526,6 @@ pares = [
                                  "mínimo de 5.0 (RQ-NORM-05). Aproveitamento bloqueado por nota "
                                  "insuficiente, independente do conteúdo.",
         "fonte":                 "PPC UFMT CC 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
     {
         # Caso de prazo vencido: ementa e CH ok, mas cursada há 12 anos.
@@ -1641,7 +1548,6 @@ pares = [
                                  "Em IA, onde o estado da arte evolui rapidamente, o prazo vencido "
                                  "é particularmente relevante.",
         "fonte":                 "PPC UFMT CC 2024 / PPC UNEMAT 2022",
-        "data_coleta":           HOJE,
     },
 
     # --- HARD NEGATIVES (Sintéticos / Borda de Decisão) ---
@@ -1764,7 +1670,6 @@ pares = [
         "motivo":                "Ementas equivalentes: lógica, tipos de dados, estruturas de controle "
                                  "e vetores. Carga horária (64h) compatível com UNEMAT (60h).",
         "fonte":                 "PPC UFR 2023",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Linguagem de Programação",
@@ -1784,7 +1689,6 @@ pares = [
         "motivo":                "Conteúdo compatível: ponteiros, modularização, recursividade e "
                                  "arquivos. Proporção de carga horária favorável (1.07).",
         "fonte":                 "PPC UFR 2023",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Estruturas de Dados",
@@ -1804,7 +1708,6 @@ pares = [
         "motivo":                "UFR cobre listas, pilhas e filas (ED I UNEMAT) e também árvores "
                                  "e grafos (ED II UNEMAT). Carga suficiente para aproveitamento.",
         "fonte":                 "PPC UFR 2023",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Banco de Dados I",
@@ -1824,7 +1727,6 @@ pares = [
         "motivo":                "Ambas tratam de modelo relacional, álgebra relacional e SQL. "
                                  "Núcleo de conteúdo idêntico.",
         "fonte":                 "PPC UFR 2023",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Arquitetura e Organização de Computadores",
@@ -1845,7 +1747,6 @@ pares = [
                                  "UFR foca mais em PCs modernos, UNEMAT em conceitos gerais, "
                                  "mas o núcleo é equivalente.",
         "fonte":                 "PPC UFR 2023",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Fundamentos de Engenharia de Software",
@@ -1865,7 +1766,6 @@ pares = [
         "motivo":                "UFR cobre ciclo de vida, requisitos e análise orientada a objetos, "
                                  "que compõem o núcleo de ES I na UNEMAT.",
         "fonte":                 "PPC UFR 2023",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Programação Orientada a Objetos",
@@ -1885,7 +1785,6 @@ pares = [
         "motivo":                "Pilar da POO (herança, polimorfismo, encapsulamento) presente "
                                  "em ambas com cargas horárias equivalentes.",
         "fonte":                 "PPC UFR 2023",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Sistemas Operacionais",
@@ -1905,7 +1804,6 @@ pares = [
         "motivo":                "Processos, memória, escalonamento e arquivos cobertos em ambas. "
                                  "UFR classificada como ENG no PPC mas ementa é SI pura.",
         "fonte":                 "PPC UFR 2023",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Redes de Computadores",
@@ -1925,7 +1823,6 @@ pares = [
         "motivo":                "Modelos OSI e TCP/IP, topologias e protocolos básicos cobertos "
                                  "em ambas as ementas.",
         "fonte":                 "PPC UFR 2023",
-        "data_coleta":           HOJE,
     },
     {
         "disciplina_origem":     "Interação Humano-Computador",
@@ -1945,6 +1842,5 @@ pares = [
         "motivo":                "UFR aborda UX, design de interação e qualidade de uso, compatível "
                                  "com IHC UNEMAT.",
         "fonte":                 "PPC UFR 2023",
-        "data_coleta":           HOJE,
     },
 ]
