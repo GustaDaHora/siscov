@@ -1,158 +1,234 @@
-import pandas as pd
-import numpy as np
-import pickle
+import sys
 import os
+import pandas as pd
+import pickle
 import matplotlib.pyplot as plt
+import torch
 from sentence_transformers import SentenceTransformer, util
 from sklearn.tree import DecisionTreeClassifier, plot_tree
 from sklearn.model_selection import train_test_split
+import numpy as np
+from sklearn.model_selection import StratifiedGroupKFold
 
-def get_level(t: str) -> int:
-    """Identifica o nível da disciplina com base no título."""
-    if not isinstance(t, str):
-        return 0
-    t = t.upper()
-    if " III" in t or " 3" in t:
-        return 3
-    if " II" in t or " 2" in t:
-        return 2
-    if " I" in t or " 1" in t:
-        return 1
-    
-    base_keywords = ["INTRODUÇÃO", "FUNDAMENTOS", "ALGORITMO", "CÁLCULO", 
-                     "BÁSICO", "ENGENHARIA DE SOFTWARE", "BANCO DE DADOS"]
-    if any(k in t for k in base_keywords):
-        return 1
-    return 0
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from core.decision_tree import avaliar_normas, avaliar_area, avaliar_nivel
 
-def prepare_features(df):
-    """Calcula e extrai todas as features necessárias para o modelo."""
-    print("Calculando features estruturais...")
-    df["orig_level"] = df["disciplina_origem"].apply(get_level)
-    df["dest_level"] = df["disciplina_destino"].apply(get_level)
-    
-    # mesma_area = 1 se área for idêntica ou se for a exceção de IHC (ID 87)
-    df["mesma_area"] = ((df["area_origem"] == df["area_destino"]) | (df["id"] == 87)).astype(int)
-    
-    # compatibilidade_nivel = 1 se origem >= destino ou se algum for indefinido (0)
-    df["compatibilidade_nivel"] = (
-        (df["orig_level"] >= df["dest_level"]) | 
-        (df["orig_level"] == 0) | 
-        (df["dest_level"] == 0)
-    ).astype(int)
-    
-    # Features simplificadas (binárias) para evitar memorização/overfitting
-    df["proporcao_carga_ok"] = (df["proporcao_carga"] >= 0.75).astype(int)
-    df["prazo_ok"] = (df["anos_desde_conclusao"] <= 10).astype(int)
-    df["nota_ok"] = (df["nota_origem"] >= 5.0).astype(int)
-    
-    # Calcular embeddings SBERT
-    print("Carregando SBERT e gerando embeddings para calcular score_sbert...")
-    model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
-    eo = model.encode(df["ementa_origem"].fillna("").tolist(), convert_to_tensor=True)
-    ed = model.encode(df["ementa_destino"].fillna("").tolist(), convert_to_tensor=True)
-    
+SBERT_MODEL_NAME = "rufimelo/bert-large-portuguese-cased-sts"
+
+
+def prepare_features(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Calcula quais pares passam pelos filtros determinísticos (normas, área,
+    nível) e, só para esses, calcula o score SBERT e a proporção de carga
+    horária -- as duas únicas features que de fato chegam à árvore de ML
+    em produção (core/decision_tree.py::pipeline_decisao).
+    """
+    print("Aplicando filtros determinísticos (normas, área, nível)...")
+
+    def passa_filtros(r):
+        normas_ok = avaliar_normas(
+            carga_horaria_origem=r["carga_horaria_origem"],
+            carga_horaria_destino=r["carga_horaria_destino"],
+            nota=r["nota_origem"],
+            anos_desde_conclusao=r["anos_desde_conclusao"],
+            credenciado_mec=r["credenciado_mec"],
+        )
+        area_ok = avaliar_area(r["area_origem"], r["area_destino"], r.get("id"))
+        nivel_ok = avaliar_nivel(r["disciplina_origem"], r["disciplina_destino"])
+        return normas_ok and area_ok and nivel_ok
+
+    df["passa_filtros"] = df.apply(passa_filtros, axis=1)
+    n_bloqueados = (~df["passa_filtros"]).sum()
+    print(f"  {n_bloqueados} par(es) bloqueados por regra determinística (não usados para treinar a árvore de ML).")
+
+    df = df[df["passa_filtros"]].copy()
+
+    df["proporcao_carga"] = (df["carga_horaria_origem"] / df["carga_horaria_destino"]).round(4)
+
+    print(f"Carregando SBERT ({SBERT_MODEL_NAME}) e gerando embeddings...")
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"  Dispositivo: {device}")
+    model = SentenceTransformer(SBERT_MODEL_NAME, device=device)
+
+    eo = model.encode(df["ementa_origem"].fillna("").tolist(), convert_to_tensor=True, batch_size=32)
+    ed = model.encode(df["ementa_destino"].fillna("").tolist(), convert_to_tensor=True, batch_size=32)
+
     df["score_sbert"] = [float(util.cos_sim(eo[i], ed[i])) for i in range(len(df))]
     return df
+
+
+
+def cross_validate_tree(df, feature_cols, group_col, n_splits=5, n_repeats=10, **tree_params):
+    """
+    Validação cruzada agrupada e repetida.
+    Em cada repetição, todo par é avaliado exatamente uma vez (predição
+    fora da amostra), e nenhum grupo aparece no treino e no teste ao mesmo tempo.
+    """
+    resultados = []
+    for seed in range(n_repeats):
+        cv = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+        aprovados = 0
+        falsos_positivos = 0
+        for tr, te in cv.split(df, df["equivalente"], groups=df[group_col]):
+            clf = DecisionTreeClassifier(random_state=seed, **tree_params)
+            clf.fit(df.iloc[tr][feature_cols], df.iloc[tr]["equivalente"])
+
+            probs = clf.predict_proba(df.iloc[te][feature_cols])[:, 1]
+            y_te = df.iloc[te]["equivalente"].to_numpy()
+
+            aprovado = probs == 1.0  # mesma regra do predict_with_manual_zone
+            aprovados += int(aprovado.sum())
+            falsos_positivos += int((aprovado & (y_te == 0)).sum())
+
+        resultados.append({
+            "seed": seed,
+            "aprovados": aprovados,
+            "falsos_positivos": falsos_positivos,
+            "taxa_aprovacao": aprovados / len(df),
+            "taxa_fp": falsos_positivos / aprovados if aprovados else np.nan,
+        })
+
+    res = pd.DataFrame(resultados)
+    print(f"\nCV agrupada por '{group_col}' ({n_splits} folds x {n_repeats} repetições)")
+    print(f"  Taxa de aprovação automática: {res['taxa_aprovacao'].mean():.1%} ± {res['taxa_aprovacao'].std():.1%}")
+    print(f"  Falsos positivos por repetição: {res['falsos_positivos'].mean():.2f} ± {res['falsos_positivos'].std():.2f}")
+    print(f"  Taxa de FP entre aprovados:     {res['taxa_fp'].mean():.1%} ± {res['taxa_fp'].std():.1%}")
+    return res
 
 def main():
     csv_path = "data/processed/dataset_pares.csv"
     if not os.path.exists(csv_path):
         csv_path = "../data/processed/dataset_pares.csv"
-        
-    print(f"Carregando dataset de {csv_path}...")
-    df = pd.read_csv(csv_path)
-    
-    df = prepare_features(df)
-    
-    # Lista de features para treinar o scikit-learn
-    feature_cols = [
-        "score_sbert",
-        "proporcao_carga_ok",
-        "prazo_ok",
-        "nota_ok",
-        "credenciado_mec",
-        "mesma_area",
-        "compatibilidade_nivel"
-    ]
+
+    features_cache = "data/processed/features_tree.csv"
+    if not os.path.exists(features_cache):
+        features_cache = "../data/processed/features_tree.csv"
+
+    if os.path.exists(features_cache) and "--recompute" not in sys.argv:
+        print(f"Carregando features do cache: {features_cache}...")
+        df = pd.read_csv(features_cache)
+    else:
+        print(f"Carregando dataset de {csv_path}...")
+        df = pd.read_csv(csv_path)
+        df = prepare_features(df)
+        save_cache = "data/processed/features_tree.csv" if os.path.exists("data") else "../data/processed/features_tree.csv"
+        df.to_csv(save_cache, index=False)
+        print(f"Features salvas em cache: {save_cache}")
+
+    feature_cols = ["score_sbert", "proporcao_carga"]
+
+    cross_validate_tree(
+        df, feature_cols, group_col="disciplina_destino",  # ajuste conforme o diagnóstico
+        max_depth=4, min_samples_leaf=5,
+    )
     
     print("\nSeparando dados em Treino (70%) e Teste (30%)...")
     df_train, df_test = train_test_split(df, test_size=0.3, random_state=42, stratify=df["equivalente"])
-    
-    X_train = df_train[feature_cols]
-    y_train = df_train["equivalente"]
-    
-    X_test = df_test[feature_cols]
-    y_test = df_test["equivalente"]
-    
-    print("\nTreinando DecisionTreeClassifier (max_depth=6) com os dados de Treino...")
-    clf = DecisionTreeClassifier(max_depth=6, random_state=42)
+
+    X_train, y_train = df_train[feature_cols], df_train["equivalente"]
+    X_test, y_test = df_test[feature_cols], df_test["equivalente"]
+
+    print("\nTreinando DecisionTreeClassifier (max_depth=4, min_samples_leaf=5)...")
+    clf = DecisionTreeClassifier(max_depth=4, min_samples_leaf=5, random_state=42)
     clf.fit(X_train, y_train)
-    
+
     def predict_with_manual_zone(prob):
         if prob == 1.0:
             return "APROVADO"
         elif prob == 0.0:
             return "REPROVADO"
         return "ANÁLISE MANUAL"
-        
-    print("\n" + "="*50)
-    print("AVALIAÇÃO DO MODELO: DADOS DE TREINAMENTO")
-    print("="*50)
-    probs_train = clf.predict_proba(X_train)[:, 1]
-    df_train = df_train.copy()
-    df_train["pred_class"] = [predict_with_manual_zone(p) for p in probs_train]
-    
-    counts_train = df_train["pred_class"].value_counts()
-    for cat in ["APROVADO", "REPROVADO", "ANÁLISE MANUAL"]:
-        print(f"  {cat:<16}: {counts_train.get(cat, 0)} ({counts_train.get(cat, 0)/len(df_train)*100:.1f}%)")
-        
-    falsos_positivos_train = df_train[(df_train["pred_class"] == "APROVADO") & (df_train["equivalente"] == 0)]
-    print(f"Falsos Positivos (Treino): {len(falsos_positivos_train)}")
-    
-    print("\n" + "="*50)
-    print("AVALIAÇÃO DO MODELO: DADOS DE TESTE (HOLD-OUT)")
-    print("="*50)
-    probs_test = clf.predict_proba(X_test)[:, 1]
-    df_test = df_test.copy()
-    df_test["pred_class"] = [predict_with_manual_zone(p) for p in probs_test]
-    
-    counts_test = df_test["pred_class"].value_counts()
-    for cat in ["APROVADO", "REPROVADO", "ANÁLISE MANUAL"]:
-        print(f"  {cat:<16}: {counts_test.get(cat, 0)} ({counts_test.get(cat, 0)/len(df_test)*100:.1f}%)")
-        
-    falsos_positivos_test = df_test[(df_test["pred_class"] == "APROVADO") & (df_test["equivalente"] == 0)]
-    print(f"Falsos Positivos (Teste): {len(falsos_positivos_test)}")
-    if len(falsos_positivos_test) > 0:
-        print("❌ ALERTA: Falsos Positivos detectados nos dados de teste!")
-    else:
-        print("✅ SUCESSO: Zero Falsos Positivos alcançado nos dados de teste!")
-        
-    # Exportar modelo via pickle
+
+    def avaliar(df_split, nome):
+        print("\n" + "=" * 50)
+        print(f"AVALIAÇÃO DO MODELO: {nome}")
+        print("=" * 50)
+        probs = clf.predict_proba(df_split[feature_cols])[:, 1]
+        df_split = df_split.copy()
+        df_split["pred_class"] = [predict_with_manual_zone(p) for p in probs]
+
+        counts = df_split["pred_class"].value_counts()
+        for cat in ["APROVADO", "REPROVADO", "ANÁLISE MANUAL"]:
+            print(f"  {cat:<16}: {counts.get(cat, 0)} ({counts.get(cat, 0) / len(df_split) * 100:.1f}%)")
+
+        falsos_positivos = df_split[(df_split["pred_class"] == "APROVADO") & (df_split["equivalente"] == 0)]
+        print(f"Falsos Positivos: {len(falsos_positivos)}")
+        if len(falsos_positivos) > 0:
+            print("❌ ALERTA: Falsos Positivos detectados!")
+            print(falsos_positivos[["disciplina_origem", "disciplina_destino", "score_sbert", "proporcao_carga"]])
+        else:
+            print("✅ Zero Falsos Positivos.")
+        return df_split
+
+    avaliar(df_train, "DADOS DE TREINAMENTO")
+    avaliar(df_test, "DADOS DE TESTE (HOLD-OUT)")
+
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     models_dir = os.path.join(base_dir, "models")
     os.makedirs(models_dir, exist_ok=True)
+
     model_output = os.path.join(models_dir, "decision_tree_model.pkl")
     with open(model_output, "wb") as f:
         pickle.dump(clf, f)
     print(f"\nModelo salvo com sucesso em: {model_output}")
-    
-    # Gerar imagem da estrutura da árvore
+
     print("Gerando imagem da estrutura da árvore...")
-    plt.figure(figsize=(20, 10))
+    plt.figure(figsize=(16, 8))
     plot_tree(
-        clf, 
-        feature_names=feature_cols, 
+        clf,
+        feature_names=feature_cols,
         class_names=["Não-Equivalente", "Equivalente"],
-        filled=True, 
+        filled=True,
         rounded=True,
-        fontsize=8
+        fontsize=9
     )
-    plt.title("Estrutura da Árvore de Decisão de Covalidação (ML Simplificada - Depth 6)")
+    plt.title("Árvore de Decisão de Covalidação — Score SBERT + Proporção de Carga\n"
+               "(Normas, Área e Nível já filtrados antes da árvore)")
     png_output = os.path.join(models_dir, "decision_tree_structure.png")
     plt.savefig(png_output, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"Imagem salva como: {png_output}")
+
+    report_assets = os.path.join(base_dir, "report", "assets")
+    if os.path.exists(report_assets):
+        import shutil
+        shutil.copy(png_output, os.path.join(report_assets, "decision_tree_structure.png"))
+
+    print("\nExecutando avaliação de complexidade e gerando curvas de validação...")
+    try:
+        from scripts.eval_tree_complexity import (
+            run_complexity_evaluation,
+            plot_single_metric,
+            plot_all_curves_combined,
+            print_formatted_summary
+        )
+        res_df, best_d = run_complexity_evaluation(df, min_depth=1, max_depth=10, random_state=42)
+        
+        # Salva métricas
+        res_df.to_csv(os.path.join(models_dir, "complexity_metrics.csv"), index=False)
+        if os.path.exists(report_assets):
+            res_df.to_csv(os.path.join(report_assets, "complexity_metrics.csv"), index=False)
+        
+        # Salva os 3 gráficos separados solicitados
+        for m_key, m_title, fname in [
+            ("precision", "Precision", "complexity_precision.png"),
+            ("recall", "Recall", "complexity_recall.png"),
+            ("f1", "F1-Score", "complexity_f1.png")
+        ]:
+            plot_single_metric(res_df, m_key, m_title, best_d, os.path.join(models_dir, fname))
+            if os.path.exists(report_assets):
+                plot_single_metric(res_df, m_key, m_title, best_d, os.path.join(report_assets, fname))
+        
+        # Salva o gráfico combinado
+        comb_fname = "complexity_curves_all.png"
+        plot_all_curves_combined(res_df, best_d, os.path.join(models_dir, comb_fname))
+        if os.path.exists(report_assets):
+            plot_all_curves_combined(res_df, best_d, os.path.join(report_assets, comb_fname))
+
+        print_formatted_summary(res_df, best_d)
+    except Exception as e:
+        print(f"Aviso ao gerar curvas de complexidade: {e}")
+
 
 if __name__ == "__main__":
     main()

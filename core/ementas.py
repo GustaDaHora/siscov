@@ -181,6 +181,45 @@ UNEMAT_EMENTAS = {
         "científica e tecnológica; da análise de artigos científicos, resumos simples e "
         "expandido; da aplicabilidade da Pesquisa Experimental, Modelagem, Desenvolvimento "
         "e Inovação Tecnológica.",
+
+    "Linguagens de Programação":
+        "Conceitos. Paradigmas de linguagens de programação: (Estruturada, "
+        "Orientada a objetos, Funcionais, Lógicas, Orientada a eventos, "
+        "Orientada a aspectos). Teoria dos tipos, estrutura básica das "
+        "linguagens de programação.",
+
+    "Laboratório de Redes de Computadores":
+        "Introdução aos Sistemas operacionais de Redes Windows Server e "
+        "Linux Based Debian. Serviço de Redes básicos: DHCP, DNS, FTP, SSH, "
+        "Servidor de Aplicação, Servidor de Arquivos (Controle de Domínio e "
+        "Gerência de usuários) e Firewall. Avaliação de desempenho de redes por simulação.",
+
+    "Gerenciamento de Projetos de Software":
+        "Definição de projeto e gerência de projetos. O Guia PMBOK. Áreas de "
+        "conhecimento da gerência de projetos. Iniciação, planejamento, execução, "
+        "controle e encerramento de projetos. Estimativas de tempo e custos de "
+        "projetos de software. Ferramentas de gerenciamento de projetos. "
+        "Gerenciamento de riscos em projetos de desenvolvimento de software. "
+        "Metodologia SCRUM (origem, papéis e cerimônias). Modelos de Melhoria "
+        "de processo de software.",
+
+    "Introdução à Internet das Coisas (IoT)":
+        "Conceito de internet das coisas - IoT. Histórico e evolução. Topologia. "
+        "Tecnologias para suporte ao IoT, protocolos. Interoperabilidade de sistemas. "
+        "Conexão de equipamentos: computadores, celulares, objetos, equipamentos, "
+        "eletrodomésticos, sensores, dispositivos diversos. Desenvolvimento de "
+        "soluções e tendências de mercado na IoT. Plataformas de Computação na Nuvem para IoT.",
+
+    "Governança em TI":
+        "Empreendedorismo: Conceito e Estudo dos Mecanismos e Procedimentos para "
+        "Criação de Empresas. Perfil do Empreendedor. Plano de negócios. "
+        "Sistemas de Gerenciamento, Técnicas de Negociação. Qualidade e "
+        "Competitividade. Marketing, Business Project Management - BPM.",
+
+    "Sistemas Digitais":
+        "Funções e Portas Lógicas. Circuitos Lógicos, Álgebra de Boole e Simplificação "
+        "de Circuitos. Circuitos Combinacionais. Circuitos Sequenciais. Introdução aos "
+        "microcontroladores.",
 }
 
 # EMENTAS REAIS — PPC UFMT (vigência 2024/1)
@@ -342,6 +381,39 @@ UFMT_EMENTAS = {
         "técnicos e científicos. Importância e objetivos da metodologia científica, tipos "
         "de pesquisa, elementos de um projeto de pesquisa, elaboração de um projeto de "
         "pesquisa, Normatização.",
+
+    "Conceitos de Linguagens de Programação":
+        "Introdução às linguagens de programação: evolução das linguagens, critérios de "
+        "avaliação, tipos de dados, sintaxe e semântica, nomes, vinculações, escopos, "
+        "estruturas de controle, expressões, atribuições, subprogramas. Métodos de "
+        "implementação (compiladores, interpretadores, híbridos, etc.). Paradigmas.",
+
+    "Compiladores":
+        "Análise léxica. Análise sintática. Análise semântica e tabela de símbolos. "
+        "Tratamento de erros léxicos, sintáticos e semânticos. Tradução dirigida por sintaxe. "
+        "Noções de geração de código intermediário e otimização. Noções de geração de código objeto.",
+
+    "Ciência de Dados":
+        "Definição de Ciência de Dados. Aquisição e pré-processamento de dados. Análise "
+        "exploratória de dados. Técnicas de Aprendizado de Máquina. Aprendizado Profundo "
+        "e Estatística. Governança de Dados, Big Data, Visualização de dados. Aplicações. "
+        "Desenvolvimento de um projeto.",
+
+    "Segurança de Redes":
+        "Políticas de segurança. Planejamento e gerência de redes. Vulnerabilidade em redes "
+        "TCP/IP. Tipos de ataque. Arquiteturas e configuração de Firewalls. Internet e "
+        "Intranets. Técnicas Criptográficas. Sistemas de Detecção de Intrusão.",
+
+    "Lógica Digital e Circuitos":
+        "Instrumentação eletrônica digital. Eletrônica analógica e digital básica. Circuitos "
+        "elétricos e circuitos eletrônicos básicos. Implementação de portas lógicas com "
+        "transistores e diodos. Famílias lógicas. Flip-flops, registradores, contadores e "
+        "memórias. Osciladores e relógios. Circuitos combinacionais: análise e síntese. Circuitos sequenciais.",
+
+    "Análise e Projeto de Sistemas":
+        "Engenharia de requisitos. Análise e projeto de sistemas orientados a objetos. "
+        "Linguagens de modelagem UML e OCL. Padrões de projeto. Técnicas avançadas de análise "
+        "e projeto para sistemas modulares, ubíquos e móveis.",
 }
 
 # EMENTAS REAIS — PPC EC UFMT (Engenharia de Computação, vigência 2026/1)
@@ -650,4 +722,199 @@ UFR_EMENTAS = {
         "de interface e de interação ao utilizar diferentes tipos de tecnologias (desktop, "
         "web, dispositivos móveis, interfaces naturais e tecnologia embarcada, dentre "
         "outros).",
+
+    "Ciência de Dados":
+        "Introdução a Ciência de Dados, processo de descoberta de conhecimento, tomada "
+        "de decisão, processo de ciência de dados. Definição do problema e suas implicações "
+        "nas fases do processo de Ciência de Dados. Técnicas de coleta, pré-processamento "
+        "e limpeza de dados. Integração e Transformação de dados. Qualidade de dados. "
+        "Mapeamento visual e projeto de interação, construção e validação.",
+
+    "Programação Web I":
+        "Conectividade de aplicações com bancos de dados. Conceitos sobre o protocolo HTTP. "
+        "Características e Funcionamento de um Servidor Web. Tecnologias de Desenvolvimento "
+        "de Aplicações Web. Tecnologias de Geração de Páginas Web Dinâmicas. Criação de Tags Personalizadas.",
+
+    "Programação Web II":
+        "Conceitos de desenvolvimento de aplicações para servidor Web. Desenvolvimento "
+        "de aplicações Web em camadas. Integração de aplicações Web com banco de dados. "
+        "Linguagens de programação para Web. Frameworks para o desenvolvimento de aplicações Web.",
+
+    "Desenvolvimento de Software para Dispositivos Móveis":
+        "Noções de hardware de dispositivos móveis (celulares, PDAs e sensores). "
+        "Ambientes, tecnologias e ferramentas para desenvolvimento de software para "
+        "dispositivos móveis. Prática de desenvolvimento de uma aplicação para dispositivos móveis.",
+
+    "Arquitetura de Software":
+        "Conceitos de arquitetura de software. Estilos arquiteturais (pipe-and-filter, "
+        "camadas, transações, publish-subscribe, baseado em eventos, cliente-servidor, "
+        "MVC e outros). Padrões de projeto e frameworks de desenvolvimento. Padrões de "
+        "criação, estrutural e comportamental. Padrões GRASP e padrões MVC.",
+
+    "Conceitos de Linguagens de Programação":
+        "Conceitos das linguagens de programação e seus principais paradigmas: imperativas, "
+        "funcionais, lógicas e orientadas a objetos. Tipos, comandos, estruturas de controle, "
+        "unidades, gerenciamento de memória e aspectos de implementação. Aspectos relacionados "
+        "com sintaxe e semânticas serão abordados tanto ao nível conceitual como aplicado às "
+        "linguagens dos diversos paradigmas.",
+
+    "Auditoria e Segurança em Sistemas de Informação":
+        "Os conceitos e os tipos de ameaças, riscos e vulnerabilidades dos sistemas de "
+        "informação. O conceito e os objetivos da segurança de informações. O planejamento, "
+        "implementação e avaliação de políticas de segurança de informações. O conceito e "
+        "os objetivos da auditoria de sistemas de informação. Técnicas de auditoria em "
+        "sistemas de informação. Software de auditoria. Estrutura e objetivos de auditoria "
+        "de sistemas de informação nas organizações.",
 }
+
+# EMENTAS REAIS — PPC UCB (Ciência da Computação, vigência 2023)
+# Campus Águas Claras – Brasília/DF
+UCB_EMENTAS = {
+    "Computação e Sociedade":
+        "Primórdios da computação. Evolução e futuro da tecnologia da informação, seus "
+        "impactos no indivíduo e na sociedade. Informatização, acesso, segurança, "
+        "privacidade, direito de propriedade. Mercado, políticas e aspectos legais da "
+        "tecnologia da informação.",
+
+    "Desenvolvimento Front-End":
+        "Introdução ao desenvolvimento para web com a implementação de páginas estáticas "
+        "HTML e estilização utilizando CSS. Responsividade, usabilidade e acessibilidade. "
+        "Evolução da Internet e do processo de desenvolvimento web e suas tecnologias. "
+        "Frameworks front-end. Introdução a versionamento de software.",
+
+    "Interação Humano Computador":
+        "Fundamentos da interação humano computador. Construção de uma interface gráfica "
+        "simples. Aspectos de interação homem-máquina para sistemas multimídia. Usabilidade "
+        "de Software baseada na ISO 9241. Design e projeto de interface focada na experiência do usuário.",
+
+    "Serviços Computacionais em Nuvem":
+        "Evolução tecnológica e paradigmas que permitiram cloud computing; Fundamentos de "
+        "virtualização de servidores; Fundamentos de computação em nuvem; Tipos de Nuvens; "
+        "IaaS; PaaS; SaaS; Aplicabilidade, desenvolvimento e armazenamento em nuvem; Vantagens e Desafios.",
+
+    "Algoritmos e Programação Estruturada":
+        "Lógica de programação e algoritmos, sintaxe e semântica de uma linguagem de alto nível. "
+        "Aplicação de estrutura de dados fundamentais: declarações e tipos, vetores, matrizes, "
+        "registros, strings e processamento de strings e Ponteiros. Representação dos dados "
+        "na memória: Alocação estática e Alocação Dinâmica. Mecanismos de Abstração: Procedimentos, "
+        "funções e iterações como mecanismos de abstração. Mecanismos de parametrização utilizando "
+        "referência e valor. Manipulação de dados em arquivos sequenciais (texto e binário). "
+        "Versionamento de software.",
+
+    "Engenharia de Software":
+        "Introdução a Engenharia de Software. Importância da Engenharia de Software para o "
+        "Desenvolvimento de Softwares. Modelos de Ciclo de Vida e de Processos de Software. "
+        "Definição das Fases de um Processo e das Atividades de Apoio do Processo de Software. "
+        "Processo Unificado. Metodologias Ágeis. Gestão da Configuração de Software.",
+
+    "Matemática Discreta":
+        "Introdução à Teoria de Conjuntos: definições de conjuntos, operações sobre conjuntos, "
+        "cardinalidade de conjuntos. Funções: conceitos básicos, composição, funções recursivas. "
+        "Sequências, somatórios e produtórios. Números inteiros. Análise combinatória. Funções "
+        "geratrizes. Técnicas de prova. Indução e Recursão. Relações em conjuntos. Noções de Grafos.",
+
+    "Sistemas Computacionais":
+        "Tecnologias da Informação e Comunicação no Ambiente Organizacional. Classificação "
+        "dos Sistemas Computacionais. Tecnologias de Desenvolvimento de Sistemas. Gestão do "
+        "Conhecimento. Representação de dados numéricos e base. Operações aritméticas envolvendo "
+        "bases. Sistema de ponto flutuante e ponto fixo. Representação sinalizada e complemento "
+        "a dois. Representação de dados não numéricos. Álgebra booleana. Noções básicas de "
+        "arquitetura e organização de computadores.",
+
+    "Arquitetura de Computadores":
+        "Sistemas de armazenamento e suas tecnologias. Hierarquia de memórias. Organização "
+        "e operações da memória principal. Registradores. Latência, tempo de ciclo, largura "
+        "de banda; intercalação. Memórias cache. Memória secundária. Organização da CPU. "
+        "Unidade lógica e aritmética. Unidade de controle. Ciclo de instrução. Conjuntos e "
+        "tipos de instruções. Formato de instruções. Modos de endereçamento. Chamadas de "
+        "sub-rotina e mecanismos de retorno. E/S e interrupções. Programação em linguagem de "
+        "baixo nível. Processadores pipeline e superescalar. Multiprocessadores. Arquitetura "
+        "Risc e Cisc. Circuitos digitais.",
+
+    "Estrutura de Dados":
+        "Variáveis compostas homogêneas e heterogêneas. Tipos de Dados Estruturados. Manipulação "
+        "de dados em arquivos. Tipo de Dados Abstratos. Estruturas de Dados Lineares e suas "
+        "Generalizações: Listas Ordenadas, Listas Encadeadas, Listas circulares, Pilhas e "
+        "Filas. Tabelas Hash. Algoritmos para Pesquisa e Ordenação. Versionamento de software.",
+
+    "Modelagem de Banco de Dados":
+        "Modelo e Sistema de informação. Sistemas de banco de dados. Modelagem de Dados. "
+        "Bancos de dados Relacional. Projeto de Banco de dados relacional. Bancos de dados distribuídos.",
+
+    "Laboratório de Banco de Dados":
+        "Projeto de banco de dados físico. Processamento de transações. Linguagem de consultas "
+        "de banco de dados. Otimização de consultas. Segurança de Banco de Dados.",
+
+    "Linguagens Formais, Autômatos e Compiladores":
+        "Linguagens Regulares, Livres-de-Contexto e Sensíveis-ao-Contexto. Tipos de Reconhecedores. "
+        "Operações com Linguagens. Propriedades das Linguagens. Autômatos de Estados Finitos "
+        "Determinísticos e não Determinístico. Autômatos de Pilha. Máquina de Turing. Hierarquia "
+        "de Chomsky. Paradigmas de programação. Autômato Finito e Análise Léxica. Análise "
+        "Sintática. Tabela de Símbolos e Análise Semântica. Detecção e Recuperação de Erros. "
+        "Geração de Código.",
+
+    "Programação Orientada a Objetos":
+        "Paradigmas de Programação. Introdução ao Paradigma de Programação Orientada a Objetos. "
+        "Classe e objeto. Atributos e métodos. Abstração. Encapsulamento. Herança. Polimorfismo. "
+        "Acoplamento e coesão. Controle de Exceções. Ambiente de desenvolvimento integrado. "
+        "Aplicação dos conceitos em Linguagem de Programação. Versionamento de software.",
+
+    "Estatística":
+        "Coleta de dados. Técnica de Amostragem. Distribuição de Frequência. Gráficos. Tabelas. "
+        "Medidas de posição e dispersão, medidas de assimetria e curtose. Probabilidade "
+        "condicional. Teorema de Bayes. Distribuições amostrais: funções de probabilidade, "
+        "distribuição de média, distribuições discretas (Bernoulli, Binomial, Poisson e Geométrica). "
+        "Intervalo de Confiança. Teste de Hipótese. Regressão.",
+
+    "Programação Concorrente e Distribuída":
+        "Paradigma de Programação. Programação Paralela. Programação Distribuída. Sistemas "
+        "Embarcados. Versionamento de Software.",
+
+    "Sistemas Operacionais":
+        "Visão geral de sistemas operacionais, princípios de sistemas operacionais, concorrência, "
+        "escalonamento de processos, gerência de memória, gerência de dispositivos de E/S, sistemas de arquivos.",
+
+    "Álgebra Linear":
+        "Matrizes. Determinantes. Sistemas de Equações Algébricas Lineares. Espaços Vetoriais. "
+        "Transformações Lineares. Autovalores e Autovetores. Espaços com Produto Interno.",
+
+    "Redes de Computadores":
+        "Camada de Rede: Roteamento Estático e Roteamento Dinâmico e seus principais protocolos. "
+        "Camada de Transporte: estudo do TCP e do UDP, QoS, Buffer, Segmento; Camada de Aplicação: "
+        "principais serviços e protocolos.",
+
+    "Análise de Algoritmos":
+        "Medidas de Complexidade, Análise Assintótica de Limites de Complexidade, Técnicas de Prova "
+        "de Cotas Inferiores. Notação 'Big O', 'Omega' e 'Theta'. Medidas Empíricas de Performance. "
+        "O Uso de Relações de Recorrência para Análise de Algoritmos Recursivos. Análise de "
+        "Algoritmos Iterativos e Recursivos. Técnicas de Projeto de Algoritmos: Método da Força Bruta, "
+        "Pesquisa Exaustiva, Algoritmo Guloso, Dividir e Conquistar, Programação Dinâmica e Heurística.",
+
+    "Inteligência Artificial":
+        "História e fundamentos da Inteligência Artificial (IA), Métodos de resolução de problemas, "
+        "Representação do conhecimento, Aprendizagem de Máquina Simbólica e Numérica, Aprendizado de "
+        "máquina, Aprendizado supervisionado, Aprendizado não-supervisionado, Aplicações de IA, "
+        "Tratamento de Incerteza. Processamento de linguagem Natural, Algoritmos Genéticos, Sistemas Inteligentes.",
+
+    "Sistemas Digitais":
+        "Correntes, tensões, resistências, circuitos RC e RLC. Estruturas de portas lógicas. "
+        "Circuitos combinacionais. Circuitos sequenciais (flip-flop e contadores), conversão A/D e D/A. "
+        "Conceitos Básicos de Eletrônica; Protoboard; Multímetro; Resistência, Tensão e Corrente. "
+        "Entradas e Saídas Digitais; PWM; Fundamentos básicos de eletrônica e lógica digital; Funções lógicas.",
+
+    "Pesquisa Operacional":
+        "Noções sobre espaço vetorial. Programação Linear. Modelagem. Método Simplex. Dualidade. "
+        "Problema do Transporte. Problema da Designação. Análise de Sensibilidade.",
+
+    "Laboratório de Redes de Computadores":
+        "Camada Física e meios de transmissão, Estrutura da Camada de Enlace de Dados e noções "
+        "de controle de congestionamento. Serviços de camada de Rede. Caracterização das camadas "
+        "de transporte e aplicação. Estudo do TCP e do UDP. Estudo dos principais protocolos de "
+        "aplicação. Camada de aplicação: principais serviços.",
+
+    "Programação de APP":
+        "Introdução à programação para dispositivos móveis. Ambiente de desenvolvimento. "
+        "Gerenciadores de layout. Ciclo de vida. Notificações. Persistência. Comunicação com "
+        "servidor. Publicação. Versionamento de software.",
+}
+

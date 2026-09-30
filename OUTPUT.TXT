@@ -8,19 +8,18 @@ Carregando spaCy (pt_core_news_lg)...
 Carregando modelo SBERT (rufimelo/bert-large-portuguese-cased-sts)...
 
 Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
-Loading weights:  68%|██████▊   | 267/391 [00:00<00:00, 2662.11it/s]
-Loading weights: 100%|██████████| 391/391 [00:00<00:00, 3678.36it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 4343.46it/s]
 Invalid model-index. Not loading eval results into CardData.
-✓ Dataset carregado: 87 pares de disciplinas para validação.
+✓ Dataset carregado: 102 pares de disciplinas para validação.
 === EXEMPLO DE PRÉ-PROCESSAMENTO ===
 Texto Original:
 Conceito de algoritmos e programação. Tipos de dados: conceituação, representação e manipulação. Algoritmos: representação, técnicas e estru...
 
 Texto Pré-processado (Lematizado & Sem Stopwords):
 conceito algoritmo programação tipo dado conceituação representação manipulação algoritmo representação técnica estrutura controle repetição...
-Score Médio (Pares Equivalentes):     0.7928 (Mín: 0.5980)
-Score Médio (Pares Não-Equivalentes): 0.6240 (Máx: 0.8221)
-Área sob a Curva ROC (AUC-ROC):       0.9010
+Score Médio (Pares Equivalentes):     0.7961 (Mín: 0.5980)
+Score Médio (Pares Não-Equivalentes): 0.6265 (Máx: 0.8221)
+Área sob a Curva ROC (AUC-ROC):       0.9067
 Critérios extraídos do exemplo: {'proporcao_carga': 1.0667, 'area_compativel': True, 'anos_desde_conclusao': 3, 'alerta_prazo': False, 'alerta_nota': False, 'alerta_mec': False, 'alerta_carga': False, 'alertas': []}
 === CASO 1: APROVADO ===
 {
@@ -105,59 +104,98 @@ Critérios extraídos do exemplo: {'proporcao_carga': 1.0667, 'area_compativel':
 ============================================================
 RESUMO DE DESEMPENHO DO PIPELINE DE COVALIDAÇÃO
 ============================================================
-Total de pares avaliados: 87
-  • APROVADOS Automaticamente:    45 (51.7%)
-  • REPROVADOS Automaticamente:   19 (21.8%)
-  • ENCAMINHADOS P/ MANUAL:       23 (26.4%)
+Total de pares avaliados: 102
+  • APROVADOS Automaticamente:    54 (52.9%)
+  • REPROVADOS Automaticamente:   20 (19.6%)
+  • ENCAMINHADOS P/ MANUAL:       28 (27.5%)
 
-Taxa Global de Automação:        73.6%
-Falsos Positivos em Aprovações:  4
+Taxa Global de Automação:        72.5%
+Falsos Positivos em Aprovações:  5
 
 ⚠️ Atenção aos pares aprovados com divergência:
                  disciplina_origem  ... score_nlp
 30          Engenharia de Software  ...    0.7909
-58  Organização de Computadores EC  ...    0.7613
-74            Banco de Dados II EC  ...    0.7595
-76       Engenharia de Software EC  ...    0.7651
+57  Organização de Computadores EC  ...    0.7613
+73            Banco de Dados II EC  ...    0.7595
+75       Engenharia de Software EC  ...    0.7651
+98       Desenvolvimento Front-End  ...    0.7999
 
-[4 rows x 3 columns]
+[5 rows x 3 columns]
 
 
 ============================================================
 Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe scripts/train_decision_tree.py
 ============================================================
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Carregando dataset de data/processed/dataset_pares.csv...
-Calculando features estruturais...
-Carregando SBERT e gerando embeddings para calcular score_sbert...
+Carregando features do cache: data/processed/features_tree.csv...
 
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5235.68it/s]
+CV agrupada por 'disciplina_destino' (5 folds x 10 repetições)
+  Taxa de aprovação automática: 61.9% ± 2.7%
+  Falsos positivos por repetição: 2.20 ± 0.42
+  Taxa de FP entre aprovados:     4.4% ± 0.8%
 
 Separando dados em Treino (70%) e Teste (30%)...
 
-Treinando DecisionTreeClassifier (max_depth=6) com os dados de Treino...
+Treinando DecisionTreeClassifier (max_depth=4, min_samples_leaf=5)...
 
 ==================================================
 AVALIAÇÃO DO MODELO: DADOS DE TREINAMENTO
 ==================================================
-  APROVADO        : 37 (61.7%)
-  REPROVADO       : 18 (30.0%)
-  ANÁLISE MANUAL  : 5 (8.3%)
-Falsos Positivos (Treino): 0
+  APROVADO        : 37 (66.1%)
+  REPROVADO       : 0 (0.0%)
+  ANÁLISE MANUAL  : 19 (33.9%)
+Falsos Positivos: 0
+✅ Zero Falsos Positivos.
 
 ==================================================
 AVALIAÇÃO DO MODELO: DADOS DE TESTE (HOLD-OUT)
 ==================================================
-  APROVADO        : 19 (70.4%)
-  REPROVADO       : 6 (22.2%)
-  ANÁLISE MANUAL  : 2 (7.4%)
-Falsos Positivos (Teste): 3
-❌ ALERTA: Falsos Positivos detectados nos dados de teste!
+  APROVADO        : 13 (54.2%)
+  REPROVADO       : 0 (0.0%)
+  ANÁLISE MANUAL  : 11 (45.8%)
+Falsos Positivos: 1
+❌ ALERTA: Falsos Positivos detectados!
+            disciplina_origem disciplina_destino  score_sbert  proporcao_carga
+77  Desenvolvimento Front-End  Programação Web I     0.732976             1.25
 
 Modelo salvo com sucesso em: D:\Documents\Estagio\covalidacao_system\models\decision_tree_model.pkl
 Gerando imagem da estrutura da árvore...
 Imagem salva como: D:\Documents\Estagio\covalidacao_system\models\decision_tree_structure.png
+
+Executando avaliação de complexidade e gerando curvas de validação...
+  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\models\complexity_precision.png
+  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\report\assets\complexity_precision.png
+  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\models\complexity_recall.png
+  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\report\assets\complexity_recall.png
+  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\models\complexity_f1.png
+  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\report\assets\complexity_f1.png
+  → Gráfico combinado salvo: D:\Documents\Estagio\covalidacao_system\models\complexity_curves_all.png
+  → Gráfico combinado salvo: D:\Documents\Estagio\covalidacao_system\report\assets\complexity_curves_all.png
+
+===============================================================================================
+  RESULTADOS DO TREINAMENTO POR COMPLEXIDADE (max_depth)
+===============================================================================================
+Depth  | Nós   Folhas | Prec(Tr) Prec(Val) | Rec(Tr)  Rec(Val)  | F1(Tr)   F1(Val)  | Gap F1  | Diagnóstico             
+-----------------------------------------------------------------------------------------------
+  1    | 3     2      | 0.977    0.882     | 0.915    0.750     | 0.945    0.811    | +0.134 | Subajuste (Underfitting)
+  2    | 7     4      | 0.977    0.882     | 0.915    0.750     | 0.945    0.811    | +0.134 | Subajuste (Underfitting)
+  3    | 11    6      | 0.940    0.864     | 1.000    0.950     | 0.969    0.905    | +0.064 | Subajuste (Underfitting)
+★ 4    | 13    7      | 0.959    0.905     | 1.000    0.950     | 0.979    0.927    | +0.052 | Ponto Ótimo (Generalização)
+  5    | 15    8      | 0.979    0.895     | 1.000    0.850     | 0.990    0.872    | +0.118 | Sobreajuste (Overfitting)
+  6    | 17    9      | 1.000    0.889     | 0.979    0.800     | 0.989    0.842    | +0.147 | Sobreajuste (Overfitting)
+  7    | 19    10     | 1.000    0.889     | 1.000    0.800     | 1.000    0.842    | +0.158 | Sobreajuste (Overfitting)
+  8    | 19    10     | 1.000    0.889     | 1.000    0.800     | 1.000    0.842    | +0.158 | Sobreajuste (Overfitting)
+  9    | 19    10     | 1.000    0.889     | 1.000    0.800     | 1.000    0.842    | +0.158 | Sobreajuste (Overfitting)
+  10   | 19    10     | 1.000    0.889     | 1.000    0.800     | 1.000    0.842    | +0.158 | Sobreajuste (Overfitting)
+===============================================================================================
+★ Ponto Ótimo de Generalização identificado: max_depth = 4
+  - No Treino:    F1 = 0.979 (Precision: 0.959, Recall: 1.000)
+  - Na Validação: F1 = 0.927 (Precision: 0.905, Recall: 0.950)
+
+⚠️  Evidência de Overfitting a partir de max_depth > 4:
+  - No depth=10, o Treino atinge F1 = 1.000 (memorização),
+    enquanto a Validação cai para F1 = 0.842 (degradação da generalização).
+===============================================================================================
+
 
 
 ============================================================
@@ -175,5 +213,5 @@ tests/test_decision_tree.py::test_avaliar_normas PASSED                  [ 50%]
 tests/test_decision_tree.py::test_avaliar_area PASSED                    [ 75%]
 tests/test_decision_tree.py::test_pipeline_decisao PASSED                [100%]
 
-============================== 4 passed in 1.44s ==============================
+============================== 4 passed in 1.56s ==============================
 

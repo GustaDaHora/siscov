@@ -1,8 +1,8 @@
 from datetime import date
 try:
-    from core.ementas import UNEMAT_EMENTAS, UFMT_EMENTAS, EC_UFMT_EMENTAS, UFR_EMENTAS
+    from core.ementas import UNEMAT_EMENTAS, UFMT_EMENTAS, EC_UFMT_EMENTAS, UFR_EMENTAS, UCB_EMENTAS
 except ImportError:
-    from ementas import UNEMAT_EMENTAS, UFMT_EMENTAS, EC_UFMT_EMENTAS, UFR_EMENTAS
+    from ementas import UNEMAT_EMENTAS, UFMT_EMENTAS, EC_UFMT_EMENTAS, UFR_EMENTAS, UCB_EMENTAS
 
 HOJE = date.today().isoformat()
 
@@ -1842,5 +1842,335 @@ pares = [
         "motivo":                "UFR aborda UX, design de interação e qualidade de uso, compatível "
                                  "com IHC UNEMAT.",
         "fonte":                 "PPC UFR 2023",
+    },
+
+    # =========================================================================
+    # BLOCO 8 — UCB (Ciência da Computação) → UNEMAT (CC) & UFR (ES) [Positivos]
+    # Fonte: PPC Ciência da Computação UCB 2023
+    # =========================================================================
+
+    {
+        "disciplina_origem":     "Algoritmos e Programação Estruturada",
+        "ies_origem":            "UCB",
+        "credenciado_mec":       1,
+        "ementa_origem":         UCB_EMENTAS["Algoritmos e Programação Estruturada"],
+        "carga_horaria_origem":  160,
+        "nota_origem":           8.5,
+        "ano_conclusao":         2024,
+        "area_origem":           "PROG",
+        "disciplina_destino":    "Algoritmo e Laboratório de Programação I",
+        "ies_destino":           "UNEMAT",
+        "ementa_destino":        UNEMAT_EMENTAS["Algoritmo e Laboratório de Programação I"],
+        "carga_horaria_destino": 60,
+        "area_destino":          "PROG",
+        "equivalente":           1,
+        "motivo":                "Conteúdo plenamente compatível: lógica de programação, tipos de dados, "
+                                 "controle de fluxo, vetores e matrizes. Carga horária amplamente favorável "
+                                 "(160h vs 60h — proporção 2.67).",
+        "fonte":                 "PPC UCB 2023 / PPC UNEMAT 2022",
+    },
+    {
+        "disciplina_origem":     "Modelagem de Banco de Dados",
+        "ies_origem":            "UCB",
+        "credenciado_mec":       1,
+        "ementa_origem":         UCB_EMENTAS["Modelagem de Banco de Dados"],
+        "carga_horaria_origem":  80,
+        "nota_origem":           8.0,
+        "ano_conclusao":         2024,
+        "area_origem":           "BD",
+        "disciplina_destino":    "Introdução a Banco de Dados",
+        "ies_destino":           "UNEMAT",
+        "ementa_destino":        UNEMAT_EMENTAS["Introdução a Banco de Dados"],
+        "carga_horaria_destino": 60,
+        "area_destino":          "BD",
+        "equivalente":           1,
+        "motivo":                "Fundamentos de banco de dados, modelo relacional e modelagem conceitual "
+                                 "presentes em ambas. Carga horária favorável (80h vs 60h).",
+        "fonte":                 "PPC UCB 2023 / PPC UNEMAT 2022",
+    },
+    {
+        "disciplina_origem":     "Laboratório de Banco de Dados",
+        "ies_origem":            "UCB",
+        "credenciado_mec":       1,
+        "ementa_origem":         UCB_EMENTAS["Laboratório de Banco de Dados"],
+        "carga_horaria_origem":  80,
+        "nota_origem":           8.0,
+        "ano_conclusao":         2024,
+        "area_origem":           "BD",
+        "disciplina_destino":    "Laboratório de Banco de Dados",
+        "ies_destino":           "UNEMAT",
+        "ementa_destino":        UNEMAT_EMENTAS["Laboratório de Banco de Dados"],
+        "carga_horaria_destino": 60,
+        "area_destino":          "BD",
+        "equivalente":           1,
+        "motivo":                "Linguagem de consultas SQL, transações, otimização de consultas e "
+                                 "projeto físico de banco de dados cobertos em ambas. Carga 80h vs 60h.",
+        "fonte":                 "PPC UCB 2023 / PPC UNEMAT 2022",
+    },
+    {
+        "disciplina_origem":     "Arquitetura de Computadores",
+        "ies_origem":            "UCB",
+        "credenciado_mec":       1,
+        "ementa_origem":         UCB_EMENTAS["Arquitetura de Computadores"],
+        "carga_horaria_origem":  80,
+        "nota_origem":           7.5,
+        "ano_conclusao":         2024,
+        "area_origem":           "HW",
+        "disciplina_destino":    "Arquitetura e Organização de Computadores",
+        "ies_destino":           "UNEMAT",
+        "ementa_destino":        UNEMAT_EMENTAS["Arquitetura e Organização de Computadores"],
+        "carga_horaria_destino": 60,
+        "area_destino":          "HW",
+        "equivalente":           1,
+        "motivo":                "Disciplina unificada que cobre hierarquia de memórias, CPU, barramentos, "
+                                 "E/S, pipeline, RISC/CISC e multiprocessamento. Cobre integralmente o "
+                                 "escopo exigido na UNEMAT com carga favorável (80h vs 60h).",
+        "fonte":                 "PPC UCB 2023 / PPC UNEMAT 2022",
+    },
+    {
+        "disciplina_origem":     "Programação de APP",
+        "ies_origem":            "UCB",
+        "credenciado_mec":       1,
+        "ementa_origem":         UCB_EMENTAS["Programação de APP"],
+        "carga_horaria_origem":  80,
+        "nota_origem":           8.5,
+        "ano_conclusao":         2024,
+        "area_origem":           "PROG",
+        "disciplina_destino":    "Desenvolvimento de Software para Dispositivos Móveis",
+        "ies_destino":           "UFR",
+        "ementa_destino":        UFR_EMENTAS["Desenvolvimento de Software para Dispositivos Móveis"],
+        "carga_horaria_destino": 64,
+        "area_destino":          "PROG",
+        "equivalente":           1,
+        "motivo":                "Desenvolvimento prático para dispositivos móveis, ciclo de vida de "
+                                 "aplicações, interfaces e persistência presentes em ambas. Carga 80h vs 64h.",
+        "fonte":                 "PPC UCB 2023 / PPC UFR 2023",
+    },
+
+    # =========================================================================
+    # BLOCO 9 — INTER-IES: UFMT, UFR & UNEMAT [Novas Disciplinas Positivas]
+    # =========================================================================
+
+    {
+        "disciplina_origem":     "Conceitos de Linguagens de Programação",
+        "ies_origem":            "UFMT",
+        "credenciado_mec":       1,
+        "ementa_origem":         UFMT_EMENTAS["Conceitos de Linguagens de Programação"],
+        "carga_horaria_origem":  64,
+        "nota_origem":           7.5,
+        "ano_conclusao":         2024,
+        "area_origem":           "PROG",
+        "disciplina_destino":    "Linguagens de Programação",
+        "ies_destino":           "UNEMAT",
+        "ementa_destino":        UNEMAT_EMENTAS["Linguagens de Programação"],
+        "carga_horaria_destino": 60,
+        "area_destino":          "PROG",
+        "equivalente":           1,
+        "motivo":                "Paradigmas de programação (estruturado, OO, funcional, lógico), "
+                                 "teoria e tipos de dados, sintaxe e semântica cobertos em ambas. Carga 64h vs 60h.",
+        "fonte":                 "PPC UFMT CC 2024 / PPC UNEMAT 2022",
+    },
+    {
+        "disciplina_origem":     "Conceitos de Linguagens de Programação",
+        "ies_origem":            "UFR",
+        "credenciado_mec":       1,
+        "ementa_origem":         UFR_EMENTAS["Conceitos de Linguagens de Programação"],
+        "carga_horaria_origem":  64,
+        "nota_origem":           8.0,
+        "ano_conclusao":         2024,
+        "area_origem":           "PROG",
+        "disciplina_destino":    "Linguagens de Programação",
+        "ies_destino":           "UNEMAT",
+        "ementa_destino":        UNEMAT_EMENTAS["Linguagens de Programação"],
+        "carga_horaria_destino": 60,
+        "area_destino":          "PROG",
+        "equivalente":           1,
+        "motivo":                "Principais paradigmas de linguagens (imperativo, funcional, lógico, OO), "
+                                 "estruturas de controle e teoria de tipos presentes em ambas. Carga 64h vs 60h.",
+        "fonte":                 "PPC UFR 2023 / PPC UNEMAT 2022",
+    },
+    {
+        "disciplina_origem":     "Gestão de Projetos de Software",
+        "ies_origem":            "UFR",
+        "credenciado_mec":       1,
+        "ementa_origem":         UFR_EMENTAS["Gestão de Projetos de Software"],
+        "carga_horaria_origem":  64,
+        "nota_origem":           8.5,
+        "ano_conclusao":         2024,
+        "area_origem":           "ENG",
+        "disciplina_destino":    "Gerenciamento de Projetos de Software",
+        "ies_destino":           "UNEMAT",
+        "ementa_destino":        UNEMAT_EMENTAS["Gerenciamento de Projetos de Software"],
+        "carga_horaria_destino": 60,
+        "area_destino":          "ENG",
+        "equivalente":           1,
+        "motivo":                "Ciclo de vida de projetos, áreas do Guia PMBOK, planejamento, estimativas "
+                                 "e controle de projetos de software cobertos em ambas. Carga 64h vs 60h.",
+        "fonte":                 "PPC UFR 2023 / PPC UNEMAT 2022",
+    },
+    {
+        "disciplina_origem":     "Ciência de Dados",
+        "ies_origem":            "UFMT",
+        "credenciado_mec":       1,
+        "ementa_origem":         UFMT_EMENTAS["Ciência de Dados"],
+        "carga_horaria_origem":  64,
+        "nota_origem":           8.0,
+        "ano_conclusao":         2024,
+        "area_origem":           "IA",
+        "disciplina_destino":    "Ciência de Dados",
+        "ies_destino":           "UFR",
+        "ementa_destino":        UFR_EMENTAS["Ciência de Dados"],
+        "carga_horaria_destino": 64,
+        "area_destino":          "IA",
+        "equivalente":           1,
+        "motivo":                "Aquisição, limpeza, pré-processamento, visualização de dados e técnicas "
+                                 "de aprendizado de máquina compartilhados em ambas com mesma carga horária (64h).",
+        "fonte":                 "PPC UFMT CC 2024 / PPC UFR 2023",
+    },
+    {
+        "disciplina_origem":     "Análise e Projeto de Sistemas",
+        "ies_origem":            "UFMT",
+        "credenciado_mec":       1,
+        "ementa_origem":         UFMT_EMENTAS["Análise e Projeto de Sistemas"],
+        "carga_horaria_origem":  64,
+        "nota_origem":           7.5,
+        "ano_conclusao":         2024,
+        "area_origem":           "ENG",
+        "disciplina_destino":    "Análise e Projeto de Software",
+        "ies_destino":           "UFR",
+        "ementa_destino":        UFR_EMENTAS["Análise e Projeto de Software"],
+        "carga_horaria_destino": 64,
+        "area_destino":          "ENG",
+        "equivalente":           1,
+        "motivo":                "Engenharia de requisitos, análise orientada a objetos com UML e padrões "
+                                 "de projeto presentes em ambas as ementas com carga horária idêntica (64h).",
+        "fonte":                 "PPC UFMT CC 2024 / PPC UFR 2023",
+    },
+    {
+        "disciplina_origem":     "Lógica Digital e Circuitos",
+        "ies_origem":            "UFMT",
+        "credenciado_mec":       1,
+        "ementa_origem":         UFMT_EMENTAS["Lógica Digital e Circuitos"],
+        "carga_horaria_origem":  64,
+        "nota_origem":           7.0,
+        "ano_conclusao":         2024,
+        "area_origem":           "HW",
+        "disciplina_destino":    "Sistemas Digitais",
+        "ies_destino":           "UNEMAT",
+        "ementa_destino":        UNEMAT_EMENTAS["Sistemas Digitais"],
+        "carga_horaria_destino": 60,
+        "area_destino":          "HW",
+        "equivalente":           1,
+        "motivo":                "Portas lógicas, circuitos combinacionais, circuitos sequenciais (flip-flops, "
+                                 "registradores, contadores) e álgebra booleana cobertos em ambas. Carga 64h vs 60h.",
+        "fonte":                 "PPC UFMT CC 2024 / PPC UNEMAT 2022",
+    },
+
+    # =========================================================================
+    # BLOCO 10 — NOVOS CASOS LIMÍTROFES E NÃO-EQUIVALÊNCIAS [Hard Negatives]
+    # Pares com nomes parecidos ou mesma área mas conteúdos técnicos divergentes
+    # =========================================================================
+
+    {
+        "disciplina_origem":     "Laboratório de Redes de Computadores",
+        "ies_origem":            "UCB",
+        "credenciado_mec":       1,
+        "ementa_origem":         UCB_EMENTAS["Laboratório de Redes de Computadores"],
+        "carga_horaria_origem":  80,
+        "nota_origem":           7.5,
+        "ano_conclusao":         2024,
+        "area_origem":           "SI",
+        "disciplina_destino":    "Laboratório de Redes de Computadores",
+        "ies_destino":           "UNEMAT",
+        "ementa_destino":        UNEMAT_EMENTAS["Laboratório de Redes de Computadores"],
+        "carga_horaria_destino": 60,
+        "area_destino":          "SI",
+        "equivalente":           0,
+        "motivo":                "HARD NEGATIVE (nomes idênticos, conteúdos diferentes): UCB trata camadas "
+                                 "física, enlace, transporte (TCP/UDP) e aplicação da pilha de protocolos. "
+                                 "UNEMAT trata administração de servidores e SOs de rede (Windows Server, "
+                                 "Debian, Active Directory, DHCP, DNS, SSH e Firewall).",
+        "fonte":                 "PPC UCB 2023 / PPC UNEMAT 2022",
+    },
+    {
+        "disciplina_origem":     "Desenvolvimento Front-End",
+        "ies_origem":            "UCB",
+        "credenciado_mec":       1,
+        "ementa_origem":         UCB_EMENTAS["Desenvolvimento Front-End"],
+        "carga_horaria_origem":  80,
+        "nota_origem":           8.0,
+        "ano_conclusao":         2024,
+        "area_origem":           "PROG",
+        "disciplina_destino":    "Programação Web I",
+        "ies_destino":           "UFR",
+        "ementa_destino":        UFR_EMENTAS["Programação Web I"],
+        "carga_horaria_destino": 64,
+        "area_destino":          "PROG",
+        "equivalente":           0,
+        "motivo":                "HARD NEGATIVE (mesma área Web, papéis opostos): UCB trata client-side "
+                                 "(HTML5, CSS3, responsividade e frameworks front-end). UFR trata "
+                                 "server-side (servidores web, conectividade com banco de dados, geração "
+                                 "de páginas dinâmicas e HTTP).",
+        "fonte":                 "PPC UCB 2023 / PPC UFR 2023",
+    },
+    {
+        "disciplina_origem":     "Sistemas Computacionais",
+        "ies_origem":            "UCB",
+        "credenciado_mec":       1,
+        "ementa_origem":         UCB_EMENTAS["Sistemas Computacionais"],
+        "carga_horaria_origem":  80,
+        "nota_origem":           7.0,
+        "ano_conclusao":         2024,
+        "area_origem":           "HW",
+        "disciplina_destino":    "Sistemas Operacionais",
+        "ies_destino":           "UNEMAT",
+        "ementa_destino":        UNEMAT_EMENTAS["Sistemas Operacionais"],
+        "carga_horaria_destino": 60,
+        "area_destino":          "SI",
+        "equivalente":           0,
+        "motivo":                "HARD NEGATIVE: UCB Sistemas Computacionais trata representação numérica "
+                                 "(ponto fixo/flutuante, complemento a 2) e álgebra booleana. UNEMAT Sistemas "
+                                 "Operacionais trata gerência de processos, escalonamento, memória virtual e arquivos.",
+        "fonte":                 "PPC UCB 2023 / PPC UNEMAT 2022",
+    },
+    {
+        "disciplina_origem":     "Serviços Computacionais em Nuvem",
+        "ies_origem":            "UCB",
+        "credenciado_mec":       1,
+        "ementa_origem":         UCB_EMENTAS["Serviços Computacionais em Nuvem"],
+        "carga_horaria_origem":  80,
+        "nota_origem":           8.0,
+        "ano_conclusao":         2024,
+        "area_origem":           "SI",
+        "disciplina_destino":    "Sistemas Distribuídos",
+        "ies_destino":           "UNEMAT",
+        "ementa_destino":        UNEMAT_EMENTAS["Sistemas Distribuídos"],
+        "carga_horaria_destino": 60,
+        "area_destino":          "SI",
+        "equivalente":           0,
+        "motivo":                "HARD NEGATIVE: UCB foca em modelos comerciais de computação em nuvem (IaaS, "
+                                 "PaaS, SaaS) e virtualização. UNEMAT foca em fundamentos teóricos de concorrência, "
+                                 "exclusão mútua distribuída, RPC e tolerância a falhas.",
+        "fonte":                 "PPC UCB 2023 / PPC UNEMAT 2022",
+    },
+    {
+        "disciplina_origem":     "Segurança de Redes",
+        "ies_origem":            "UFMT",
+        "credenciado_mec":       1,
+        "ementa_origem":         UFMT_EMENTAS["Segurança de Redes"],
+        "carga_horaria_origem":  64,
+        "nota_origem":           7.5,
+        "ano_conclusao":         2024,
+        "area_origem":           "SI",
+        "disciplina_destino":    "Auditoria e Segurança em Sistemas de Informação",
+        "ies_destino":           "UFR",
+        "ementa_destino":        UFR_EMENTAS["Auditoria e Segurança em Sistemas de Informação"],
+        "carga_horaria_destino": 64,
+        "area_destino":          "SI",
+        "equivalente":           0,
+        "motivo":                "HARD NEGATIVE: UFMT trata de segurança técnica e infraestrutura de redes "
+                                 "(TCP/IP, firewalls, IDS, criptografia). UFR trata de auditoria gerencial, "
+                                 "políticas corporativas de segurança e governança de conformidade.",
+        "fonte":                 "PPC UFMT CC 2024 / PPC UFR 2023",
     },
 ]

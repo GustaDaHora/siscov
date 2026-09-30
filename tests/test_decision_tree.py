@@ -86,7 +86,7 @@ def test_pipeline_decisao():
         "disciplina_origem": "Cálculo I", "disciplina_destino": "Cálculo II",
         "score_sbert": 0.85
     }
-    assert pipeline_decisao(row_nivel) == "REPROVADO"
+    assert pipeline_decisao(row_nivel) == "REPROVADO (NÍVEL)"
     
     # Caso 4: Aprovado Automático (Tudo certo, Score 0.80)
     row_aprovado = {
