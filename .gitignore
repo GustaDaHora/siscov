@@ -47,7 +47,7 @@ data/processed/
 *.hdf5
 
 # Large Model Weights, Checkpoints, and Serializations
-models/
+*.whl
 *.pt
 *.pth
 *.pkl
