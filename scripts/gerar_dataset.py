@@ -27,6 +27,7 @@ Campos principais:
 """
 
 import pandas as pd
+from sklearn.model_selection import GroupShuffleSplit
 from datetime import date
 import sys
 import os
@@ -102,11 +103,42 @@ print(f"  Prazo vencido (>{PRAZO_MAXIMO_ANOS} anos):    {df['alerta_prazo'].sum(
 print(f"  MEC não credenciado:        {df['alerta_mec'].sum()} par(es)")
 print()
 
+# SPLIT TREINO/TESTE — Isolamento de grupos por disciplina_destino
+# Garante que nenhuma disciplina de destino aparece simultaneamente no treino
+# e no teste, evitando vazamento de dados (data leakage) por ementas repetidas.
+print("Separando dataset em Treino/Teste com isolamento de grupos...")
+gss = GroupShuffleSplit(n_splits=1, test_size=0.3, random_state=42)
+train_idx, test_idx = next(gss.split(df, groups=df["disciplina_destino"]))
+
+df_train = df.iloc[train_idx].copy()
+df_test = df.iloc[test_idx].copy()
+
+train_groups = set(df_train["disciplina_destino"].unique())
+test_groups = set(df_test["disciplina_destino"].unique())
+assert train_groups.isdisjoint(test_groups), "ERRO: Vazamento de grupos entre treino e teste!"
+
+print(f"  Treino: {len(df_train)} pares  ({int(df_train['equivalente'].sum())} equiv / {int((df_train['equivalente']==0).sum())} não-equiv)")
+print(f"  Teste:  {len(df_test)} pares  ({int(df_test['equivalente'].sum())} equiv / {int((df_test['equivalente']==0).sum())} não-equiv)")
+print(f"  Grupos treino: {len(train_groups)} disciplinas destino")
+print(f"  Grupos teste:  {len(test_groups)} disciplinas destino")
+print(f"  Interseção:    {len(train_groups & test_groups)} (deve ser 0)")
+print()
+
 # EXPORTAR
 base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 output_dir = os.path.join(base_dir, "data", "processed")
 os.makedirs(output_dir, exist_ok=True)
+
 OUTPUT = os.path.join(output_dir, "dataset_pares.csv")
+TRAIN_OUTPUT = os.path.join(output_dir, "dataset_pares_train.csv")
+TEST_OUTPUT = os.path.join(output_dir, "dataset_pares_test.csv")
+
 df.to_csv(OUTPUT, index=False, encoding="utf-8-sig")
-print(f"Arquivo salvo: {OUTPUT}")
+df_train.to_csv(TRAIN_OUTPUT, index=False, encoding="utf-8-sig")
+df_test.to_csv(TEST_OUTPUT, index=False, encoding="utf-8-sig")
+
+print(f"Arquivos salvos:")
+print(f"  Completo: {OUTPUT}")
+print(f"  Treino:   {TRAIN_OUTPUT}")
+print(f"  Teste:    {TEST_OUTPUT}")
 print(f"Colunas: {list(df.columns)}")

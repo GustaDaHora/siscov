@@ -96,39 +96,51 @@ def cross_validate_tree(df, feature_cols, group_col, n_splits=5, n_repeats=10, *
     return res
 
 def main():
-    csv_path = "data/processed/dataset_pares.csv"
-    if not os.path.exists(csv_path):
-        csv_path = "../data/processed/dataset_pares.csv"
+    # Resolve caminhos para os splits pré-definidos (gerados por gerar_dataset.py)
+    data_dir = "data/processed" if os.path.exists("data/processed") else "../data/processed"
 
-    features_cache = "data/processed/features_tree.csv"
-    if not os.path.exists(features_cache):
-        features_cache = "../data/processed/features_tree.csv"
+    train_csv = os.path.join(data_dir, "dataset_pares_train.csv")
+    test_csv = os.path.join(data_dir, "dataset_pares_test.csv")
+    train_cache = os.path.join(data_dir, "features_tree_train.csv")
+    test_cache = os.path.join(data_dir, "features_tree_test.csv")
 
-    if os.path.exists(features_cache) and "--recompute" not in sys.argv:
-        print(f"Carregando features do cache: {features_cache}...")
-        df = pd.read_csv(features_cache)
+    # --- Carregar/computar features do TREINO ---
+    if os.path.exists(train_cache) and "--recompute" not in sys.argv:
+        print(f"Carregando features de treino do cache: {train_cache}...")
+        df_train = pd.read_csv(train_cache)
     else:
-        print(f"Carregando dataset de {csv_path}...")
-        df = pd.read_csv(csv_path)
-        df = prepare_features(df)
-        save_cache = "data/processed/features_tree.csv" if os.path.exists("data") else "../data/processed/features_tree.csv"
-        df.to_csv(save_cache, index=False)
-        print(f"Features salvas em cache: {save_cache}")
+        print(f"Carregando split de treino de {train_csv}...")
+        df_train = pd.read_csv(train_csv)
+        df_train = prepare_features(df_train)
+        df_train.to_csv(train_cache, index=False)
+        print(f"Features de treino salvas em cache: {train_cache}")
+
+    # --- Carregar/computar features do TESTE ---
+    if os.path.exists(test_cache) and "--recompute" not in sys.argv:
+        print(f"Carregando features de teste do cache: {test_cache}...")
+        df_test = pd.read_csv(test_cache)
+    else:
+        print(f"Carregando split de teste de {test_csv}...")
+        df_test = pd.read_csv(test_csv)
+        df_test = prepare_features(df_test)
+        df_test.to_csv(test_cache, index=False)
+        print(f"Features de teste salvas em cache: {test_cache}")
 
     feature_cols = ["score_sbert", "proporcao_carga"]
 
+    print(f"\nDados após filtros determinísticos:")
+    print(f"  Treino: {len(df_train)} pares ({df_train['equivalente'].sum()} equiv / {(df_train['equivalente']==0).sum()} não-equiv)")
+    print(f"  Teste:  {len(df_test)} pares ({df_test['equivalente'].sum()} equiv / {(df_test['equivalente']==0).sum()} não-equiv)")
+
+    # Validação cruzada interna (somente no TREINO)
     cross_validate_tree(
-        df, feature_cols, group_col="disciplina_destino",  # ajuste conforme o diagnóstico
+        df_train, feature_cols, group_col="disciplina_destino",
         max_depth=4, min_samples_leaf=5,
     )
-    
-    print("\nSeparando dados em Treino (70%) e Teste (30%)...")
-    df_train, df_test = train_test_split(df, test_size=0.3, random_state=42, stratify=df["equivalente"])
 
+    # Treino no split de treino COMPLETO
+    print("\nTreinando DecisionTreeClassifier no split de treino completo (max_depth=4, min_samples_leaf=5)...")
     X_train, y_train = df_train[feature_cols], df_train["equivalente"]
-    X_test, y_test = df_test[feature_cols], df_test["equivalente"]
-
-    print("\nTreinando DecisionTreeClassifier (max_depth=4, min_samples_leaf=5)...")
     clf = DecisionTreeClassifier(max_depth=4, min_samples_leaf=5, random_state=42)
     clf.fit(X_train, y_train)
 
@@ -161,7 +173,7 @@ def main():
         return df_split
 
     avaliar(df_train, "DADOS DE TREINAMENTO")
-    avaliar(df_test, "DADOS DE TESTE (HOLD-OUT)")
+    avaliar(df_test, "DADOS DE TESTE (HOLD-OUT CEGO)")
 
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     models_dir = os.path.join(base_dir, "models")
@@ -202,7 +214,7 @@ def main():
             plot_all_curves_combined,
             print_formatted_summary
         )
-        res_df, best_d = run_complexity_evaluation(df, min_depth=1, max_depth=10, random_state=42)
+        res_df, best_d = run_complexity_evaluation(df_train, min_depth=1, max_depth=10, random_state=42)
         
         # Salva métricas
         res_df.to_csv(os.path.join(models_dir, "complexity_metrics.csv"), index=False)

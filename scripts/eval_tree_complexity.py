@@ -38,12 +38,13 @@ def load_or_prepare_features(
 ) -> pd.DataFrame:
     """
     Carrega o dataset com as features pré-computadas (score_sbert, proporcao_carga).
+    Por padrão, carrega apenas o split de TREINO para evitar vazamento de dados.
     Se o cache não existir ou recompute=True, executa o pipeline de SBERT e salva o cache.
     """
     if raw_csv is None:
-        raw_csv = os.path.join(BASE_DIR, "data", "processed", "dataset_pares.csv")
+        raw_csv = os.path.join(BASE_DIR, "data", "processed", "dataset_pares_train.csv")
     if cache_csv is None:
-        cache_csv = os.path.join(BASE_DIR, "data", "processed", "features_tree.csv")
+        cache_csv = os.path.join(BASE_DIR, "data", "processed", "features_tree_train.csv")
 
     if not recompute and os.path.exists(cache_csv):
         print(f"✓ Carregando features do cache: {cache_csv}")
@@ -386,7 +387,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     report_assets = os.path.join(BASE_DIR, "report", "assets")
 
-    # 1. Carregar dados
+    # 1. Carregar dados (somente TREINO para seleção de hiperparâmetros)
     df = load_or_prepare_features(recompute=args.recompute_features)
 
     # 2. Executar avaliação de complexidade

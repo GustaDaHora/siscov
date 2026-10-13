@@ -1,25 +1,63 @@
 === COVALIDACAO SYSTEM: TEST PIPELINE OUTPUT ===
 
 ============================================================
-Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe sbert.py
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe scripts/gerar_dataset.py
+============================================================
+============================================================
+Dataset gerado com sucesso!
+============================================================
+  Total de pares:             102
+  Equivalentes  (label=1):    68 (67%)
+  Não equiv.    (label=0):    34 (33%)
+  IES de origem:              7 (UCB, UFMT, UFMT-EC, UFPR, UFR, UFSCar, USP)
+  IES de destino:             UFR, UNEMAT
+  Áreas cobertas (origem):    BD, CG, ENG, HUM, HW, IA, MAT, OPT, PROG, SI
+
+Alertas automáticos:
+  Carga insuficiente (<75%):  2 par(es)
+  Prazo vencido (>10 anos):    2 par(es)
+  MEC não credenciado:        0 par(es)
+
+Separando dataset em Treino/Teste com isolamento de grupos...
+  Treino: 76 pares  (52 equiv / 24 não-equiv)
+  Teste:  26 pares  (16 equiv / 10 não-equiv)
+  Grupos treino: 25 disciplinas destino
+  Grupos teste:  11 disciplinas destino
+  Interseção:    0 (deve ser 0)
+
+Arquivos salvos:
+  Completo: D:\Documents\Estagio\covalidacao_system\data\processed\dataset_pares.csv
+  Treino:   D:\Documents\Estagio\covalidacao_system\data\processed\dataset_pares_train.csv
+  Teste:    D:\Documents\Estagio\covalidacao_system\data\processed\dataset_pares_test.csv
+Colunas: ['id', 'disciplina_origem', 'ies_origem', 'credenciado_mec', 'ementa_origem', 'carga_horaria_origem', 'nota_origem', 'ano_conclusao', 'area_origem', 'disciplina_destino', 'ies_destino', 'ementa_destino', 'carga_horaria_destino', 'area_destino', 'equivalente', 'motivo', 'fonte', 'data_coleta', 'proporcao_carga', 'anos_desde_conclusao', 'alerta_carga', 'alerta_prazo', 'alerta_nota', 'alerta_mec', 'equivalencia_conteudo']
+
+
+============================================================
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe scripts\sbert.py
 ============================================================
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Carregando spaCy (pt_core_news_lg)...
+✓ Dataset carregado: 76 pares (treino) + 26 pares (teste)
 Carregando modelo SBERT (rufimelo/bert-large-portuguese-cased-sts)...
 
 Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 391/391 [00:00<00:00, 4343.46it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 9301.80it/s]
 Invalid model-index. Not loading eval results into CardData.
-✓ Dataset carregado: 102 pares de disciplinas para validação.
+
+============================================================
+FASE 1: CALIBRAÇÃO NO CONJUNTO DE TREINO
+============================================================
+Carregando spaCy (pt_core_news_lg)...
 === EXEMPLO DE PRÉ-PROCESSAMENTO ===
 Texto Original:
 Conceito de algoritmos e programação. Tipos de dados: conceituação, representação e manipulação. Algoritmos: representação, técnicas e estru...
 
 Texto Pré-processado (Lematizado & Sem Stopwords):
 conceito algoritmo programação tipo dado conceituação representação manipulação algoritmo representação técnica estrutura controle repetição...
-Score Médio (Pares Equivalentes):     0.7961 (Mín: 0.5980)
-Score Médio (Pares Não-Equivalentes): 0.6265 (Máx: 0.8221)
-Área sob a Curva ROC (AUC-ROC):       0.9067
+
+Estatísticas de Score (TREINO — 76 pares):
+  Média Equivalentes:     0.7978 (Mín: 0.5980)
+  Média Não-Equivalentes: 0.6102 (Máx: 0.8221)
+  AUC-ROC:                0.9290
 Critérios extraídos do exemplo: {'proporcao_carga': 1.0667, 'area_compativel': True, 'anos_desde_conclusao': 3, 'alerta_prazo': False, 'alerta_nota': False, 'alerta_mec': False, 'alerta_carga': False, 'alertas': []}
 === CASO 1: APROVADO ===
 {
@@ -101,61 +139,94 @@ Critérios extraídos do exemplo: {'proporcao_carga': 1.0667, 'area_compativel':
     "area": "IA"
   }
 }
-============================================================
-RESUMO DE DESEMPENHO DO PIPELINE DE COVALIDAÇÃO
-============================================================
-Total de pares avaliados: 102
-  • APROVADOS Automaticamente:    54 (52.9%)
-  • REPROVADOS Automaticamente:   20 (19.6%)
-  • ENCAMINHADOS P/ MANUAL:       28 (27.5%)
 
-Taxa Global de Automação:        72.5%
-Falsos Positivos em Aprovações:  5
-
-⚠️ Atenção aos pares aprovados com divergência:
+============================================================
+RESUMO — TREINO (informacional)
+============================================================
+Total de pares: 76
+  • APROVADOS:   41 (53.9%)
+  • REPROVADOS:  17 (22.4%)
+  • MANUAL:      18 (23.7%)
+Taxa de Automação: 76.3%
+Falsos Positivos: 2
+⚠️ FPs detectados:
                  disciplina_origem  ... score_nlp
-30          Engenharia de Software  ...    0.7909
-57  Organização de Computadores EC  ...    0.7613
-73            Banco de Dados II EC  ...    0.7595
-75       Engenharia de Software EC  ...    0.7651
-98       Desenvolvimento Front-End  ...    0.7999
+40  Organização de Computadores EC  ...    0.7613
+54            Banco de Dados II EC  ...    0.7595
 
-[5 rows x 3 columns]
+[2 rows x 3 columns]
+
+
+============================================================
+FASE 2: AVALIAÇÃO CEGA NO CONJUNTO DE TESTE
+============================================================
+
+Estatísticas de Score (TESTE — 26 pares):
+  Média Equivalentes:     0.7906 (Mín: 0.6689)
+  Média Não-Equivalentes: 0.6641 (Máx: 0.7999)
+  AUC-ROC:                0.8313
+
+============================================================
+RESUMO — TESTE (AVALIAÇÃO CEGA)
+============================================================
+Total de pares: 26
+  • APROVADOS:   13 (50.0%)
+  • REPROVADOS:   3 (11.5%)
+  • MANUAL:      10 (38.5%)
+Taxa de Automação: 61.5%
+Falsos Positivos: 3
+⚠️ FPs detectados:
+            disciplina_origem         disciplina_destino  score_nlp
+8      Engenharia de Software  Engenharia de Software II     0.7909
+19  Engenharia de Software EC  Engenharia de Software II     0.7651
+25  Desenvolvimento Front-End          Programação Web I     0.7999
+
+============================================================
+COMPARATIVO TREINO vs TESTE
+============================================================
+  Métrica                            Treino      Teste
+  ----------------------------------------------------
+  AUC-ROC                            0.9290     0.8313
+  Score Médio (Equiv)                0.7978     0.7906
+  Score Médio (Não-Equiv)            0.6102     0.6641
 
 
 ============================================================
 Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe scripts/train_decision_tree.py
 ============================================================
-Carregando features do cache: data/processed/features_tree.csv...
+Carregando features de treino do cache: data/processed\features_tree_train.csv...
+Carregando features de teste do cache: data/processed\features_tree_test.csv...
+
+Dados após filtros determinísticos:
+  Treino: 60 pares (52 equiv / 8 não-equiv)
+  Teste:  20 pares (15 equiv / 5 não-equiv)
 
 CV agrupada por 'disciplina_destino' (5 folds x 10 repetições)
-  Taxa de aprovação automática: 61.9% ± 2.7%
-  Falsos positivos por repetição: 2.20 ± 0.42
-  Taxa de FP entre aprovados:     4.4% ± 0.8%
+  Taxa de aprovação automática: 70.3% ± 2.3%
+  Falsos positivos por repetição: 2.80 ± 0.63
+  Taxa de FP entre aprovados:     6.6% ± 1.5%
 
-Separando dados em Treino (70%) e Teste (30%)...
-
-Treinando DecisionTreeClassifier (max_depth=4, min_samples_leaf=5)...
+Treinando DecisionTreeClassifier no split de treino completo (max_depth=4, min_samples_leaf=5)...
 
 ==================================================
 AVALIAÇÃO DO MODELO: DADOS DE TREINAMENTO
 ==================================================
-  APROVADO        : 37 (66.1%)
+  APROVADO        : 43 (71.7%)
   REPROVADO       : 0 (0.0%)
-  ANÁLISE MANUAL  : 19 (33.9%)
+  ANÁLISE MANUAL  : 17 (28.3%)
 Falsos Positivos: 0
 ✅ Zero Falsos Positivos.
 
 ==================================================
-AVALIAÇÃO DO MODELO: DADOS DE TESTE (HOLD-OUT)
+AVALIAÇÃO DO MODELO: DADOS DE TESTE (HOLD-OUT CEGO)
 ==================================================
-  APROVADO        : 13 (54.2%)
+  APROVADO        : 12 (60.0%)
   REPROVADO       : 0 (0.0%)
-  ANÁLISE MANUAL  : 11 (45.8%)
+  ANÁLISE MANUAL  : 8 (40.0%)
 Falsos Positivos: 1
 ❌ ALERTA: Falsos Positivos detectados!
             disciplina_origem disciplina_destino  score_sbert  proporcao_carga
-77  Desenvolvimento Front-End  Programação Web I     0.732976             1.25
+19  Desenvolvimento Front-End  Programação Web I     0.732976             1.25
 
 Modelo salvo com sucesso em: D:\Documents\Estagio\covalidacao_system\models\decision_tree_model.pkl
 Gerando imagem da estrutura da árvore...
@@ -176,24 +247,24 @@ Executando avaliação de complexidade e gerando curvas de validação...
 ===============================================================================================
 Depth  | Nós   Folhas | Prec(Tr) Prec(Val) | Rec(Tr)  Rec(Val)  | F1(Tr)   F1(Val)  | Gap F1  | Diagnóstico             
 -----------------------------------------------------------------------------------------------
-  1    | 3     2      | 0.977    0.882     | 0.915    0.750     | 0.945    0.811    | +0.134 | Subajuste (Underfitting)
-  2    | 7     4      | 0.977    0.882     | 0.915    0.750     | 0.945    0.811    | +0.134 | Subajuste (Underfitting)
-  3    | 11    6      | 0.940    0.864     | 1.000    0.950     | 0.969    0.905    | +0.064 | Subajuste (Underfitting)
-★ 4    | 13    7      | 0.959    0.905     | 1.000    0.950     | 0.979    0.927    | +0.052 | Ponto Ótimo (Generalização)
-  5    | 15    8      | 0.979    0.895     | 1.000    0.850     | 0.990    0.872    | +0.118 | Sobreajuste (Overfitting)
-  6    | 17    9      | 1.000    0.889     | 0.979    0.800     | 0.989    0.842    | +0.147 | Sobreajuste (Overfitting)
-  7    | 19    10     | 1.000    0.889     | 1.000    0.800     | 1.000    0.842    | +0.158 | Sobreajuste (Overfitting)
-  8    | 19    10     | 1.000    0.889     | 1.000    0.800     | 1.000    0.842    | +0.158 | Sobreajuste (Overfitting)
-  9    | 19    10     | 1.000    0.889     | 1.000    0.800     | 1.000    0.842    | +0.158 | Sobreajuste (Overfitting)
-  10   | 19    10     | 1.000    0.889     | 1.000    0.800     | 1.000    0.842    | +0.158 | Sobreajuste (Overfitting)
+  1    | 3     2      | 1.000    1.000     | 0.833    0.500     | 0.909    0.667    | +0.242 | Subajuste (Underfitting)
+★ 2    | 5     3      | 0.900    0.889     | 1.000    1.000     | 0.947    0.941    | +0.006 | Ponto Ótimo (Generalização)
+  3    | 7     4      | 0.923    0.933     | 1.000    0.875     | 0.960    0.903    | +0.057 | Sobreajuste (Overfitting)
+  4    | 9     5      | 0.971    1.000     | 0.944    0.625     | 0.958    0.769    | +0.189 | Sobreajuste (Overfitting)
+  5    | 13    7      | 0.972    1.000     | 0.972    0.750     | 0.972    0.857    | +0.115 | Sobreajuste (Overfitting)
+  6    | 17    9      | 1.000    1.000     | 1.000    0.875     | 1.000    0.933    | +0.067 | Sobreajuste (Overfitting)
+  7    | 17    9      | 1.000    1.000     | 1.000    0.875     | 1.000    0.933    | +0.067 | Sobreajuste (Overfitting)
+  8    | 17    9      | 1.000    1.000     | 1.000    0.875     | 1.000    0.933    | +0.067 | Sobreajuste (Overfitting)
+  9    | 17    9      | 1.000    1.000     | 1.000    0.875     | 1.000    0.933    | +0.067 | Sobreajuste (Overfitting)
+  10   | 17    9      | 1.000    1.000     | 1.000    0.875     | 1.000    0.933    | +0.067 | Sobreajuste (Overfitting)
 ===============================================================================================
-★ Ponto Ótimo de Generalização identificado: max_depth = 4
-  - No Treino:    F1 = 0.979 (Precision: 0.959, Recall: 1.000)
-  - Na Validação: F1 = 0.927 (Precision: 0.905, Recall: 0.950)
+★ Ponto Ótimo de Generalização identificado: max_depth = 2
+  - No Treino:    F1 = 0.947 (Precision: 0.900, Recall: 1.000)
+  - Na Validação: F1 = 0.941 (Precision: 0.889, Recall: 1.000)
 
-⚠️  Evidência de Overfitting a partir de max_depth > 4:
+⚠️  Evidência de Overfitting a partir de max_depth > 2:
   - No depth=10, o Treino atinge F1 = 1.000 (memorização),
-    enquanto a Validação cai para F1 = 0.842 (degradação da generalização).
+    enquanto a Validação cai para F1 = 0.933 (degradação da generalização).
 ===============================================================================================
 
 
@@ -213,5 +284,5 @@ tests/test_decision_tree.py::test_avaliar_normas PASSED                  [ 50%]
 tests/test_decision_tree.py::test_avaliar_area PASSED                    [ 75%]
 tests/test_decision_tree.py::test_pipeline_decisao PASSED                [100%]
 
-============================== 4 passed in 1.56s ==============================
+============================== 4 passed in 1.52s ==============================
 

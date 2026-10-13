@@ -6,59 +6,65 @@ from sklearn.metrics import roc_auc_score, roc_curve
 
 import os
 
-csv_path = "data/processed/dataset_pares.csv"
-if not os.path.exists(csv_path):
-    csv_path = "../data/processed/dataset_pares.csv"
+csv_train = "data/processed/dataset_pares_train.csv"
+csv_test = "data/processed/dataset_pares_test.csv"
+if not os.path.exists(csv_train):
+    csv_train = "../data/processed/dataset_pares_train.csv"
+    csv_test = "../data/processed/dataset_pares_test.csv"
 
-df = pd.read_csv(csv_path)
-print(f"Dataset: {len(df)} pares")
-print(f"Ementas vazias origem:  {df['ementa_origem'].isna().sum()}")
-print(f"Ementas vazias destino: {df['ementa_destino'].isna().sum()}")
+df_train = pd.read_csv(csv_train)
+df_test = pd.read_csv(csv_test)
+print(f"Dataset Treino: {len(df_train)} pares | Dataset Teste: {len(df_test)} pares")
 
 print("\nCarregando modelo SBERT...")
 model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
 
-emb_o = model.encode(df["ementa_origem"].fillna("").tolist(), convert_to_tensor=True)
-emb_d = model.encode(df["ementa_destino"].fillna("").tolist(), convert_to_tensor=True)
-scores = [float(util.cos_sim(emb_o[i], emb_d[i])) for i in range(len(df))]
-df["score_sbert"] = scores
+def compute_sbert(df):
+    df = df.copy()
+    emb_o = model.encode(df["ementa_origem"].fillna("").tolist(), convert_to_tensor=True)
+    emb_d = model.encode(df["ementa_destino"].fillna("").tolist(), convert_to_tensor=True)
+    df["score_sbert"] = [float(util.cos_sim(emb_o[i], emb_d[i])) for i in range(len(df))]
+    return df
 
-eq = df[df["equivalencia_conteudo"] == 1]["score_sbert"]
-ne = df[df["equivalencia_conteudo"] == 0]["score_sbert"]
+df_train = compute_sbert(df_train)
+df_test = compute_sbert(df_test)
+
+eq_tr = df_train[df_train["equivalencia_conteudo"] == 1]["score_sbert"]
+ne_tr = df_train[df_train["equivalencia_conteudo"] == 0]["score_sbert"]
 
 print(f"\n{'='*60}")
-print(f"ESTATISTICAS SBERT")
+print(f"ESTATISTICAS SBERT (TREINO - CALIBRAÇÃO)")
 print(f"{'='*60}")
-print(f"  Score medio Equiv:     {eq.mean():.4f}")
-print(f"  Score medio Nao-Equiv: {ne.mean():.4f}")
-print(f"  Score min Equiv:       {eq.min():.4f}")
-print(f"  Score max Nao-Equiv:   {ne.max():.4f}")
-print(f"  Separacao (min_eq - max_neq): {eq.min() - ne.max():.4f}")
-print(f"    -> Positivo = sem sobreposicao")
+print(f"  Score medio Equiv:     {eq_tr.mean():.4f}")
+print(f"  Score medio Nao-Equiv: {ne_tr.mean():.4f}")
+print(f"  Score min Equiv:       {eq_tr.min():.4f}")
+print(f"  Score max Nao-Equiv:   {ne_tr.max():.4f}")
+print(f"  Separacao (min_eq - max_neq): {eq_tr.min() - ne_tr.max():.4f}")
 
-auc = roc_auc_score(df["equivalencia_conteudo"], df["score_sbert"])
-fpr, tpr, thresholds = roc_curve(df["equivalencia_conteudo"], df["score_sbert"])
+auc_tr = roc_auc_score(df_train["equivalencia_conteudo"], df_train["score_sbert"])
+fpr, tpr, thresholds = roc_curve(df_train["equivalencia_conteudo"], df_train["score_sbert"])
 youden = tpr - fpr
 opt_idx = np.argmax(youden)
-print(f"\n  AUC-ROC SBERT: {auc:.4f}  (TF-IDF baseline: 0.9162)")
+print(f"\n  AUC-ROC SBERT (Treino): {auc_tr:.4f}")
 print(f"  Threshold Youden: {thresholds[opt_idx]:.4f}")
 
-# --- Threshold alto: Precisao = 100% (ZERO FP) ---
+# --- Calibração dos Thresholds SOMENTE NO TREINO ---
+# Threshold alto: Precisao = 100% (ZERO FP) no Treino
 best_alto, best_recall_alto = 1.0, 0.0
 for t in np.arange(0.30, 0.99, 0.005):
-    pp = df[df["score_sbert"] >= t]
+    pp = df_train[df_train["score_sbert"] >= t]
     if len(pp) == 0: continue
     tp = (pp["equivalencia_conteudo"] == 1).sum()
     fp_count = len(pp) - tp
     if fp_count == 0 and tp > 0:
-        recall = tp / (df["equivalencia_conteudo"] == 1).sum()
+        recall = tp / (df_train["equivalencia_conteudo"] == 1).sum()
         if recall > best_recall_alto:
             best_alto, best_recall_alto = t, recall
 
-# --- Threshold baixo: Specificidade >= 95% ---
+# Threshold baixo: Specificidade >= 95% no Treino
 best_baixo = float(thresholds[opt_idx])
 for t in np.arange(0.05, 0.50, 0.01):
-    pn = df[df["score_sbert"] < t]
+    pn = df_train[df_train["score_sbert"] < t]
     if len(pn) == 0:
         continue
     tn = (pn["equivalencia_conteudo"] == 0).sum()
@@ -70,33 +76,18 @@ TA = round(best_alto, 2)
 TB = round(best_baixo, 2)
 
 print(f"\n{'='*60}")
-print(f"THRESHOLDS CALIBRADOS")
+print(f"THRESHOLDS CALIBRADOS NO TREINO")
 print(f"{'='*60}")
 print(f"  Thresh ALTO  (aprovacao):  {TA}")
 print(f"  Thresh BAIXO (rejeicao):   {TB}")
 print(f"  Zona cinza: [{TB}, {TA})")
 
-# --- Decisao SBERT puro ---
+# --- Funções de Decisão ---
 def dec_sbert(s):
     if s >= TA: return "APROVADO"
     if s < TB:  return "REPROVADO"
     return "MANUAL"
 
-df["dec_sbert"] = df["score_sbert"].apply(dec_sbert)
-c = df["dec_sbert"].value_counts()
-total = len(df)
-
-print(f"\n{'='*60}")
-print(f"DECISOES SBERT (sem filtros normativos)")
-print(f"{'='*60}")
-for cat in ["APROVADO", "MANUAL", "REPROVADO"]:
-    n = c.get(cat, 0)
-    print(f"  {cat:<12} {n:>3} ({n/total*100:.0f}%)")
-
-manual_sbert = c.get("MANUAL", 0) / total * 100
-print(f"\n  Manual: {manual_sbert:.0f}%  (TF-IDF baseline: 71%)")
-
-# --- Pipeline completo ---
 def pipeline(row):
     if row.get("alerta_mec", 0) == 1:   return "REP_NORM"
     if row.get("alerta_nota", 0) == 1:  return "REP_NORM"
@@ -107,52 +98,43 @@ def pipeline(row):
     if s < TB:  return "REPROVADO"
     return "MANUAL"
 
-df["pipe"] = df.apply(pipeline, axis=1)
-cp = df["pipe"].value_counts()
-
+# =====================================================================
+# AVALIAÇÃO CEGA NO TESTE
+# =====================================================================
 print(f"\n{'='*60}")
-print(f"PIPELINE COMPLETO (Normas + SBERT)")
+print(f"AVALIAÇÃO CEGA NO CONJUNTO DE TESTE ({len(df_test)} pares)")
 print(f"{'='*60}")
+
+auc_te = roc_auc_score(df_test["equivalencia_conteudo"], df_test["score_sbert"])
+df_test["dec_sbert"] = df_test["score_sbert"].apply(dec_sbert)
+df_test["pipe"] = df_test.apply(pipeline, axis=1)
+
+c_test = df_test["dec_sbert"].value_counts()
+cp_test = df_test["pipe"].value_counts()
+total_te = len(df_test)
+
+print("\nDecisões SBERT no Teste:")
+for cat in ["APROVADO", "MANUAL", "REPROVADO"]:
+    n = c_test.get(cat, 0)
+    print(f"  {cat:<12} {n:>3} ({n/total_te*100:.0f}%)")
+
+print("\nPipeline Completo no Teste:")
 for cat in ["APROVADO", "MANUAL", "REPROVADO", "REP_NORM"]:
-    n = cp.get(cat, 0)
-    print(f"  {cat:<12} {n:>3} ({n/total*100:.0f}%)")
+    n = cp_test.get(cat, 0)
+    print(f"  {cat:<12} {n:>3} ({n/total_te*100:.0f}%)")
 
-mp = cp.get("MANUAL", 0) / total * 100
-print(f"\n  Manual pipeline: {mp:.0f}%")
-print(f"  Reducao vs TF-IDF (71%): {71 - mp:.0f}pp")
-
-# --- FP check ---
-apr = df[df["pipe"] == "APROVADO"]
-fp = (apr["equivalencia_conteudo"] == 0).sum()
-print(f"\n{'='*60}")
-print(f"VALIDACAO DE FALSOS POSITIVOS")
-print(f"{'='*60}")
-print(f"  Aprovados automaticamente: {len(apr)}")
-print(f"  Falsos Positivos: {fp}")
-if fp == 0:
-    print("  ZERO FP - Precisao mantida!")
+apr_te = df_test[df_test["pipe"] == "APROVADO"]
+fp_te = (apr_te["equivalencia_conteudo"] == 0).sum()
+print(f"\nFalsos Positivos no Teste: {fp_te}")
+if fp_te == 0:
+    print("  ZERO FP no Teste!")
 else:
-    print(f"  ALERTA: {fp} FP detectado(s)!")
-    bad = apr[apr["equivalencia_conteudo"] == 0]
-    for _, r in bad.iterrows():
-        print(f"    ID {r['id']}: {r['disciplina_origem']} -> {r['disciplina_destino']} (score={r['score_sbert']:.4f})")
+    print(f"  ALERTA: {fp_te} FP no Teste!")
 
-# --- Hard negatives ---
 print(f"\n{'='*60}")
-print(f"HARD NEGATIVES")
+print(f"COMPARATIVO TREINO vs TESTE")
 print(f"{'='*60}")
-hn = df[df["motivo"].str.contains("HARD NEGATIVE", na=False)]
-for _, r in hn.iterrows():
-    print(f"  {r['disciplina_origem'][:35]:<37} score={r['score_sbert']:.4f}  dec={r['pipe']}")
-
-# --- Comparativo ---
-print(f"\n{'='*60}")
-print(f"COMPARATIVO FINAL")
-print(f"{'='*60}")
-print(f"  {'Metrica':<30} {'TF-IDF':>10} {'SBERT':>10} {'Pipeline':>10}")
-print(f"  {'-'*62}")
-print(f"  {'AUC-ROC':<30} {'0.9162':>10} {auc:>10.4f} {'--':>10}")
-print(f"  {'Analise Manual (%)':<30} {'71%':>10} {manual_sbert:>9.0f}% {mp:>9.0f}%")
-print(f"  {'Falsos Positivos':<30} {'0':>10} {'--':>10} {fp:>10}")
-print(f"  {'Thresh Alto':<30} {'0.55':>10} {TA:>10} {TA:>10}")
-print(f"  {'Thresh Baixo':<30} {'0.067':>10} {TB:>10} {TB:>10}")
+print(f"  {'Metrica':<30} {'Treino':>10} {'Teste':>10}")
+print(f"  {'-'*52}")
+print(f"  {'AUC-ROC':<30} {auc_tr:>10.4f} {auc_te:>10.4f}")
+print(f"  {'Taxa Manual Pipeline':<30} {cp_test.get('MANUAL', 0)/total_te*100:>9.0f}%")

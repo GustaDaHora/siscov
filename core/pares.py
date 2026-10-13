@@ -1567,8 +1567,7 @@ pares = [
         "area_destino": "MAT",
         "equivalente": 0,
         "motivo": "HARD NEGATIVE: Nomes parecidos (Cálculo), mas conteúdos de Cálculo I (derivadas/integrais simples) não cobrem Cálculo II (várias variáveis).",
-        "fonte": "N/A",
-        "data_coleta": "2026-05-14"
+        "fonte": "N/A"
     },
     {
         "disciplina_origem": "Algoritmos I",
@@ -1587,7 +1586,6 @@ pares = [
         "equivalente": 0,
         "motivo": "HARD NEGATIVE: Ambas de programação, mas Algoritmos I (básico) não cobre Estrutura de Dados (pilhas, filas, listas).",
         "fonte": "N/A",
-        "data_coleta": "2026-05-14"
     },
     {
         "disciplina_origem": "Banco de Dados II EC",
@@ -1606,7 +1604,6 @@ pares = [
         "equivalente": 0,
         "motivo": "HARD NEGATIVE: Nomes idênticos no domínio, mas BD II é avançado (físico/tuning) e não substitui a base teórica (modelagem conceitual/relacional) de Introdução a BD.",
         "fonte": "N/A",
-        "data_coleta": "2026-05-14"
     },
     {
         "disciplina_origem": "Sistemas Digitais EC",
@@ -1625,7 +1622,6 @@ pares = [
         "equivalente": 0,
         "motivo": "HARD NEGATIVE: Ambas com 'Sistemas' no nome, mas domínios completamente diferentes (Hardware/Portas Lógicas vs Software/Gerenciamento de SO).",
         "fonte": "N/A",
-        "data_coleta": "2026-05-14"
     },
     {
         "disciplina_origem": "Engenharia de Software EC",
@@ -1644,7 +1640,6 @@ pares = [
         "equivalente": 0,
         "motivo": "HARD NEGATIVE: ES EC cobre introdução e metodologias, não cobre tópicos avançados de gerência, CMMI e evolução cobrados em ES II.",
         "fonte": "N/A",
-        "data_coleta": "2026-05-14"
     },
 
     # =========================================================================
