@@ -6,3 +6,4 @@ seaborn==0.13.2
 sentence-transformers==5.5.1
 spacy>=3.8.0
 pytest==9.0.1
+xgboost>=2.1,<3
