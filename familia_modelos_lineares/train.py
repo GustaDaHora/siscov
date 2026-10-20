@@ -1,5 +1,6 @@
 """Benchmark: Regressão logística e SVM linear (com padronização)."""
 import sys
+import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -8,9 +9,15 @@ sys.path.insert(0, str(ROOT))
 from sklearn.linear_model import LogisticRegression
 from sklearn.svm import SVC
 from core.model_benchmark import evaluate_models, plot_train_test_metrics, save_results
+from core.text_features import garantir_features_processadas
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Treina modelos lineares.")
+    parser.add_argument("--todos-os-pares", "--sem-filtros", dest="todos_os_pares", action="store_true",
+                        help="Não exclui pares pelas regras institucionais antes do treino.")
+    args = parser.parse_args()
+    garantir_features_processadas(aplicar_filtros=not args.todos_os_pares)
     models = {
         "regressao_logistica": LogisticRegression(max_iter=3000, class_weight="balanced", random_state=42),
         "svm_linear": SVC(kernel="linear", probability=True, class_weight="balanced", random_state=42),

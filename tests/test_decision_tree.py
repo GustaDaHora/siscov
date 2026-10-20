@@ -4,6 +4,12 @@ import sys
 import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core.decision_tree import get_level, avaliar_normas, avaliar_area, pipeline_decisao
+from core.text_features import normalizar_ementa
+
+
+def test_normalizar_ementa_preserva_texto_e_normaliza_espacos():
+    assert normalizar_ementa("  Programação\n Orientada\t a Objetos  ") == "Programação Orientada a Objetos"
+    assert normalizar_ementa(None) == ""
 
 def test_get_level():
     # Testes para Nível 1 (Básico)

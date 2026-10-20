@@ -29,244 +29,50 @@ Arquivos salvos:
   Completo: D:\Documents\Estagio\covalidacao_system\data\processed\dataset_pares.csv
   Treino:   D:\Documents\Estagio\covalidacao_system\data\processed\dataset_pares_train.csv
   Teste:    D:\Documents\Estagio\covalidacao_system\data\processed\dataset_pares_test.csv
-Colunas: ['id', 'disciplina_origem', 'ies_origem', 'credenciado_mec', 'ementa_origem', 'carga_horaria_origem', 'nota_origem', 'ano_conclusao', 'area_origem', 'disciplina_destino', 'ies_destino', 'ementa_destino', 'carga_horaria_destino', 'area_destino', 'equivalente', 'motivo', 'fonte', 'data_coleta', 'proporcao_carga', 'anos_desde_conclusao', 'alerta_carga', 'alerta_prazo', 'alerta_nota', 'alerta_mec', 'equivalencia_conteudo']
+Colunas: ['id', 'disciplina_origem', 'ies_origem', 'credenciado_mec', 'ementa_origem', 'carga_horaria_origem', 'nota_origem', 'ano_conclusao', 'area_origem', 'disciplina_destino', 'ies_destino', 'ementa_destino', 'carga_horaria_destino', 'area_destino', 'equivalente', 'motivo', 'fonte', 'proporcao_carga', 'anos_desde_conclusao', 'alerta_carga', 'alerta_prazo', 'alerta_nota', 'alerta_mec', 'equivalencia_conteudo']
 
 
 ============================================================
-Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe scripts\sbert.py
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe familia_arvores_ensemble/train.py
 ============================================================
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-✓ Dataset carregado: 76 pares (treino) + 26 pares (teste)
-Carregando modelo SBERT (rufimelo/bert-large-portuguese-cased-sts)...
+Gerando features SBERT padronizadas (rufimelo/bert-large-portuguese-cased-sts, dispositivo: cuda, modo: elegiveis)...
 
 Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 391/391 [00:00<00:00, 9301.80it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 9763.66it/s]
 Invalid model-index. Not loading eval results into CardData.
+  train: 60 pares elegíveis salvos em D:\Documents\Estagio\covalidacao_system\data\processed\features_tree_train.csv
+  test: 20 pares elegíveis salvos em D:\Documents\Estagio\covalidacao_system\data\processed\features_tree_test.csv
+        modelo modo_amostragem  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+ random_forest       elegiveis               60              20          1.000000       0.903846   0.949495        0.975962       0.996434                        0         0.866667      0.866667  0.866667       0.733333      0.889603                       2
+arvore_decisao       elegiveis               60              20          0.978261       0.865385   0.918367        0.941106       0.986118                        1         0.857143      0.800000  0.827586       0.746667      0.877611                       2
+       xgboost       elegiveis               60              20          0.927273       0.980769   0.953271        0.965144       0.994679                        4         0.833333      1.000000  0.909091       0.786667      0.911914                       3
 
-============================================================
-FASE 1: CALIBRAÇÃO NO CONJUNTO DE TREINO
-============================================================
-Carregando spaCy (pt_core_news_lg)...
-=== EXEMPLO DE PRÉ-PROCESSAMENTO ===
-Texto Original:
-Conceito de algoritmos e programação. Tipos de dados: conceituação, representação e manipulação. Algoritmos: representação, técnicas e estru...
-
-Texto Pré-processado (Lematizado & Sem Stopwords):
-conceito algoritmo programação tipo dado conceituação representação manipulação algoritmo representação técnica estrutura controle repetição...
-
-Estatísticas de Score (TREINO — 76 pares):
-  Média Equivalentes:     0.7978 (Mín: 0.5980)
-  Média Não-Equivalentes: 0.6102 (Máx: 0.8221)
-  AUC-ROC:                0.9290
-Critérios extraídos do exemplo: {'proporcao_carga': 1.0667, 'area_compativel': True, 'anos_desde_conclusao': 3, 'alerta_prazo': False, 'alerta_nota': False, 'alerta_mec': False, 'alerta_carga': False, 'alertas': []}
-=== CASO 1: APROVADO ===
-{
-  "decisao": "APROVADO",
-  "score_nlp": 0.8706,
-  "proporcao_carga": 1.0667,
-  "area_compativel": true,
-  "alertas": [],
-  "motivo": "Aprovado: Carga horária e área compatíveis com alta similaridade semântica (0.87 ≥ 0.75).",
-  "dados_origem": {
-    "nome": "Programação Orientada a Objetos",
-    "ies": "UFMT",
-    "ementa": "Paradigma orientado a objetos: classes e objetos; mensagens e encapsulamento; modificadores de acesso; polimorfismo; herança; interfaces; coleções; exceções.",
-    "carga_horaria": 64,
-    "area": "PROG",
-    "nota": 8.5,
-    "ano": 2023,
-    "credenciado_mec": 1
-  },
-  "dados_destino": {
-    "nome": "Programação Orientada a Objetos",
-    "ementa": "Estudo de uma linguagem orientada a objetos. Paradigma orientado a objetos: classes, objetos, encapsulamento, polimorfismo, herança, interfaces, agregação e composição.",
-    "carga_horaria": 60,
-    "area": "PROG"
-  }
-}
-
-=== CASO 2: REPROVADO (NORMAS) ===
-{
-  "decisao": "REPROVADO",
-  "score_nlp": 0.6377,
-  "proporcao_carga": 0.5,
-  "area_compativel": true,
-  "alertas": [
-    "Nota de aprovação insuficiente (4.5 < 5.0)",
-    "Carga horária insuficiente (50.0% < 75%)"
-  ],
-  "motivo": "Reprovado por critérios normativos objetivos: Nota de aprovação insuficiente (4.5 < 5.0); Carga horária insuficiente (50.0% < 75%).",
-  "dados_origem": {
-    "nome": "Algoritmos Básicos",
-    "ies": "Faculdade X",
-    "ementa": "Introdução a variáveis e condicionais básicas.",
-    "carga_horaria": 30,
-    "area": "PROG",
-    "nota": 4.5,
-    "ano": 2023,
-    "credenciado_mec": 1
-  },
-  "dados_destino": {
-    "nome": "Algoritmo e Laboratório de Programação I",
-    "ementa": "Conceitos de variáveis, vetores, matrizes e programação estruturada.",
-    "carga_horaria": 60,
-    "area": "PROG"
-  }
-}
-
-=== CASO 3: ANÁLISE MANUAL ===
-{
-  "decisao": "ANÁLISE MANUAL",
-  "score_nlp": 0.6261,
-  "proporcao_carga": 1.0,
-  "area_compativel": true,
-  "alertas": [],
-  "motivo": "Análise Manual: Requisitos objetivos atendidos, mas similaridade semântica intermediária (0.63 na faixa [0.50, 0.75)). Requer avaliação do colegiado.",
-  "dados_origem": {
-    "nome": "Tópicos em Computação Aplicada",
-    "ies": "UFMT",
-    "ementa": "Estudo aplicado de sistemas inteligentes, noções de banco de dados e lógica booleana.",
-    "carga_horaria": 60,
-    "area": "IA",
-    "nota": 7.0,
-    "ano": 2024,
-    "credenciado_mec": 1
-  },
-  "dados_destino": {
-    "nome": "Inteligência Artificial",
-    "ementa": "Algoritmos de busca, heurísticas, representação de conhecimento e redes neurais.",
-    "carga_horaria": 60,
-    "area": "IA"
-  }
-}
-
-============================================================
-RESUMO — TREINO (informacional)
-============================================================
-Total de pares: 76
-  • APROVADOS:   41 (53.9%)
-  • REPROVADOS:  17 (22.4%)
-  • MANUAL:      18 (23.7%)
-Taxa de Automação: 76.3%
-Falsos Positivos: 2
-⚠️ FPs detectados:
-                 disciplina_origem  ... score_nlp
-40  Organização de Computadores EC  ...    0.7613
-54            Banco de Dados II EC  ...    0.7595
-
-[2 rows x 3 columns]
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\metricas_holdout.csv
 
 
 ============================================================
-FASE 2: AVALIAÇÃO CEGA NO CONJUNTO DE TESTE
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe familia_modelos_lineares/train.py
 ============================================================
+C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+             modelo modo_amostragem  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+regressao_logistica       elegiveis               60              20          1.000000       0.903846   0.949495        0.971154       0.995803                        0         0.928571      0.866667  0.896552       0.840000      0.936642                       1
+         svm_linear       elegiveis               60              20          0.912281       1.000000   0.954128        0.978365       0.996914                        5         0.750000      1.000000  0.857143       0.866667      0.952383                       5
 
-Estatísticas de Score (TESTE — 26 pares):
-  Média Equivalentes:     0.7906 (Mín: 0.6689)
-  Média Não-Equivalentes: 0.6641 (Máx: 0.7999)
-  AUC-ROC:                0.8313
-
-============================================================
-RESUMO — TESTE (AVALIAÇÃO CEGA)
-============================================================
-Total de pares: 26
-  • APROVADOS:   13 (50.0%)
-  • REPROVADOS:   3 (11.5%)
-  • MANUAL:      10 (38.5%)
-Taxa de Automação: 61.5%
-Falsos Positivos: 3
-⚠️ FPs detectados:
-            disciplina_origem         disciplina_destino  score_nlp
-8      Engenharia de Software  Engenharia de Software II     0.7909
-19  Engenharia de Software EC  Engenharia de Software II     0.7651
-25  Desenvolvimento Front-End          Programação Web I     0.7999
-
-============================================================
-COMPARATIVO TREINO vs TESTE
-============================================================
-  Métrica                            Treino      Teste
-  ----------------------------------------------------
-  AUC-ROC                            0.9290     0.8313
-  Score Médio (Equiv)                0.7978     0.7906
-  Score Médio (Não-Equiv)            0.6102     0.6641
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\metricas_holdout.csv
 
 
 ============================================================
-Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe scripts/train_decision_tree.py
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe familia_modelos_distancia/train.py
 ============================================================
-Carregando features de treino do cache: data/processed\features_tree_train.csv...
-Carregando features de teste do cache: data/processed\features_tree_test.csv...
+C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ modelo modo_amostragem  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+svm_rbf       elegiveis               60              20          0.881356            1.0   0.936937             1.0            1.0                        7             0.75           1.0  0.857143       0.746667      0.889141                       5
+    knn       elegiveis               60              20          1.000000            1.0   1.000000             1.0            1.0                        0             0.75           1.0  0.857143       0.866667      0.915337                       5
 
-Dados após filtros determinísticos:
-  Treino: 60 pares (52 equiv / 8 não-equiv)
-  Teste:  20 pares (15 equiv / 5 não-equiv)
-
-CV agrupada por 'disciplina_destino' (5 folds x 10 repetições)
-  Taxa de aprovação automática: 70.3% ± 2.3%
-  Falsos positivos por repetição: 2.80 ± 0.63
-  Taxa de FP entre aprovados:     6.6% ± 1.5%
-
-Treinando DecisionTreeClassifier no split de treino completo (max_depth=4, min_samples_leaf=5)...
-
-==================================================
-AVALIAÇÃO DO MODELO: DADOS DE TREINAMENTO
-==================================================
-  APROVADO        : 43 (71.7%)
-  REPROVADO       : 0 (0.0%)
-  ANÁLISE MANUAL  : 17 (28.3%)
-Falsos Positivos: 0
-✅ Zero Falsos Positivos.
-
-==================================================
-AVALIAÇÃO DO MODELO: DADOS DE TESTE (HOLD-OUT CEGO)
-==================================================
-  APROVADO        : 12 (60.0%)
-  REPROVADO       : 0 (0.0%)
-  ANÁLISE MANUAL  : 8 (40.0%)
-Falsos Positivos: 1
-❌ ALERTA: Falsos Positivos detectados!
-            disciplina_origem disciplina_destino  score_sbert  proporcao_carga
-19  Desenvolvimento Front-End  Programação Web I     0.732976             1.25
-
-Modelo salvo com sucesso em: D:\Documents\Estagio\covalidacao_system\models\decision_tree_model.pkl
-Gerando imagem da estrutura da árvore...
-Imagem salva como: D:\Documents\Estagio\covalidacao_system\models\decision_tree_structure.png
-
-Executando avaliação de complexidade e gerando curvas de validação...
-  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\models\complexity_precision.png
-  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\report\assets\complexity_precision.png
-  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\models\complexity_recall.png
-  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\report\assets\complexity_recall.png
-  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\models\complexity_f1.png
-  → Gráfico salvo: D:\Documents\Estagio\covalidacao_system\report\assets\complexity_f1.png
-  → Gráfico combinado salvo: D:\Documents\Estagio\covalidacao_system\models\complexity_curves_all.png
-  → Gráfico combinado salvo: D:\Documents\Estagio\covalidacao_system\report\assets\complexity_curves_all.png
-
-===============================================================================================
-  RESULTADOS DO TREINAMENTO POR COMPLEXIDADE (max_depth)
-===============================================================================================
-Depth  | Nós   Folhas | Prec(Tr) Prec(Val) | Rec(Tr)  Rec(Val)  | F1(Tr)   F1(Val)  | Gap F1  | Diagnóstico             
------------------------------------------------------------------------------------------------
-  1    | 3     2      | 1.000    1.000     | 0.833    0.500     | 0.909    0.667    | +0.242 | Subajuste (Underfitting)
-★ 2    | 5     3      | 0.900    0.889     | 1.000    1.000     | 0.947    0.941    | +0.006 | Ponto Ótimo (Generalização)
-  3    | 7     4      | 0.923    0.933     | 1.000    0.875     | 0.960    0.903    | +0.057 | Sobreajuste (Overfitting)
-  4    | 9     5      | 0.971    1.000     | 0.944    0.625     | 0.958    0.769    | +0.189 | Sobreajuste (Overfitting)
-  5    | 13    7      | 0.972    1.000     | 0.972    0.750     | 0.972    0.857    | +0.115 | Sobreajuste (Overfitting)
-  6    | 17    9      | 1.000    1.000     | 1.000    0.875     | 1.000    0.933    | +0.067 | Sobreajuste (Overfitting)
-  7    | 17    9      | 1.000    1.000     | 1.000    0.875     | 1.000    0.933    | +0.067 | Sobreajuste (Overfitting)
-  8    | 17    9      | 1.000    1.000     | 1.000    0.875     | 1.000    0.933    | +0.067 | Sobreajuste (Overfitting)
-  9    | 17    9      | 1.000    1.000     | 1.000    0.875     | 1.000    0.933    | +0.067 | Sobreajuste (Overfitting)
-  10   | 17    9      | 1.000    1.000     | 1.000    0.875     | 1.000    0.933    | +0.067 | Sobreajuste (Overfitting)
-===============================================================================================
-★ Ponto Ótimo de Generalização identificado: max_depth = 2
-  - No Treino:    F1 = 0.947 (Precision: 0.900, Recall: 1.000)
-  - Na Validação: F1 = 0.941 (Precision: 0.889, Recall: 1.000)
-
-⚠️  Evidência de Overfitting a partir de max_depth > 2:
-  - No depth=10, o Treino atinge F1 = 1.000 (memorização),
-    enquanto a Validação cai para F1 = 0.933 (degradação da generalização).
-===============================================================================================
-
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\metricas_holdout.csv
 
 
 ============================================================
@@ -277,12 +83,31 @@ platform win32 -- Python 3.12.7, pytest-9.0.1, pluggy-1.6.0 -- C:\Users\gusta\Ap
 cachedir: .pytest_cache
 rootdir: D:\Documents\Estagio\covalidacao_system
 plugins: anyio-4.12.1, base-url-2.1.0, cov-7.0.0, mock-3.15.1, playwright-0.7.2, timeout-2.4.0, typeguard-4.5.1
-collecting ... collected 4 items
+collecting ... collected 5 items
 
-tests/test_decision_tree.py::test_get_level PASSED                       [ 25%]
-tests/test_decision_tree.py::test_avaliar_normas PASSED                  [ 50%]
-tests/test_decision_tree.py::test_avaliar_area PASSED                    [ 75%]
+tests/test_decision_tree.py::test_normalizar_ementa_preserva_texto_e_normaliza_espacos PASSED [ 20%]
+tests/test_decision_tree.py::test_get_level PASSED                       [ 40%]
+tests/test_decision_tree.py::test_avaliar_normas PASSED                  [ 60%]
+tests/test_decision_tree.py::test_avaliar_area PASSED                    [ 80%]
 tests/test_decision_tree.py::test_pipeline_decisao PASSED                [100%]
 
-============================== 4 passed in 1.52s ==============================
+============================= 5 passed in 11.24s ==============================
+
+
+============================================================
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe scripts/rank_models.py
+============================================================
+
+RANKING — hold-out de teste (segurança primeiro)
+
+ posicao              modelo               familia modo_amostragem  teste_falsos_positivos teste_precision teste_recall teste_f1 teste_roc_auc teste_pr_auc
+       1 regressao_logistica      Modelos lineares       elegiveis                       1           0.929        0.867    0.897         0.840        0.937
+       2       random_forest    Árvores e ensemble       elegiveis                       2           0.867        0.867    0.867         0.733        0.890
+       3      arvore_decisao    Árvores e ensemble       elegiveis                       2           0.857        0.800    0.828         0.747        0.878
+       4             xgboost    Árvores e ensemble       elegiveis                       3           0.833        1.000    0.909         0.787        0.912
+       5          svm_linear      Modelos lineares       elegiveis                       5           0.750        1.000    0.857         0.867        0.952
+       6                 knn Modelos por distância       elegiveis                       5           0.750        1.000    0.857         0.867        0.915
+       7             svm_rbf Modelos por distância       elegiveis                       5           0.750        1.000    0.857         0.747        0.889
+
+Ranking salvo em: D:\Documents\Estagio\covalidacao_system\models\ranking_modelos.csv
 

@@ -37,14 +37,14 @@ TARGET_COLUMN = "equivalencia_conteudo"
 
 
 def _load_cached_split(name: str) -> pd.DataFrame:
-    """Carrega features já calculadas, sem recomputar SBERT silenciosamente."""
+    """Carrega features padronizadas já geradas pelo ``train.py`` da família."""
     path = DATA_DIR / f"features_tree_{name}.csv"
     if not path.exists():
         raise FileNotFoundError(
             f"{path} não encontrado. Gere o dataset e as features SBERT antes do benchmark."
         )
     df = pd.read_csv(path)
-    required = {"score_sbert", TARGET_COLUMN, "proporcao_carga", "carga_horaria_origem",
+    required = {"score_sbert", TARGET_COLUMN, "proporcao_carga", "preprocess_version", "modo_amostragem", "carga_horaria_origem",
                 "carga_horaria_destino", "area_origem", "area_destino",
                 "disciplina_origem", "disciplina_destino"}
     missing = required - set(df.columns)
@@ -113,6 +113,12 @@ def _metrics(y_true: pd.Series, probabilities: np.ndarray) -> dict[str, float | 
 def evaluate_models(models: dict[str, object], scale_numeric: bool) -> tuple[pd.DataFrame, dict[str, Pipeline]]:
     """Treina no split de treino e mede treino e hold-out sem misturá-los."""
     x_train, y_train, x_test, y_test = load_train_test()
+    train = _load_cached_split("train")
+    test = _load_cached_split("test")
+    modes = set(train["modo_amostragem"]) | set(test["modo_amostragem"])
+    if len(modes) != 1:
+        raise ValueError("Os caches de treino e teste foram gerados com modos de amostragem diferentes.")
+    modo_amostragem = modes.pop()
     records, fitted = [], {}
     for name, estimator in models.items():
         pipeline = Pipeline([
@@ -124,6 +130,7 @@ def evaluate_models(models: dict[str, object], scale_numeric: bool) -> tuple[pd.
         test_metrics = _metrics(y_test, pipeline.predict_proba(x_test)[:, 1])
         record = {
             "modelo": name,
+            "modo_amostragem": modo_amostragem,
             "amostras_treino": len(y_train),
             "amostras_teste": len(y_test),
         }

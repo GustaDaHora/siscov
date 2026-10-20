@@ -51,7 +51,7 @@ def load_or_prepare_features(
         return pd.read_csv(cache_csv)
 
     print(f"Calculando features a partir de {raw_csv}...")
-    from scripts.train_decision_tree import prepare_features
+    from archive.train_decision_tree import prepare_features
     df_raw = pd.read_csv(raw_csv)
     df_feat = prepare_features(df_raw)
     

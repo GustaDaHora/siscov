@@ -20,6 +20,8 @@ def main() -> None:
             print(f"Resultado não encontrado: {path}")
             continue
         frame = pd.read_csv(path)
+        if "modo_amostragem" not in frame.columns:
+            frame["modo_amostragem"] = "não informado"
         frame.insert(0, "familia", family)
         frames.append(frame)
 
@@ -40,7 +42,7 @@ def main() -> None:
         print("Observação: XGBoost não entrou no ranking porque não está instalado/executado.")
 
     columns = [
-        "posicao", "modelo", "familia", "teste_falsos_positivos",
+        "posicao", "modelo", "familia", "modo_amostragem", "teste_falsos_positivos",
         "teste_precision", "teste_recall", "teste_f1", "teste_roc_auc", "teste_pr_auc",
     ]
     display = ranking[columns].copy()

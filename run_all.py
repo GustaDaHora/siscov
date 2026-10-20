@@ -1,6 +1,7 @@
 import subprocess
 import sys
 import os
+import argparse
 
 
 def run_command(command, log_file, cwd=None):
@@ -28,40 +29,12 @@ def run_command(command, log_file, cwd=None):
     return True
 
 
-def resolve_sbert_script():
-    """
-    Resolve qual script rodar para a etapa de NLP:
-    - se existir scripts/sbert.py, roda direto (recomendado);
-    - se existir notebooks/sbert.py, roda direto;
-    - senão, se existir notebooks/sbert.ipynb, converte via nbconvert;
-    - senão, avisa e pula a etapa.
-    Retorna (comando_ou_caminho, cwd_opcional, precisa_limpar_depois).
-    """
-    script_path = os.path.join("scripts", "sbert.py")
-    if os.path.exists(script_path):
-        return script_path, None, False
-
-    nb_py_path = os.path.join("notebooks", "sbert.py")
-    if os.path.exists(nb_py_path):
-        return "sbert.py", "notebooks", False
-
-    ipynb_path = os.path.join("notebooks", "sbert.ipynb")
-    if os.path.exists(ipynb_path):
-        print("Convertendo notebooks/sbert.ipynb para script...")
-        res = subprocess.run(
-            ["jupyter", "nbconvert", "--to", "script", ipynb_path],
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
-        )
-        if res.returncode == 0:
-            return "sbert.py", "notebooks", True
-        print(f"Falha ao converter notebook. Erro: {res.stderr}")
-        return None, None, False
-
-    print("Nenhum sbert.py encontrado em scripts/ ou notebooks/. Etapa de NLP será pulada.")
-    return None, None, False
-
-
 def main():
+    parser = argparse.ArgumentParser(description="Executa o pipeline completo de treinamento.")
+    parser.add_argument("--todos-os-pares", "--sem-filtros", dest="todos_os_pares", action="store_true",
+                        help="Treina todas as famílias sem excluir pares por regras institucionais.")
+    args = parser.parse_args()
+    train_args = ["--todos-os-pares"] if args.todos_os_pares else []
     output_filename = "OUTPUT.TXT"
     print(f"Iniciando pipeline. Toda a saída será salva em {output_filename}")
 
@@ -69,7 +42,7 @@ def main():
         f.write("=== COVALIDACAO SYSTEM: TEST PIPELINE OUTPUT ===\n")
 
         # Etapa 1: Geração do dataset com isolamento de grupos
-        print("\n[1/4] Gerando dataset e splits de treino/teste (GroupShuffleSplit)...")
+        print("\n[1/6] Gerando dataset e splits de treino/teste (GroupShuffleSplit)...")
         dataset_script = "scripts/gerar_dataset.py"
         if os.path.exists(dataset_script):
             success = run_command([sys.executable, dataset_script], f)
@@ -78,38 +51,31 @@ def main():
         else:
             print(f"{dataset_script} não encontrado.")
 
-        # Etapa 2: NLP (SBERT)
-        print("\n[2/4] Executando etapa de NLP (SBERT)...")
-        script_target, cwd, precisa_limpar = resolve_sbert_script()
-        if script_target:
-            success = run_command([sys.executable, script_target], f, cwd=cwd)
+        # As features são geradas de modo padronizado pelo primeiro train.py.
+        train_scripts = [
+            ("Árvores e ensemble", "familia_arvores_ensemble/train.py"),
+            ("Modelos lineares", "familia_modelos_lineares/train.py"),
+            ("Modelos por distância", "familia_modelos_distancia/train.py"),
+        ]
+        for step, (name, train_script) in enumerate(train_scripts, start=2):
+            print(f"\n[{step}/6] Treinando {name}...")
+            success = run_command([sys.executable, train_script, *train_args], f)
             if not success:
-                print("Aviso: a etapa de NLP teve erros.")
-            if precisa_limpar and cwd:
-                cleanup_path = os.path.join(cwd, script_target)
-                if os.path.exists(cleanup_path):
-                    try:
-                        os.remove(cleanup_path)
-                    except Exception:
-                        pass
+                print(f"Aviso: o treino de {name} teve erros.")
 
-        # Etapa 3: Treino da árvore de decisão
-        print("\n[3/4] Treinando árvore de decisão...")
-        train_script = "scripts/train_decision_tree.py"
-        if os.path.exists(train_script):
-            success = run_command([sys.executable, train_script], f)
-            if not success:
-                print("O treino da árvore teve erros.")
-        else:
-            print(f"{train_script} não encontrado.")
-
-        # Etapa 4: Testes automatizados
-        print("\n[4/4] Rodando testes unitários...")
+        # Etapa 5: Testes automatizados
+        print("\n[5/6] Rodando testes unitários...")
         success = run_command([sys.executable, "-m", "pytest", "tests/test_decision_tree.py", "-v"], f)
         if not success:
             print("Alguns testes falharam.")
         else:
             print("Todos os testes passaram.")
+
+        # Etapa 6: Ranking consolidado de todos os modelos treinados.
+        print("\n[6/6] Consolidando ranking dos modelos...")
+        success = run_command([sys.executable, "scripts/rank_models.py"], f)
+        if not success:
+            print("Aviso: não foi possível gerar o ranking dos modelos.")
 
     print(f"\nPipeline finalizado! Verifique {output_filename} para o log completo.")
 

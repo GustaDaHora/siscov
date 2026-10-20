@@ -3,7 +3,7 @@ Pipeline de Covalidação de Disciplinas — Etapa de NLP (SBERT)
 Implementação direta e modular do notebook sbert.ipynb.
 
 Executa:
-1. Pré-processamento com spaCy (pt_core_news_lg).
+1. Diagnóstico com a mesma normalização mínima usada pelos treinos.
 2. Cálculo de similaridade semântica com SentenceTransformer (rufimelo/bert-large-portuguese-cased-sts).
 3. Avaliação de AUC-ROC e métricas de separação.
 4. Extração de critérios objetivos e aplicação de árvore de decisão de regras.
@@ -21,7 +21,6 @@ import matplotlib
 matplotlib.use("Agg")  # Backend não interativo para execução sem bloqueio de interface
 import matplotlib.pyplot as plt
 import seaborn as sns
-import spacy
 from sentence_transformers import SentenceTransformer, util
 from sklearn.metrics import roc_auc_score, confusion_matrix, ConfusionMatrixDisplay
 
@@ -29,22 +28,12 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BASE_DIR not in sys.path:
     sys.path.append(BASE_DIR)
 
-SBERT_MODEL_NAME = "rufimelo/bert-large-portuguese-cased-sts"
+from core.text_features import SBERT_MODEL_NAME, normalizar_ementa
 ASSETS_DIR = os.path.join(BASE_DIR, "notebooks", "assets")
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
-# Inicialização preguiçosa dos modelos para permitir reuso como módulo
-_nlp = None
+# Inicialização preguiçosa do modelo para permitir reuso como módulo
 _sbert_model = None
-
-
-def get_spacy_model():
-    """Carrega o modelo spaCy para lematização e limpeza."""
-    global _nlp
-    if _nlp is None:
-        print("Carregando spaCy (pt_core_news_lg)...")
-        _nlp = spacy.load("pt_core_news_lg", disable=["ner", "parser"])
-    return _nlp
 
 
 def get_sbert_model():
@@ -57,16 +46,13 @@ def get_sbert_model():
 
 
 def preprocess_text(text: str) -> str:
+    """Compatibilidade para o diagnóstico legado de SBERT.
+
+    Os treinos oficiais geram as features em ``core.text_features``. Este
+    diagnóstico usa exatamente a mesma normalização mínima, sem lematização
+    ou remoção de stopwords.
     """
-    Pré-processa o texto de uma ementa usando spaCy.
-    Realiza normalização, remoção de stopwords e pontuação, e lematização.
-    """
-    if not isinstance(text, str) or not text.strip():
-        return ""
-    nlp = get_spacy_model()
-    doc = nlp(text.lower())
-    tokens = [token.lemma_ for token in doc if not token.is_stop and not token.is_punct and not token.is_space]
-    return " ".join(tokens)
+    return normalizar_ementa(text)
 
 
 def extrair_criterios_objetivos(origem: dict, destino: dict, ano_atual: int = 2026) -> dict:

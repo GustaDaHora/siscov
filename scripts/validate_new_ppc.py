@@ -7,6 +7,7 @@ import os
 # Importar o pipeline e regras recém criadas
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from core.decision_tree import pipeline_decisao
+from core.text_features import SBERT_MODEL_NAME, normalizar_ementa
 
 def parse_ucb_ppc(filepath):
     with open(filepath, "r", encoding="utf-8") as f:
@@ -74,10 +75,10 @@ def main():
     print(f"Foram encontradas {len(dest_courses)} disciplinas destino únicas da UNEMAT.")
 
     print("3. Carregando SBERT e calculando embeddings...")
-    model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
+    model = SentenceTransformer(SBERT_MODEL_NAME)
     
-    ucb_ementas = [c['ementa_origem'] for c in ucb_courses]
-    dest_ementas = [c['ementa_destino'] for c in dest_courses]
+    ucb_ementas = [normalizar_ementa(c['ementa_origem']) for c in ucb_courses]
+    dest_ementas = [normalizar_ementa(c['ementa_destino']) for c in dest_courses]
     
     emb_ucb = model.encode(ucb_ementas, convert_to_tensor=True)
     emb_dest = model.encode(dest_ementas, convert_to_tensor=True)
