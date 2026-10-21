@@ -36,9 +36,8 @@ CATEGORICAL_COLUMNS = ["area_origem", "area_destino"]
 TARGET_COLUMN = "equivalencia_conteudo"
 
 
-def _load_cached_split(name: str) -> pd.DataFrame:
-    """Carrega features padronizadas já geradas pelo ``train.py`` da família."""
-    path = DATA_DIR / f"features_tree_{name}.csv"
+def _load_cached_split(path: Path) -> pd.DataFrame:
+    """Carrega features de uma configuração experimental específica."""
     if not path.exists():
         raise FileNotFoundError(
             f"{path} não encontrado. Gere o dataset e as features SBERT antes do benchmark."
@@ -72,12 +71,13 @@ def make_feature_frame(df: pd.DataFrame) -> pd.DataFrame:
     return features[NUMERIC_COLUMNS + CATEGORICAL_COLUMNS]
 
 
-def load_train_test() -> tuple[pd.DataFrame, pd.Series, pd.DataFrame, pd.Series]:
+def load_train_test(train_path: Path, test_path: Path) -> tuple[pd.DataFrame, pd.Series, pd.DataFrame, pd.Series, pd.DataFrame, pd.DataFrame]:
     """Retorna treino e hold-out fixo, com o rótulo de conteúdo."""
-    train, test = _load_cached_split("train"), _load_cached_split("test")
+    train, test = _load_cached_split(train_path), _load_cached_split(test_path)
     return (
         make_feature_frame(train), train[TARGET_COLUMN].astype(int),
         make_feature_frame(test), test[TARGET_COLUMN].astype(int),
+        train, test,
     )
 
 
@@ -110,15 +110,14 @@ def _metrics(y_true: pd.Series, probabilities: np.ndarray) -> dict[str, float | 
     }
 
 
-def evaluate_models(models: dict[str, object], scale_numeric: bool) -> tuple[pd.DataFrame, dict[str, Pipeline]]:
+def evaluate_models(models: dict[str, object], scale_numeric: bool, train_path: Path, test_path: Path) -> tuple[pd.DataFrame, dict[str, Pipeline]]:
     """Treina no split de treino e mede treino e hold-out sem misturá-los."""
-    x_train, y_train, x_test, y_test = load_train_test()
-    train = _load_cached_split("train")
-    test = _load_cached_split("test")
-    modes = set(train["modo_amostragem"]) | set(test["modo_amostragem"])
-    if len(modes) != 1:
-        raise ValueError("Os caches de treino e teste foram gerados com modos de amostragem diferentes.")
-    modo_amostragem = modes.pop()
+    x_train, y_train, x_test, y_test, train, test = load_train_test(train_path, test_path)
+    metadata_columns = ["modo_amostragem", "encoder", "preprocessamento"]
+    metadata_values = {column: set(train[column]) | set(test[column]) for column in metadata_columns}
+    if any(len(values) != 1 for values in metadata_values.values()):
+        raise ValueError("Os caches de treino e teste pertencem a experimentos diferentes.")
+    metadata = {column: next(iter(values)) for column, values in metadata_values.items()}
     records, fitted = [], {}
     for name, estimator in models.items():
         pipeline = Pipeline([
@@ -130,7 +129,7 @@ def evaluate_models(models: dict[str, object], scale_numeric: bool) -> tuple[pd.
         test_metrics = _metrics(y_test, pipeline.predict_proba(x_test)[:, 1])
         record = {
             "modelo": name,
-            "modo_amostragem": modo_amostragem,
+            **metadata,
             "amostras_treino": len(y_train),
             "amostras_teste": len(y_test),
         }

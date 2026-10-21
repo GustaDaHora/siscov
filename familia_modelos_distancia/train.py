@@ -9,25 +9,31 @@ sys.path.insert(0, str(ROOT))
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
 from core.model_benchmark import evaluate_models, plot_train_test_metrics, save_results
-from core.text_features import garantir_features_processadas
+from core.text_features import ENCODERS, PREPROCESSAMENTOS, garantir_features_processadas
 
 
 def main():
     parser = argparse.ArgumentParser(description="Treina modelos por distância.")
     parser.add_argument("--todos-os-pares", "--sem-filtros", dest="todos_os_pares", action="store_true",
                         help="Não exclui pares pelas regras institucionais antes do treino.")
+    parser.add_argument("--encoders", nargs="+", choices=ENCODERS, default=list(ENCODERS))
+    parser.add_argument("--preprocessamentos", nargs="+", choices=PREPROCESSAMENTOS, default=list(PREPROCESSAMENTOS))
+    parser.add_argument("--modelos", nargs="+", choices=["svm_rbf", "knn"], default=["svm_rbf", "knn"])
     args = parser.parse_args()
-    garantir_features_processadas(aplicar_filtros=not args.todos_os_pares)
-    models = {
+    available_models = {
         "svm_rbf": SVC(kernel="rbf", C=1.0, gamma="scale", probability=True, class_weight="balanced", random_state=42),
         "knn": KNeighborsClassifier(n_neighbors=5, weights="distance", metric="minkowski", p=2),
     }
-    results, _ = evaluate_models(models, scale_numeric=True)
-    output_dir = ROOT / "familia_modelos_distancia" / "resultados"
-    path = save_results(results, output_dir)
-    plot_train_test_metrics(results, output_dir, "Modelos por distância")
-    print(results.to_string(index=False))
-    print(f"\nMétricas salvas em: {path}")
+    models = {name: available_models[name] for name in args.modelos}
+    for encoder in args.encoders:
+        for preprocessamento in args.preprocessamentos:
+            train_path, test_path, experiment = garantir_features_processadas(encoder, preprocessamento, aplicar_filtros=not args.todos_os_pares)
+            results, _ = evaluate_models(models, scale_numeric=True, train_path=train_path, test_path=test_path)
+            output_dir = ROOT / "familia_modelos_distancia" / "resultados" / "experimentos" / experiment.nome
+            path = save_results(results, output_dir)
+            plot_train_test_metrics(results, output_dir, f"Modelos por distância — {experiment.nome}")
+            print(results.to_string(index=False))
+            print(f"\nMétricas salvas em: {path}")
 
 
 if __name__ == "__main__":

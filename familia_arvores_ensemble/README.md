@@ -13,3 +13,9 @@ Para treinar com todos os pares do split, inclusive os que falhariam nas regras 
 ```powershell
 python familia_arvores_ensemble/train.py --todos-os-pares
 ```
+
+Para selecionar uma combinação experimental:
+
+```powershell
+python familia_arvores_ensemble/train.py --encoders minilm bge_m3 --preprocessamentos sem_spacy com_spacy --modelos random_forest
+```

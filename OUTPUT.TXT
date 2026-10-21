@@ -33,46 +33,279 @@ Colunas: ['id', 'disciplina_origem', 'ies_origem', 'credenciado_mec', 'ementa_or
 
 
 ============================================================
-Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe familia_arvores_ensemble/train.py
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe familia_arvores_ensemble/train.py --encoders bert_sts minilm mpnet e5 bge_m3 --preprocessamentos com_spacy
 ============================================================
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Gerando features SBERT padronizadas (rufimelo/bert-large-portuguese-cased-sts, dispositivo: cuda, modo: elegiveis)...
+Gerando features: bert_sts__com_spacy__elegiveis (rufimelo/bert-large-portuguese-cased-sts, cuda)
 
 Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 391/391 [00:00<00:00, 9763.66it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 3926.88it/s]
 Invalid model-index. Not loading eval results into CardData.
-  train: 60 pares elegíveis salvos em D:\Documents\Estagio\covalidacao_system\data\processed\features_tree_train.csv
-  test: 20 pares elegíveis salvos em D:\Documents\Estagio\covalidacao_system\data\processed\features_tree_test.csv
-        modelo modo_amostragem  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
- random_forest       elegiveis               60              20          1.000000       0.903846   0.949495        0.975962       0.996434                        0         0.866667      0.866667  0.866667       0.733333      0.889603                       2
-arvore_decisao       elegiveis               60              20          0.978261       0.865385   0.918367        0.941106       0.986118                        1         0.857143      0.800000  0.827586       0.746667      0.877611                       2
-       xgboost       elegiveis               60              20          0.927273       0.980769   0.953271        0.965144       0.994679                        4         0.833333      1.000000  0.909091       0.786667      0.911914                       3
+  train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\bert_sts__com_spacy__elegiveis\train.csv
+  test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\bert_sts__com_spacy__elegiveis\test.csv
+        modelo modo_amostragem  encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+ random_forest       elegiveis bert_sts        com_spacy               60              20          1.000000       0.884615   0.938776        0.968750       0.995292                        0         0.785714      0.733333  0.758621       0.600000      0.827925                       3
+arvore_decisao       elegiveis bert_sts        com_spacy               60              20          1.000000       0.826923   0.905263        0.978365       0.994545                        0         0.750000      0.600000  0.666667       0.520000      0.757895                       3
+       xgboost       elegiveis bert_sts        com_spacy               60              20          0.945455       1.000000   0.971963        0.983173       0.997506                        3         0.789474      1.000000  0.882353       0.753333      0.879926                       4
 
-Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\metricas_holdout.csv
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\bert_sts__com_spacy__elegiveis\metricas_holdout.csv
+Gerando features: minilm__com_spacy__elegiveis (sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2, cuda)
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4737.07it/s]
+  train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\minilm__com_spacy__elegiveis\train.csv
+  test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\minilm__com_spacy__elegiveis\test.csv
+        modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+ random_forest       elegiveis  minilm        com_spacy               60              20          0.980000       0.942308   0.960784        0.990385       0.998506                        1         0.933333      0.933333  0.933333           0.84      0.913507                       1
+arvore_decisao       elegiveis  minilm        com_spacy               60              20          0.978723       0.884615   0.929293        0.951923       0.988640                        1         0.909091      0.666667  0.769231           0.86      0.913106                       1
+       xgboost       elegiveis  minilm        com_spacy               60              20          0.945455       1.000000   0.971963        0.973558       0.995919                        3         0.882353      1.000000  0.937500           0.84      0.917475                       2
+
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\minilm__com_spacy__elegiveis\metricas_holdout.csv
+Gerando features: mpnet__com_spacy__elegiveis (sentence-transformers/paraphrase-multilingual-mpnet-base-v2, cuda)
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4372.41it/s]
+  train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\mpnet__com_spacy__elegiveis\train.csv
+  test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\mpnet__com_spacy__elegiveis\test.csv
+        modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+arvore_decisao       elegiveis   mpnet        com_spacy               60              20          1.000000       0.750000   0.857143        0.942308       0.986783                        0         0.928571      0.866667  0.896552       0.860000      0.922409                       1
+       xgboost       elegiveis   mpnet        com_spacy               60              20          0.945455       1.000000   0.971963        0.983173       0.997021                        3         0.882353      1.000000  0.937500       0.933333      0.976371                       2
+ random_forest       elegiveis   mpnet        com_spacy               60              20          1.000000       0.923077   0.960000        0.989183       0.998185                        0         0.875000      0.933333  0.903226       0.826667      0.939420                       2
+
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\mpnet__com_spacy__elegiveis\metricas_holdout.csv
+Gerando features: e5__com_spacy__elegiveis (intfloat/multilingual-e5-base, cuda)
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3684.36it/s]
+  train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\e5__com_spacy__elegiveis\train.csv
+  test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\e5__com_spacy__elegiveis\test.csv
+        modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+arvore_decisao       elegiveis      e5        com_spacy               60              20          0.978261       0.865385   0.918367        0.939904       0.986085                        1         0.846154      0.733333  0.785714       0.846667      0.948039                       2
+       xgboost       elegiveis      e5        com_spacy               60              20          0.944444       0.980769   0.962264        0.973558       0.995772                        3         0.823529      0.933333  0.875000       0.913333      0.968999                       3
+ random_forest       elegiveis      e5        com_spacy               60              20          1.000000       0.923077   0.960000        0.985577       0.997848                        0         0.785714      0.733333  0.758621       0.760000      0.933938                       3
+
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\e5__com_spacy__elegiveis\metricas_holdout.csv
+Gerando features: bge_m3__com_spacy__elegiveis (BAAI/bge-m3, cuda)
+Traceback (most recent call last):
+  File "D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\train.py", line 56, in <module>
+    main()
+  File "D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\train.py", line 44, in main
+    train_path, test_path, experiment = garantir_features_processadas(
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Documents\Estagio\covalidacao_system\core\text_features.py", line 163, in garantir_features_processadas
+    model = SentenceTransformer(ENCODERS[encoder], device=device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\util\decorators.py", line 46, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 194, in __init__
+    super().__init__(
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\model.py", line 236, in __init__
+    modules, self.module_kwargs = self._load_modules(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\model.py", line 1081, in _load_modules
+    return self._load_config_modules(model_name_or_path, **load_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\model.py", line 1298, in _load_config_modules
+    module = module_class.load(
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 2635, in load
+    return cls(model_name_or_path=model_name_or_path, **init_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\util\decorators.py", line 92, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 847, in __init__
+    self.model = self._load_model(
+                 ^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 2337, in _load_model
+    return model_cls.from_pretrained(model_name_or_path, config=config, **model_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\models\auto\auto_factory.py", line 405, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 4245, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 4371, in _load_pretrained_model
+    merged_state_dict.update(load_state_dict(ckpt_file, disable_mmap=load_config.disable_mmap))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 374, in load_state_dict
+    check_torch_load_is_safe()
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\utils\import_utils.py", line 1371, in check_torch_load_is_safe
+    raise ValueError(
+ValueError: Due to a serious vulnerability issue in `torch.load`, even with `weights_only=True`, we now require users to upgrade torch to at least v2.6 in order to use the function. This version restriction does not apply when loading files with safetensors.
+See the vulnerability report here https://nvd.nist.gov/vuln/detail/CVE-2025-32434
 
 
 ============================================================
-Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe familia_modelos_lineares/train.py
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe familia_modelos_lineares/train.py --encoders bert_sts minilm mpnet e5 bge_m3 --preprocessamentos com_spacy
 ============================================================
 C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
   warnings.warn(
-             modelo modo_amostragem  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
-regressao_logistica       elegiveis               60              20          1.000000       0.903846   0.949495        0.971154       0.995803                        0         0.928571      0.866667  0.896552       0.840000      0.936642                       1
-         svm_linear       elegiveis               60              20          0.912281       1.000000   0.954128        0.978365       0.996914                        5         0.750000      1.000000  0.857143       0.866667      0.952383                       5
+C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+             modelo modo_amostragem  encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+regressao_logistica       elegiveis bert_sts        com_spacy               60              20          1.000000       0.923077   0.960000        0.978365       0.996794                        0         0.866667      0.866667  0.866667       0.760000      0.901129                       2
+         svm_linear       elegiveis bert_sts        com_spacy               60              20          0.896552       1.000000   0.945455        0.975962       0.996596                        6         0.750000      1.000000  0.857143       0.506667      0.802599                       5
 
-Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\metricas_holdout.csv
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\bert_sts__com_spacy__elegiveis\metricas_holdout.csv
+             modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+regressao_logistica       elegiveis  minilm        com_spacy               60              20          1.000000       0.942308   0.970297        0.990385       0.998562                        0         0.812500      0.866667  0.838710       0.786667      0.924605                       3
+         svm_linear       elegiveis  minilm        com_spacy               60              20          0.881356       1.000000   0.936937        0.983173       0.997718                        7         0.736842      0.933333  0.823529       0.613333      0.866226                       5
+
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\minilm__com_spacy__elegiveis\metricas_holdout.csv
+             modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+regressao_logistica       elegiveis   mpnet        com_spacy               60              20          1.000000       0.903846   0.949495        0.980769       0.997264                        0         0.823529      0.933333  0.875000       0.813333      0.916972                       3
+         svm_linear       elegiveis   mpnet        com_spacy               60              20          0.894737       0.980769   0.935780        0.971154       0.996001                        6         0.750000      1.000000  0.857143       0.786667      0.910451                       5
+
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\mpnet__com_spacy__elegiveis\metricas_holdout.csv
+             modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+regressao_logistica       elegiveis      e5        com_spacy               60              20               1.0       0.942308   0.970297        0.992788       0.998918                        0         0.866667      0.866667  0.866667       0.786667      0.925223                       2
+         svm_linear       elegiveis      e5        com_spacy               60              20               1.0       0.980769   0.990291        1.000000       1.000000                        0         0.736842      0.933333  0.823529       0.653333      0.867518                       5
+
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\e5__com_spacy__elegiveis\metricas_holdout.csv
+Gerando features: bge_m3__com_spacy__elegiveis (BAAI/bge-m3, cuda)
+Traceback (most recent call last):
+  File "D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\train.py", line 40, in <module>
+    main()
+  File "D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\train.py", line 30, in main
+    train_path, test_path, experiment = garantir_features_processadas(encoder, preprocessamento, aplicar_filtros=not args.todos_os_pares)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Documents\Estagio\covalidacao_system\core\text_features.py", line 163, in garantir_features_processadas
+    model = SentenceTransformer(ENCODERS[encoder], device=device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\util\decorators.py", line 46, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 194, in __init__
+    super().__init__(
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\model.py", line 236, in __init__
+    modules, self.module_kwargs = self._load_modules(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\model.py", line 1081, in _load_modules
+    return self._load_config_modules(model_name_or_path, **load_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\model.py", line 1298, in _load_config_modules
+    module = module_class.load(
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 2635, in load
+    return cls(model_name_or_path=model_name_or_path, **init_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\util\decorators.py", line 92, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 847, in __init__
+    self.model = self._load_model(
+                 ^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 2337, in _load_model
+    return model_cls.from_pretrained(model_name_or_path, config=config, **model_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\models\auto\auto_factory.py", line 405, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 4245, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 4371, in _load_pretrained_model
+    merged_state_dict.update(load_state_dict(ckpt_file, disable_mmap=load_config.disable_mmap))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 374, in load_state_dict
+    check_torch_load_is_safe()
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\utils\import_utils.py", line 1371, in check_torch_load_is_safe
+    raise ValueError(
+ValueError: Due to a serious vulnerability issue in `torch.load`, even with `weights_only=True`, we now require users to upgrade torch to at least v2.6 in order to use the function. This version restriction does not apply when loading files with safetensors.
+See the vulnerability report here https://nvd.nist.gov/vuln/detail/CVE-2025-32434
 
 
 ============================================================
-Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe familia_modelos_distancia/train.py
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe familia_modelos_distancia/train.py --encoders bert_sts minilm mpnet e5 bge_m3 --preprocessamentos com_spacy
 ============================================================
 C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
   warnings.warn(
- modelo modo_amostragem  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
-svm_rbf       elegiveis               60              20          0.881356            1.0   0.936937             1.0            1.0                        7             0.75           1.0  0.857143       0.746667      0.889141                       5
-    knn       elegiveis               60              20          1.000000            1.0   1.000000             1.0            1.0                        0             0.75           1.0  0.857143       0.866667      0.915337                       5
+C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ modelo modo_amostragem  encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+svm_rbf       elegiveis bert_sts        com_spacy               60              20          0.866667            1.0   0.928571        0.995192       0.999288                        8         0.750000      1.000000  0.857143           0.64      0.797770                       5
+    knn       elegiveis bert_sts        com_spacy               60              20          1.000000            1.0   1.000000        1.000000       1.000000                        0         0.736842      0.933333  0.823529           0.82      0.907888                       5
 
-Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\metricas_holdout.csv
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\bert_sts__com_spacy__elegiveis\metricas_holdout.csv
+ modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+svm_rbf       elegiveis  minilm        com_spacy               60              20          0.981132            1.0   0.990476        0.997596       0.999637                        1         0.777778      0.933333  0.848485       0.693333      0.863046                       4
+    knn       elegiveis  minilm        com_spacy               60              20          1.000000            1.0   1.000000        1.000000       1.000000                        0         0.750000      1.000000  0.857143       0.873333      0.920388                       5
+
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\minilm__com_spacy__elegiveis\metricas_holdout.csv
+ modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+    knn       elegiveis   mpnet        com_spacy               60              20          1.000000            1.0   1.000000        1.000000       1.000000                        0         0.750000      1.000000  0.857143       0.846667      0.912822                       5
+svm_rbf       elegiveis   mpnet        com_spacy               60              20          0.981132            1.0   0.990476        0.995192       0.999267                        1         0.736842      0.933333  0.823529       0.706667      0.818414                       5
+
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\mpnet__com_spacy__elegiveis\metricas_holdout.csv
+ modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
+    knn       elegiveis      e5        com_spacy               60              20          1.000000            1.0   1.000000        1.000000       1.000000                        0         0.789474      1.000000  0.882353       0.846667      0.912822                       4
+svm_rbf       elegiveis      e5        com_spacy               60              20          0.981132            1.0   0.990476        0.997596       0.999637                        1         0.736842      0.933333  0.823529       0.680000      0.888522                       5
+
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\e5__com_spacy__elegiveis\metricas_holdout.csv
+Gerando features: bge_m3__com_spacy__elegiveis (BAAI/bge-m3, cuda)
+Traceback (most recent call last):
+  File "D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\train.py", line 40, in <module>
+    main()
+  File "D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\train.py", line 30, in main
+    train_path, test_path, experiment = garantir_features_processadas(encoder, preprocessamento, aplicar_filtros=not args.todos_os_pares)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Documents\Estagio\covalidacao_system\core\text_features.py", line 163, in garantir_features_processadas
+    model = SentenceTransformer(ENCODERS[encoder], device=device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\util\decorators.py", line 46, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\sentence_transformer\model.py", line 194, in __init__
+    super().__init__(
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\model.py", line 236, in __init__
+    modules, self.module_kwargs = self._load_modules(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\model.py", line 1081, in _load_modules
+    return self._load_config_modules(model_name_or_path, **load_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\model.py", line 1298, in _load_config_modules
+    module = module_class.load(
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 2635, in load
+    return cls(model_name_or_path=model_name_or_path, **init_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\util\decorators.py", line 92, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 847, in __init__
+    self.model = self._load_model(
+                 ^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sentence_transformers\base\modules\transformer.py", line 2337, in _load_model
+    return model_cls.from_pretrained(model_name_or_path, config=config, **model_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\models\auto\auto_factory.py", line 405, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 4245, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 4371, in _load_pretrained_model
+    merged_state_dict.update(load_state_dict(ckpt_file, disable_mmap=load_config.disable_mmap))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 374, in load_state_dict
+    check_torch_load_is_safe()
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\utils\import_utils.py", line 1371, in check_torch_load_is_safe
+    raise ValueError(
+ValueError: Due to a serious vulnerability issue in `torch.load`, even with `weights_only=True`, we now require users to upgrade torch to at least v2.6 in order to use the function. This version restriction does not apply when loading files with safetensors.
+See the vulnerability report here https://nvd.nist.gov/vuln/detail/CVE-2025-32434
 
 
 ============================================================
@@ -91,7 +324,7 @@ tests/test_decision_tree.py::test_avaliar_normas PASSED                  [ 60%]
 tests/test_decision_tree.py::test_avaliar_area PASSED                    [ 80%]
 tests/test_decision_tree.py::test_pipeline_decisao PASSED                [100%]
 
-============================= 5 passed in 11.24s ==============================
+============================= 5 passed in 11.09s ==============================
 
 
 ============================================================
@@ -100,14 +333,63 @@ Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe scr
 
 RANKING — hold-out de teste (segurança primeiro)
 
- posicao              modelo               familia modo_amostragem  teste_falsos_positivos teste_precision teste_recall teste_f1 teste_roc_auc teste_pr_auc
-       1 regressao_logistica      Modelos lineares       elegiveis                       1           0.929        0.867    0.897         0.840        0.937
-       2       random_forest    Árvores e ensemble       elegiveis                       2           0.867        0.867    0.867         0.733        0.890
-       3      arvore_decisao    Árvores e ensemble       elegiveis                       2           0.857        0.800    0.828         0.747        0.878
-       4             xgboost    Árvores e ensemble       elegiveis                       3           0.833        1.000    0.909         0.787        0.912
-       5          svm_linear      Modelos lineares       elegiveis                       5           0.750        1.000    0.857         0.867        0.952
-       6                 knn Modelos por distância       elegiveis                       5           0.750        1.000    0.857         0.867        0.915
-       7             svm_rbf Modelos por distância       elegiveis                       5           0.750        1.000    0.857         0.747        0.889
+ posicao              modelo               familia  encoder preprocessamento modo_amostragem  teste_falsos_positivos teste_precision teste_recall teste_f1 teste_roc_auc teste_pr_auc
+       1       random_forest    Árvores e ensemble   minilm        com_spacy       elegiveis                       1           0.933        0.933    0.933         0.840        0.914
+       2 regressao_logistica      Modelos lineares bert_sts        sem_spacy       elegiveis                       1           0.929        0.867    0.897         0.840        0.937
+       3      arvore_decisao    Árvores e ensemble    mpnet        com_spacy       elegiveis                       1           0.929        0.867    0.897         0.860        0.922
+       4      arvore_decisao    Árvores e ensemble    mpnet        sem_spacy       elegiveis                       1           0.923        0.800    0.857         0.787        0.898
+       5      arvore_decisao    Árvores e ensemble   minilm        com_spacy       elegiveis                       1           0.909        0.667    0.769         0.860        0.913
+       6             xgboost    Árvores e ensemble    mpnet        com_spacy       elegiveis                       2           0.882        1.000    0.938         0.933        0.976
+       7             xgboost    Árvores e ensemble   minilm        com_spacy       elegiveis                       2           0.882        1.000    0.938         0.840        0.917
+       8       random_forest    Árvores e ensemble    mpnet        com_spacy       elegiveis                       2           0.875        0.933    0.903         0.827        0.939
+       9 regressao_logistica      Modelos lineares       e5        sem_spacy       elegiveis                       2           0.867        0.867    0.867         0.800        0.928
+      10 regressao_logistica      Modelos lineares       e5        com_spacy       elegiveis                       2           0.867        0.867    0.867         0.787        0.925
+      11 regressao_logistica      Modelos lineares bert_sts        com_spacy       elegiveis                       2           0.867        0.867    0.867         0.760        0.901
+      12       random_forest    Árvores e ensemble       e5        sem_spacy       elegiveis                       2           0.867        0.867    0.867         0.693        0.891
+      13       random_forest    Árvores e ensemble bert_sts        sem_spacy       elegiveis                       2           0.867        0.867    0.867         0.733        0.890
+      14             xgboost    Árvores e ensemble       e5        sem_spacy       elegiveis                       2           0.867        0.867    0.867         0.707        0.877
+      15      arvore_decisao    Árvores e ensemble       e5        sem_spacy       elegiveis                       2           0.867        0.867    0.867         0.733        0.851
+      16      arvore_decisao    Árvores e ensemble bert_sts        sem_spacy       elegiveis                       2           0.857        0.800    0.828         0.747        0.878
+      17      arvore_decisao    Árvores e ensemble       e5        com_spacy       elegiveis                       2           0.846        0.733    0.786         0.847        0.948
+      18             xgboost    Árvores e ensemble    mpnet        sem_spacy       elegiveis                       3           0.833        1.000    0.909         0.907        0.972
+      19             xgboost    Árvores e ensemble bert_sts        sem_spacy       elegiveis                       3           0.833        1.000    0.909         0.787        0.912
+      20      arvore_decisao    Árvores e ensemble   minilm        sem_spacy       elegiveis                       3           0.833        1.000    0.909         0.820        0.894
+      21 regressao_logistica      Modelos lineares   minilm        sem_spacy       elegiveis                       3           0.833        1.000    0.909         0.613        0.832
+      22             xgboost    Árvores e ensemble       e5        com_spacy       elegiveis                       3           0.824        0.933    0.875         0.913        0.969
+      23 regressao_logistica      Modelos lineares    mpnet        com_spacy       elegiveis                       3           0.824        0.933    0.875         0.813        0.917
+      24       random_forest    Árvores e ensemble   minilm        sem_spacy       elegiveis                       3           0.824        0.933    0.875         0.760        0.917
+      25       random_forest    Árvores e ensemble    mpnet        sem_spacy       elegiveis                       3           0.812        0.867    0.839         0.800        0.939
+      26 regressao_logistica      Modelos lineares   minilm        com_spacy       elegiveis                       3           0.812        0.867    0.839         0.787        0.925
+      27       random_forest    Árvores e ensemble       e5        com_spacy       elegiveis                       3           0.786        0.733    0.759         0.760        0.934
+      28       random_forest    Árvores e ensemble bert_sts        com_spacy       elegiveis                       3           0.786        0.733    0.759         0.600        0.828
+      29      arvore_decisao    Árvores e ensemble bert_sts        com_spacy       elegiveis                       3           0.750        0.600    0.667         0.520        0.758
+      30             xgboost    Árvores e ensemble   minilm        sem_spacy       elegiveis                       4           0.789        1.000    0.882         0.833        0.941
+      31                 knn Modelos por distância       e5        com_spacy       elegiveis                       4           0.789        1.000    0.882         0.847        0.913
+      32             xgboost    Árvores e ensemble bert_sts        com_spacy       elegiveis                       4           0.789        1.000    0.882         0.753        0.880
+      33                 knn Modelos por distância       e5        sem_spacy       elegiveis                       4           0.789        1.000    0.882         0.773        0.868
+      34                 knn Modelos por distância   minilm        sem_spacy       elegiveis                       4           0.789        1.000    0.882         0.720        0.846
+      35             svm_rbf Modelos por distância   minilm        sem_spacy       elegiveis                       4           0.789        1.000    0.882         0.627        0.840
+      36          svm_linear      Modelos lineares       e5        sem_spacy       elegiveis                       4           0.778        0.933    0.848         0.733        0.893
+      37             svm_rbf Modelos por distância   minilm        com_spacy       elegiveis                       4           0.778        0.933    0.848         0.693        0.863
+      38             svm_rbf Modelos por distância       e5        sem_spacy       elegiveis                       4           0.765        0.867    0.812         0.733        0.885
+      39          svm_linear      Modelos lineares bert_sts        sem_spacy       elegiveis                       5           0.750        1.000    0.857         0.867        0.952
+      40                 knn Modelos por distância   minilm        com_spacy       elegiveis                       5           0.750        1.000    0.857         0.873        0.920
+      41                 knn Modelos por distância bert_sts        sem_spacy       elegiveis                       5           0.750        1.000    0.857         0.867        0.915
+      42                 knn Modelos por distância    mpnet        com_spacy       elegiveis                       5           0.750        1.000    0.857         0.847        0.913
+      43          svm_linear      Modelos lineares    mpnet        com_spacy       elegiveis                       5           0.750        1.000    0.857         0.787        0.910
+      44             svm_rbf Modelos por distância bert_sts        sem_spacy       elegiveis                       5           0.750        1.000    0.857         0.747        0.889
+      45          svm_linear      Modelos lineares    mpnet        sem_spacy       elegiveis                       5           0.750        1.000    0.857         0.600        0.865
+      46             svm_rbf Modelos por distância    mpnet        sem_spacy       elegiveis                       5           0.750        1.000    0.857         0.600        0.819
+      47          svm_linear      Modelos lineares bert_sts        com_spacy       elegiveis                       5           0.750        1.000    0.857         0.507        0.803
+      48             svm_rbf Modelos por distância bert_sts        com_spacy       elegiveis                       5           0.750        1.000    0.857         0.640        0.798
+      49          svm_linear      Modelos lineares   minilm        sem_spacy       elegiveis                       5           0.750        1.000    0.857         0.480        0.773
+      50                 knn Modelos por distância bert_sts        com_spacy       elegiveis                       5           0.737        0.933    0.824         0.820        0.908
+      51             svm_rbf Modelos por distância       e5        com_spacy       elegiveis                       5           0.737        0.933    0.824         0.680        0.889
+      52          svm_linear      Modelos lineares       e5        com_spacy       elegiveis                       5           0.737        0.933    0.824         0.653        0.868
+      53          svm_linear      Modelos lineares   minilm        com_spacy       elegiveis                       5           0.737        0.933    0.824         0.613        0.866
+      54                 knn Modelos por distância    mpnet        sem_spacy       elegiveis                       5           0.737        0.933    0.824         0.693        0.840
+      55             svm_rbf Modelos por distância    mpnet        com_spacy       elegiveis                       5           0.737        0.933    0.824         0.707        0.818
+      56 regressao_logistica      Modelos lineares    mpnet        sem_spacy       elegiveis                       5           0.722        0.867    0.788         0.733        0.914
 
 Ranking salvo em: D:\Documents\Estagio\covalidacao_system\models\ranking_modelos.csv
 

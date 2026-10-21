@@ -13,3 +13,9 @@ Para treinar com todos os pares do split, inclusive os que falhariam nas regras 
 ```powershell
 python familia_modelos_lineares/train.py --todos-os-pares
 ```
+
+É possível selecionar encoders, pré-processamentos e classificadores, por exemplo:
+
+```powershell
+python familia_modelos_lineares/train.py --encoders mpnet e5 --preprocessamentos sem_spacy --modelos regressao_logistica
+```

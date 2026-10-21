@@ -3,6 +3,8 @@ import sys
 import os
 import argparse
 
+from core.text_features import ENCODERS, PREPROCESSAMENTOS
+
 
 def run_command(command, log_file, cwd=None):
     """Executa um comando e grava a saída no log_file."""
@@ -33,8 +35,20 @@ def main():
     parser = argparse.ArgumentParser(description="Executa o pipeline completo de treinamento.")
     parser.add_argument("--todos-os-pares", "--sem-filtros", dest="todos_os_pares", action="store_true",
                         help="Treina todas as famílias sem excluir pares por regras institucionais.")
+    parser.add_argument("--encoders", nargs="+", choices=ENCODERS, default=list(ENCODERS),
+                        help="Encoders a comparar (padrão: todos).")
+    parser.add_argument("--preprocessamentos", nargs="+", choices=PREPROCESSAMENTOS, default=list(PREPROCESSAMENTOS),
+                        help="Pré-processamentos a comparar (padrão: todos).")
+    parser.add_argument("--modelos-arvores", nargs="+", choices=["arvore_decisao", "random_forest", "xgboost"],
+                        help="Classificadores da família de árvores a executar.")
+    parser.add_argument("--modelos-lineares", nargs="+", choices=["regressao_logistica", "svm_linear"],
+                        help="Classificadores lineares a executar.")
+    parser.add_argument("--modelos-distancia", nargs="+", choices=["svm_rbf", "knn"],
+                        help="Classificadores por distância a executar.")
     args = parser.parse_args()
-    train_args = ["--todos-os-pares"] if args.todos_os_pares else []
+    train_args = ["--encoders", *args.encoders, "--preprocessamentos", *args.preprocessamentos]
+    if args.todos_os_pares:
+        train_args.append("--todos-os-pares")
     output_filename = "OUTPUT.TXT"
     print(f"Iniciando pipeline. Toda a saída será salva em {output_filename}")
 
@@ -53,13 +67,14 @@ def main():
 
         # As features são geradas de modo padronizado pelo primeiro train.py.
         train_scripts = [
-            ("Árvores e ensemble", "familia_arvores_ensemble/train.py"),
-            ("Modelos lineares", "familia_modelos_lineares/train.py"),
-            ("Modelos por distância", "familia_modelos_distancia/train.py"),
+            ("Árvores e ensemble", "familia_arvores_ensemble/train.py", args.modelos_arvores),
+            ("Modelos lineares", "familia_modelos_lineares/train.py", args.modelos_lineares),
+            ("Modelos por distância", "familia_modelos_distancia/train.py", args.modelos_distancia),
         ]
-        for step, (name, train_script) in enumerate(train_scripts, start=2):
+        for step, (name, train_script, modelos) in enumerate(train_scripts, start=2):
             print(f"\n[{step}/6] Treinando {name}...")
-            success = run_command([sys.executable, train_script, *train_args], f)
+            model_args = ["--modelos", *modelos] if modelos else []
+            success = run_command([sys.executable, train_script, *train_args, *model_args], f)
             if not success:
                 print(f"Aviso: o treino de {name} teve erros.")
 

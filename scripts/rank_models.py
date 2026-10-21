@@ -7,23 +7,28 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = {
-    "Árvores e ensemble": ROOT / "familia_arvores_ensemble" / "resultados" / "metricas_holdout.csv",
-    "Modelos lineares": ROOT / "familia_modelos_lineares" / "resultados" / "metricas_holdout.csv",
-    "Modelos por distância": ROOT / "familia_modelos_distancia" / "resultados" / "metricas_holdout.csv",
+    "Árvores e ensemble": ROOT / "familia_arvores_ensemble" / "resultados",
+    "Modelos lineares": ROOT / "familia_modelos_lineares" / "resultados",
+    "Modelos por distância": ROOT / "familia_modelos_distancia" / "resultados",
 }
 
 
 def main() -> None:
     frames = []
-    for family, path in FAMILIES.items():
-        if not path.exists():
-            print(f"Resultado não encontrado: {path}")
+    for family, results_dir in FAMILIES.items():
+        paths = sorted((results_dir / "experimentos").glob("*/metricas_holdout.csv"))
+        if not paths and (results_dir / "metricas_holdout.csv").exists():
+            paths = [results_dir / "metricas_holdout.csv"]
+        if not paths:
+            print(f"Resultado não encontrado: {results_dir}")
             continue
-        frame = pd.read_csv(path)
-        if "modo_amostragem" not in frame.columns:
-            frame["modo_amostragem"] = "não informado"
-        frame.insert(0, "familia", family)
-        frames.append(frame)
+        for path in paths:
+            frame = pd.read_csv(path)
+            for column in ["modo_amostragem", "encoder", "preprocessamento"]:
+                if column not in frame.columns:
+                    frame[column] = "não informado"
+            frame.insert(0, "familia", family)
+            frames.append(frame)
 
     if not frames:
         raise FileNotFoundError("Nenhuma métrica encontrada. Execute os scripts train.py primeiro.")
@@ -42,7 +47,7 @@ def main() -> None:
         print("Observação: XGBoost não entrou no ranking porque não está instalado/executado.")
 
     columns = [
-        "posicao", "modelo", "familia", "modo_amostragem", "teste_falsos_positivos",
+        "posicao", "modelo", "familia", "encoder", "preprocessamento", "modo_amostragem", "teste_falsos_positivos",
         "teste_precision", "teste_recall", "teste_f1", "teste_roc_auc", "teste_pr_auc",
     ]
     display = ranking[columns].copy()
