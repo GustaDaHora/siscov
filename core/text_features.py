@@ -127,6 +127,11 @@ def _cache_paths(experimento: Experimento) -> dict[str, Path]:
     return {"train": directory / "train.csv", "test": directory / "test.csv"}
 
 
+def _cache_path_completo(experimento: Experimento) -> Path:
+    """Cache exclusivo da validação cruzada, sem reutilizar o hold-out."""
+    return FEATURES_DIR / experimento.nome / "completo_cv.csv"
+
+
 def _cache_atual(path: Path, raw_path: Path, experimento: Experimento) -> bool:
     if not path.exists() or path.stat().st_mtime < raw_path.stat().st_mtime:
         return False
@@ -167,3 +172,36 @@ def garantir_features_processadas(encoder: str, preprocessamento: str, force: bo
         features.to_csv(cache_paths[name], index=False)
         print(f"  {name}: {len(features)} pares em {cache_paths[name]}")
     return cache_paths["train"], cache_paths["test"], experimento
+
+
+def garantir_features_completas_cv(encoder: str, preprocessamento: str, force: bool = False,
+                                   aplicar_filtros: bool = True) -> tuple[Path, Experimento]:
+    """Gera/recupera features de todos os pares para validação cruzada.
+
+    Este caminho não lê nem altera os caches ``train.csv`` e ``test.csv`` do
+    hold-out. Os encoders são pré-treinados e congelados; somente as etapas
+    que aprendem com dados (imputação, escala, one-hot e classificador) são
+    ajustadas dentro de cada fold no benchmark.
+    """
+    if encoder not in ENCODERS:
+        raise ValueError(f"Encoder desconhecido: {encoder}. Opções: {', '.join(ENCODERS)}")
+    if preprocessamento not in PREPROCESSAMENTOS:
+        raise ValueError(f"Pré-processamento desconhecido: {preprocessamento}")
+
+    mode = "elegiveis" if aplicar_filtros else "todos_os_pares"
+    experimento = Experimento(encoder, preprocessamento, mode)
+    raw_path = DATA_DIR / "dataset_pares.csv"
+    if not raw_path.exists():
+        raise FileNotFoundError(f"Dataset completo não encontrado: {raw_path}")
+    cache_path = _cache_path_completo(experimento)
+    if not force and _cache_atual(cache_path, raw_path, experimento):
+        return cache_path, experimento
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"Gerando features CV: {experimento.nome} ({ENCODERS[encoder]}, {device})")
+    model = SentenceTransformer(ENCODERS[encoder], device=device)
+    features = preparar_features(pd.read_csv(raw_path), model, experimento, aplicar_filtros)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    features.to_csv(cache_path, index=False)
+    print(f"  completo_cv: {len(features)} pares em {cache_path}")
+    return cache_path, experimento

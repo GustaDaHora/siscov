@@ -8,8 +8,10 @@ sys.path.insert(0, str(ROOT))
 
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
-from core.model_benchmark import evaluate_models, plot_train_test_metrics, save_results
-from core.text_features import ENCODERS, PREPROCESSAMENTOS, garantir_features_processadas
+from core.model_benchmark import (evaluate_models, evaluate_models_stratified_group_cv,
+                                  plot_holdout_vs_cv, plot_train_test_metrics, save_cv_results, save_results)
+from core.text_features import (ENCODERS, PREPROCESSAMENTOS, garantir_features_completas_cv,
+                                garantir_features_processadas)
 
 
 def main():
@@ -19,6 +21,8 @@ def main():
     parser.add_argument("--encoders", nargs="+", choices=ENCODERS, default=list(ENCODERS))
     parser.add_argument("--preprocessamentos", nargs="+", choices=PREPROCESSAMENTOS, default=list(PREPROCESSAMENTOS))
     parser.add_argument("--modelos", nargs="+", choices=["svm_rbf", "knn"], default=["svm_rbf", "knn"])
+    parser.add_argument("--validacao-cruzada", action="store_true",
+                        help="Executa também StratifiedGroupKFold (5 folds) em cache separado do hold-out.")
     args = parser.parse_args()
     available_models = {
         "svm_rbf": SVC(kernel="rbf", C=1.0, gamma="scale", probability=True, class_weight="balanced", random_state=42),
@@ -34,6 +38,20 @@ def main():
             plot_train_test_metrics(results, output_dir, f"Modelos por distância — {experiment.nome}")
             print(results.to_string(index=False))
             print(f"\nMétricas salvas em: {path}")
+            if args.validacao_cruzada:
+                cv_path, _ = garantir_features_completas_cv(
+                    encoder, preprocessamento, aplicar_filtros=not args.todos_os_pares
+                )
+                summary, folds, oof = evaluate_models_stratified_group_cv(
+                    models, scale_numeric=True, dataset_path=cv_path
+                )
+                cv_paths = save_cv_results(summary, folds, oof, output_dir)
+                chart_paths = plot_holdout_vs_cv(results, summary, folds, oof, output_dir,
+                                                 f"Modelos por distância — {experiment.nome}")
+                print("\nValidação cruzada (StratifiedGroupKFold por disciplina de destino):")
+                print(summary.to_string(index=False))
+                print(f"Métricas CV salvas em: {cv_paths[0]}")
+                print(f"Gráficos hold-out vs. CV salvos em: {chart_paths[0].parent}")
 
 
 if __name__ == "__main__":

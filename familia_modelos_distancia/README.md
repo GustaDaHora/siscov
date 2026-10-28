@@ -19,3 +19,13 @@ python familia_modelos_distancia/train.py --todos-os-pares
 ```powershell
 python familia_modelos_distancia/train.py --encoders bert_sts minilm --preprocessamentos com_spacy --modelos svm_rbf
 ```
+
+Para acrescentar a validação cruzada independente ao hold-out atual:
+
+```powershell
+python familia_modelos_distancia/train.py --validacao-cruzada
+```
+
+Ela usa 5 folds `StratifiedGroupKFold` por disciplina de destino e salva
+`metricas_cv_resumo.csv`, `metricas_cv_folds.csv` e `predicoes_cv_oof.csv` sem
+substituir `metricas_holdout.csv`.

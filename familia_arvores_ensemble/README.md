@@ -19,3 +19,12 @@ Para selecionar uma combinação experimental:
 ```powershell
 python familia_arvores_ensemble/train.py --encoders minilm bge_m3 --preprocessamentos sem_spacy com_spacy --modelos random_forest
 ```
+
+Para acrescentar a validação cruzada independente ao hold-out atual:
+
+```powershell
+python familia_arvores_ensemble/train.py --validacao-cruzada
+```
+
+Ela usa 5 folds `StratifiedGroupKFold` por disciplina de destino e grava os
+arquivos de CV separadamente, mantendo `metricas_holdout.csv` para comparação.

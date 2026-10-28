@@ -19,3 +19,14 @@ python familia_modelos_lineares/train.py --todos-os-pares
 ```powershell
 python familia_modelos_lineares/train.py --encoders mpnet e5 --preprocessamentos sem_spacy --modelos regressao_logistica
 ```
+
+Para executar, além do hold-out atual, a validação cruzada independente (5
+folds estratificados e agrupados por disciplina de destino):
+
+```powershell
+python familia_modelos_lineares/train.py --validacao-cruzada
+```
+
+Os arquivos `metricas_cv_resumo.csv`, `metricas_cv_folds.csv` e
+`predicoes_cv_oof.csv` são salvos junto do experimento; o `metricas_holdout.csv`
+permanece inalterado.

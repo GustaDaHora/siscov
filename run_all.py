@@ -35,6 +35,8 @@ def main():
     parser = argparse.ArgumentParser(description="Executa o pipeline completo de treinamento.")
     parser.add_argument("--todos-os-pares", "--sem-filtros", dest="todos_os_pares", action="store_true",
                         help="Treina todas as famílias sem excluir pares por regras institucionais.")
+    parser.add_argument("--validacao-cruzada", action="store_true",
+                        help="Executa também StratifiedGroupKFold nas três famílias, preservando o hold-out.")
     parser.add_argument("--encoders", nargs="+", choices=ENCODERS, default=list(ENCODERS),
                         help="Encoders a comparar (padrão: todos).")
     parser.add_argument("--preprocessamentos", nargs="+", choices=PREPROCESSAMENTOS, default=list(PREPROCESSAMENTOS),
@@ -49,6 +51,8 @@ def main():
     train_args = ["--encoders", *args.encoders, "--preprocessamentos", *args.preprocessamentos]
     if args.todos_os_pares:
         train_args.append("--todos-os-pares")
+    if args.validacao_cruzada:
+        train_args.append("--validacao-cruzada")
     output_filename = "OUTPUT.TXT"
     print(f"Iniciando pipeline. Toda a saída será salva em {output_filename}")
 
