@@ -39,8 +39,7 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 Gerando features: bert_sts__sem_spacy__elegiveis (rufimelo/bert-large-portuguese-cased-sts, cuda)
 
 Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
-Loading weights:  80%|███████▉  | 311/391 [00:00<00:00, 3089.61it/s]
-Loading weights: 100%|██████████| 391/391 [00:00<00:00, 3771.93it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 4679.21it/s]
 Invalid model-index. Not loading eval results into CardData.
   train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\bert_sts__sem_spacy__elegiveis\train.csv
   test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\bert_sts__sem_spacy__elegiveis\test.csv
@@ -53,7 +52,7 @@ Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ens
 Gerando features CV: bert_sts__sem_spacy__elegiveis (rufimelo/bert-large-portuguese-cased-sts, cuda)
 
 Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 391/391 [00:00<00:00, 8705.99it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11845.83it/s]
 Invalid model-index. Not loading eval results into CardData.
   completo_cv: 80 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\bert_sts__sem_spacy__elegiveis\completo_cv.csv
 
@@ -63,10 +62,11 @@ arvore_decisao         5        80      35       elegiveis bert_sts        sem_s
  random_forest         5        80      35       elegiveis bert_sts        sem_spacy         0.944231      0.817692  0.868740       0.897607      0.976722                     0.8                 0.077043              0.116900          0.044099               0.159047              0.040222                        1.095445       0.932203    0.820896 0.873016     0.849598    0.965352                     4
        xgboost         5        80      35       elegiveis bert_sts        sem_spacy         0.929762      0.923846  0.924215       0.884744      0.968806                     1.0                 0.067658              0.054721          0.028066               0.166883              0.052403                        1.000000       0.925373    0.925373 0.925373     0.830080    0.940555                     5
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\bert_sts__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\bert_sts__sem_spacy__elegiveis\graficos
 Gerando features: bert_sts__com_spacy__elegiveis (rufimelo/bert-large-portuguese-cased-sts, cuda)
 
 Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11323.82it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11845.83it/s]
 Invalid model-index. Not loading eval results into CardData.
   train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\bert_sts__com_spacy__elegiveis\train.csv
   test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\bert_sts__com_spacy__elegiveis\test.csv
@@ -79,7 +79,7 @@ Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ens
 Gerando features CV: bert_sts__com_spacy__elegiveis (rufimelo/bert-large-portuguese-cased-sts, cuda)
 
 Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 391/391 [00:00<00:00, 6009.12it/s]
+Loading weights: 100%|██████████| 391/391 [00:00<00:00, 11168.81it/s]
 Invalid model-index. Not loading eval results into CardData.
   completo_cv: 80 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\bert_sts__com_spacy__elegiveis\completo_cv.csv
 
@@ -89,10 +89,11 @@ arvore_decisao         5        80      35       elegiveis bert_sts        com_s
  random_forest         5        80      35       elegiveis bert_sts        com_spacy         0.926667      0.819744  0.861713       0.835824      0.962942                     1.0                 0.082999              0.133923          0.065796               0.188205              0.048462                        1.224745       0.916667    0.820896 0.866142     0.815155    0.953534                     5
        xgboost         5        80      35       elegiveis bert_sts        com_spacy         0.918095      0.939231  0.926718       0.820842      0.948476                     1.2                 0.088474              0.034492          0.050425               0.210792              0.076150                        1.303840       0.913043    0.940299 0.926471     0.815729    0.942918                     6
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\bert_sts__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\bert_sts__com_spacy__elegiveis\graficos
 Gerando features: minilm__sem_spacy__elegiveis (sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4319.93it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5603.97it/s]
   train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\minilm__sem_spacy__elegiveis\train.csv
   test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\minilm__sem_spacy__elegiveis\test.csv
         modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
@@ -104,7 +105,7 @@ Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ens
 Gerando features CV: minilm__sem_spacy__elegiveis (sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8456.60it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9454.23it/s]
   completo_cv: 80 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\minilm__sem_spacy__elegiveis\completo_cv.csv
 
 Validação cruzada (StratifiedGroupKFold por disciplina de destino):
@@ -113,10 +114,11 @@ arvore_decisao         5        80      35       elegiveis  minilm        sem_sp
  random_forest         5        80      35       elegiveis  minilm        sem_spacy         0.938961      0.815458  0.867937       0.886496      0.979195                     0.8                 0.094279              0.100791          0.073043               0.106295              0.018757                        1.303840       0.932203    0.820896 0.873016     0.874856    0.974735                     4
        xgboost         5        80      35       elegiveis  minilm        sem_spacy         0.873095      0.922564  0.896518       0.869573      0.972769                     1.8                 0.076300              0.059319          0.063942               0.109851              0.029025                        1.095445       0.873239    0.925373 0.898551     0.867968    0.971962                     9
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\minilm__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\minilm__sem_spacy__elegiveis\graficos
 Gerando features: minilm__com_spacy__elegiveis (sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8276.97it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12018.58it/s]
   train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\minilm__com_spacy__elegiveis\train.csv
   test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\minilm__com_spacy__elegiveis\test.csv
         modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
@@ -128,7 +130,7 @@ Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ens
 Gerando features CV: minilm__com_spacy__elegiveis (sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8279.76it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10721.20it/s]
   completo_cv: 80 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\minilm__com_spacy__elegiveis\completo_cv.csv
 
 Validação cruzada (StratifiedGroupKFold por disciplina de destino):
@@ -137,10 +139,11 @@ arvore_decisao         5        80      35       elegiveis  minilm        com_sp
  random_forest         5        80      35       elegiveis  minilm        com_spacy         0.956667      0.891026  0.909048       0.899145      0.968570                     0.6                 0.061914              0.200365          0.123171               0.174655              0.059992                        0.894427       0.952381    0.895522 0.923077     0.846154    0.937700                     3
        xgboost         5        80      35       elegiveis  minilm        com_spacy         0.956667      0.952564  0.952381       0.870940      0.954398                     0.6                 0.061914              0.069574          0.043741               0.217202              0.088344                        0.894427       0.955224    0.955224 0.955224     0.817451    0.913446                     3
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\minilm__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\minilm__com_spacy__elegiveis\graficos
 Gerando features: mpnet__sem_spacy__elegiveis (sentence-transformers/paraphrase-multilingual-mpnet-base-v2, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3935.83it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4788.10it/s]
   train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\mpnet__sem_spacy__elegiveis\train.csv
   test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\mpnet__sem_spacy__elegiveis\test.csv
         modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
@@ -152,7 +155,7 @@ Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ens
 Gerando features CV: mpnet__sem_spacy__elegiveis (sentence-transformers/paraphrase-multilingual-mpnet-base-v2, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8110.25it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8650.11it/s]
   completo_cv: 80 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\mpnet__sem_spacy__elegiveis\completo_cv.csv
 
 Validação cruzada (StratifiedGroupKFold por disciplina de destino):
@@ -161,10 +164,11 @@ arvore_decisao         5        80      35       elegiveis   mpnet        sem_sp
  random_forest         5        80      35       elegiveis   mpnet        sem_spacy         0.946667      0.846410  0.885311       0.887350      0.974503                     0.8                 0.086923              0.125420          0.059995               0.119669              0.034095                        1.303840       0.934426    0.850746 0.890625     0.849598    0.952530                     4
        xgboost         5        80      35       elegiveis   mpnet        sem_spacy         0.901667      0.876410  0.883517       0.859231      0.967679                     1.4                 0.073692              0.118787          0.068273               0.144850              0.042874                        1.140175       0.893939    0.880597 0.887218     0.847302    0.962981                     7
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\mpnet__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\mpnet__sem_spacy__elegiveis\graficos
 Gerando features: mpnet__com_spacy__elegiveis (sentence-transformers/paraphrase-multilingual-mpnet-base-v2, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8459.00it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8650.20it/s]
   train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\mpnet__com_spacy__elegiveis\train.csv
   test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\mpnet__com_spacy__elegiveis\test.csv
         modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
@@ -176,7 +180,7 @@ Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ens
 Gerando features CV: mpnet__com_spacy__elegiveis (sentence-transformers/paraphrase-multilingual-mpnet-base-v2, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6853.49it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11329.03it/s]
   completo_cv: 80 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\mpnet__com_spacy__elegiveis\completo_cv.csv
 
 Validação cruzada (StratifiedGroupKFold por disciplina de destino):
@@ -185,10 +189,11 @@ arvore_decisao         5        80      35       elegiveis   mpnet        com_sp
  random_forest         5        80      35       elegiveis   mpnet        com_spacy         0.943810      0.834359  0.879299       0.877521      0.968111                     0.8                 0.092973              0.110608          0.063849               0.218713              0.062369                        1.303840       0.933333    0.835821 0.881890     0.819747    0.940569                     4
        xgboost         5        80      35       elegiveis   mpnet        com_spacy         0.933782      0.938462  0.928050       0.859829      0.946909                     1.0                 0.076801              0.137604          0.071876               0.266720              0.106132                        1.224745       0.926471    0.940299 0.933333     0.829506    0.924480                     5
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\mpnet__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\mpnet__com_spacy__elegiveis\graficos
 Gerando features: e5__sem_spacy__elegiveis (intfloat/multilingual-e5-base, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4253.66it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3648.21it/s]
   train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\e5__sem_spacy__elegiveis\train.csv
   test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\e5__sem_spacy__elegiveis\test.csv
         modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
@@ -200,7 +205,7 @@ Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ens
 Gerando features CV: e5__sem_spacy__elegiveis (intfloat/multilingual-e5-base, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9245.51it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7652.16it/s]
   completo_cv: 80 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\e5__sem_spacy__elegiveis\completo_cv.csv
 
 Validação cruzada (StratifiedGroupKFold por disciplina de destino):
@@ -209,10 +214,11 @@ arvore_decisao         5        80      35       elegiveis      e5        sem_sp
  random_forest         5        80      35       elegiveis      e5        sem_spacy         0.951282      0.876410  0.909162       0.892393      0.978483                     0.6                 0.046083              0.118787          0.075102               0.100246              0.019309                        0.547723       0.951613    0.880597 0.914729     0.898393    0.978631                     3
        xgboost         5        80      35       elegiveis      e5        sem_spacy         0.912488      0.920513  0.913776       0.866838      0.961114                     1.2                 0.020152              0.111177          0.059340               0.143785              0.047436                        0.447214       0.911765    0.925373 0.918519     0.896096    0.976817                     6
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\e5__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\e5__sem_spacy__elegiveis\graficos
 Gerando features: e5__com_spacy__elegiveis (intfloat/multilingual-e5-base, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6614.84it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7368.76it/s]
   train: 60 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\e5__com_spacy__elegiveis\train.csv
   test: 20 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\e5__com_spacy__elegiveis\test.csv
         modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
@@ -224,7 +230,7 @@ Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ens
 Gerando features CV: e5__com_spacy__elegiveis (intfloat/multilingual-e5-base, cuda)
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9465.59it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10173.65it/s]
   completo_cv: 80 pares em D:\Documents\Estagio\covalidacao_system\data\processed\features_experimentos\e5__com_spacy__elegiveis\completo_cv.csv
 
 Validação cruzada (StratifiedGroupKFold por disciplina de destino):
@@ -233,9 +239,10 @@ arvore_decisao         5        80      35       elegiveis      e5        com_sp
  random_forest         5        80      35       elegiveis      e5        com_spacy         0.938095      0.850513  0.887082       0.905714      0.980132                     0.8                 0.062633              0.113429          0.057993               0.046954              0.016570                        0.836660       0.934426    0.850746 0.890625     0.861079    0.967156                     4
        xgboost         5        80      35       elegiveis      e5        com_spacy         0.905985      0.891795  0.890193       0.920470      0.973371                     1.4                 0.069455              0.130724          0.048409               0.091899              0.045953                        1.140175       0.895522    0.895522 0.895522     0.862801    0.962275                     7
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\e5__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\resultados\experimentos\e5__com_spacy__elegiveis\graficos
 Gerando features: bge_m3__sem_spacy__elegiveis (BAAI/bge-m3, cuda)
 Traceback (most recent call last):
-  File "D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\train.py", line 71, in <module>
+  File "D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\train.py", line 74, in <module>
     main()
   File "D:\Documents\Estagio\covalidacao_system\familia_arvores_ensemble\train.py", line 48, in main
     train_path, test_path, experiment = garantir_features_processadas(
@@ -338,6 +345,7 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 regressao_logistica         5        80      35       elegiveis bert_sts        sem_spacy         0.944231      0.817692  0.868740       0.915324      0.982435                     0.8                 0.077043              0.116900          0.044099               0.105532              0.024700                        1.095445       0.932203    0.820896 0.873016     0.853042    0.964988                     4
          svm_linear         5        80      35       elegiveis bert_sts        sem_spacy         0.858634      0.984615  0.915511       0.920879      0.983717                     2.2                 0.081831              0.034401          0.047608               0.109916              0.025575                        1.303840       0.857143    0.985075 0.916667     0.848450    0.963639                    11
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\bert_sts__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\bert_sts__sem_spacy__elegiveis\graficos
              modelo modo_amostragem  encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
 regressao_logistica       elegiveis bert_sts        com_spacy               60              20          1.000000       0.923077   0.960000        0.978365       0.996794                        0         0.866667      0.866667  0.866667       0.760000      0.901129                       2
          svm_linear       elegiveis bert_sts        com_spacy               60              20          0.896552       1.000000   0.945455        0.975962       0.996596                        6         0.750000      1.000000  0.857143       0.506667      0.802599                       5
@@ -349,6 +357,7 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 regressao_logistica         5        80      35       elegiveis bert_sts        com_spacy         0.954945      0.804689  0.866922       0.855678      0.964242                     0.6                 0.068229              0.115915          0.066184               0.169794              0.049987                        0.894427       0.947368     0.80597 0.870968     0.814007    0.937693                     3
          svm_linear         5        80      35       elegiveis bert_sts        com_spacy         0.848039      1.000000  0.916996       0.847253      0.963167                     2.4                 0.055950              0.000000          0.032042               0.196670              0.056939                        0.894427       0.848101     1.00000 0.917808     0.803674    0.933371                    12
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\bert_sts__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\bert_sts__com_spacy__elegiveis\graficos
              modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
 regressao_logistica       elegiveis  minilm        sem_spacy               60              20          0.979167       0.903846   0.940000        0.966346       0.995025                        1         0.833333           1.0  0.909091       0.613333      0.832304                       3
          svm_linear       elegiveis  minilm        sem_spacy               60              20          0.881356       1.000000   0.936937        0.975962       0.996487                        7         0.750000           1.0  0.857143       0.480000      0.772554                       5
@@ -360,6 +369,7 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 regressao_logistica         5        80      35       elegiveis  minilm        sem_spacy         0.931818      0.849744  0.887691       0.856838      0.970177                     0.8                 0.070255              0.089185          0.071924               0.149908              0.029274                        0.836660       0.934426    0.850746 0.890625     0.870264    0.972315                     4
          svm_linear         5        80      35       elegiveis  minilm        sem_spacy         0.870063      0.984615  0.922349       0.879853      0.974315                     2.0                 0.075327              0.034401          0.045224               0.102028              0.021941                        1.224745       0.868421    0.985075 0.923077     0.849598    0.967928                    10
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\minilm__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\minilm__sem_spacy__elegiveis\graficos
              modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
 regressao_logistica       elegiveis  minilm        com_spacy               60              20          1.000000       0.942308   0.970297        0.990385       0.998562                        0         0.812500      0.866667  0.838710       0.786667      0.924605                       3
          svm_linear       elegiveis  minilm        com_spacy               60              20          0.881356       1.000000   0.936937        0.983173       0.997718                        7         0.736842      0.933333  0.823529       0.613333      0.866226                       5C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
@@ -417,6 +427,7 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 regressao_logistica         5        80      35       elegiveis  minilm        com_spacy         0.971429      0.805788  0.874370       0.882357      0.973755                     0.4                 0.063888              0.115585          0.064513               0.146944              0.037868                        0.894427       0.964286     0.80597 0.878049     0.858783    0.963015                     2
          svm_linear         5        80      35       elegiveis  minilm        com_spacy         0.858971      1.000000  0.923406       0.877228      0.971825                     2.2                 0.054251              0.000000          0.031270               0.157538              0.042728                        0.836660       0.858974     1.00000 0.924138     0.848450    0.954657                    11
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\minilm__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\minilm__com_spacy__elegiveis\graficos
              modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
          svm_linear       elegiveis   mpnet        sem_spacy               60              20          0.892857       0.961538   0.925926        0.944712       0.992145                        6         0.750000      1.000000  0.857143       0.600000      0.864881                       5
 regressao_logistica       elegiveis   mpnet        sem_spacy               60              20          1.000000       0.903846   0.949495        0.971154       0.995701                        0         0.722222      0.866667  0.787879       0.733333      0.914266                       5
@@ -428,6 +439,7 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 regressao_logistica         5        80      35       elegiveis   mpnet        sem_spacy         0.946667      0.844359  0.881445       0.845665      0.968072                     0.8                 0.086923              0.157853          0.086034               0.194184              0.042900                        1.303840       0.934426    0.850746 0.890625     0.780712    0.943082                     4
          svm_linear         5        80      35       elegiveis   mpnet        sem_spacy         0.841454      0.923077  0.870688       0.819963      0.958852                     2.4                 0.041234              0.172005          0.082296               0.218141              0.055708                        0.894427       0.837838    0.925373 0.879433     0.710677    0.914560                    12
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\mpnet__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\mpnet__sem_spacy__elegiveis\graficos
              modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
 regressao_logistica       elegiveis   mpnet        com_spacy               60              20          1.000000       0.903846   0.949495        0.980769       0.997264                        0         0.823529      0.933333  0.875000       0.813333      0.916972                       3
          svm_linear       elegiveis   mpnet        com_spacy               60              20          0.894737       0.980769   0.935780        0.971154       0.996001                        6         0.750000      1.000000  0.857143       0.786667      0.910451                       5
@@ -439,16 +451,14 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 regressao_logistica         5        80      35       elegiveis   mpnet        com_spacy         0.946667      0.817692  0.866119       0.860989      0.964387                     0.8                 0.086923              0.150138          0.073178               0.197391              0.058732                        1.303840       0.932203    0.820896 0.873016     0.803674    0.940046                     4
          svm_linear         5        80      35       elegiveis   mpnet        com_spacy         0.847304      1.000000  0.916969       0.810806      0.949071                     2.4                 0.038142              0.000000          0.022524               0.217440              0.068577                        0.547723       0.848101    1.000000 0.917808     0.773823    0.928582                    12
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\mpnet__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\mpnet__com_spacy__elegiveis\graficos
              modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
 regressao_logistica       elegiveis      e5        sem_spacy               60              20               1.0       0.923077       0.96        0.992788       0.998951                        0         0.866667      0.866667  0.866667       0.800000      0.928320                       2
          svm_linear       elegiveis      e5        sem_spacy               60              20               1.0       1.000000       1.00        1.000000       1.000000                        0         0.777778      0.933333  0.848485       0.733333      0.893378                       4
 
 Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\e5__sem_spacy__elegiveis\metricas_holdout.csv
 
-Validação cruzada (StratifiedGroupKFold por disciplina de destino):
-             modelo  n_splits  amostras  grupos modo_amostragem encoder preprocessamento  media_precision  media_recall  media_f1  media_roc_auc  media_pr_auc  media_falsos_positivos  desvio_padrao_precision  desvio_padrao_recall  desvio_padrao_f1  desvio_padrao_roc_auc  desvio_padrao_pr_auc  desvio_padrao_falsos_positivos  oof_precision  oof_recall   oof_f1  oof_roc_auc  oof_pr_auc  oof_falsos_positivos
-regressao_logistica         5        80      35       elegiveis      e5        sem_spacy         0.952381      0.861795  0.899361       0.884127      0.972318                     0.6                 0.045301              0.140934          0.078563               0.124760              0.031685                        0.547723       0.950820    0.865672 0.906250     0.874856    0.968881                     3
-         svm_linear         5        80      35       elegiveis      e5        sem_spacy         0.880000      0.969231  0.919740       0.863785      0.967698                     1.8                 0.067918              0.068802          0.043210               0.120419              0.028648                        1.095445       0.878378    0.970149 0.921986     0.819747    0.947854                     9C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+Validação cruzada (StratifiedGroupKFold por disciplina de destino):C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
   warnings.warn(
 C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
   warnings.warn(
@@ -462,7 +472,11 @@ C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn
   warnings.warn(
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 
+             modelo  n_splits  amostras  grupos modo_amostragem encoder preprocessamento  media_precision  media_recall  media_f1  media_roc_auc  media_pr_auc  media_falsos_positivos  desvio_padrao_precision  desvio_padrao_recall  desvio_padrao_f1  desvio_padrao_roc_auc  desvio_padrao_pr_auc  desvio_padrao_falsos_positivos  oof_precision  oof_recall   oof_f1  oof_roc_auc  oof_pr_auc  oof_falsos_positivos
+regressao_logistica         5        80      35       elegiveis      e5        sem_spacy         0.952381      0.861795  0.899361       0.884127      0.972318                     0.6                 0.045301              0.140934          0.078563               0.124760              0.031685                        0.547723       0.950820    0.865672 0.906250     0.874856    0.968881                     3
+         svm_linear         5        80      35       elegiveis      e5        sem_spacy         0.880000      0.969231  0.919740       0.863785      0.967698                     1.8                 0.067918              0.068802          0.043210               0.120419              0.028648                        1.095445       0.878378    0.970149 0.921986     0.819747    0.947854                     9
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\e5__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\e5__sem_spacy__elegiveis\graficos
              modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
 regressao_logistica       elegiveis      e5        com_spacy               60              20               1.0       0.942308   0.970297        0.992788       0.998918                        0         0.866667      0.866667  0.866667       0.786667      0.925223                       2
          svm_linear       elegiveis      e5        com_spacy               60              20               1.0       0.980769   0.990291        1.000000       1.000000                        0         0.736842      0.933333  0.823529       0.653333      0.867518                       5
@@ -474,9 +488,10 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 regressao_logistica         5        80      35       elegiveis      e5        com_spacy         0.912381      0.869560  0.885707       0.854579      0.966215                     1.2                 0.071773              0.083173          0.036086               0.119495              0.028464                        1.095445       0.906250    0.865672 0.885496     0.845006    0.965271                     6
          svm_linear         5        80      35       elegiveis      e5        com_spacy         0.894868      0.984615  0.936529       0.811355      0.954219                     1.6                 0.050030              0.034401          0.028157               0.160959              0.038150                        0.894427       0.891892    0.985075 0.936170     0.772675    0.927307                     8
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\e5__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\resultados\experimentos\e5__com_spacy__elegiveis\graficos
 Gerando features: bge_m3__sem_spacy__elegiveis (BAAI/bge-m3, cuda)
 Traceback (most recent call last):
-  File "D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\train.py", line 55, in <module>
+  File "D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\train.py", line 58, in <module>
     main()
   File "D:\Documents\Estagio\covalidacao_system\familia_modelos_lineares\train.py", line 34, in main
     train_path, test_path, experiment = garantir_features_processadas(encoder, preprocessamento, aplicar_filtros=not args.todos_os_pares)
@@ -579,6 +594,7 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 svm_rbf         5        80      35       elegiveis bert_sts        sem_spacy         0.857367      0.984615  0.916253       0.861954      0.968748                     2.2                 0.021540              0.034401          0.019801               0.119204              0.034438                        0.447214       0.857143    0.985075 0.916667     0.792193    0.934016                    11
     knn         5        80      35       elegiveis bert_sts        sem_spacy         0.895155      0.954615  0.921008       0.804243      0.928277                     1.6                 0.077777              0.041855          0.027012               0.148333              0.063735                        1.341641       0.888889    0.955224 0.920863     0.730195    0.909962                     8
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\bert_sts__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\bert_sts__sem_spacy__elegiveis\graficos
  modelo modo_amostragem  encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
 svm_rbf       elegiveis bert_sts        com_spacy               60              20          0.866667            1.0   0.928571        0.995192       0.999288                        8         0.750000      1.000000  0.857143           0.64      0.797770                       5
     knn       elegiveis bert_sts        com_spacy               60              20          1.000000            1.0   1.000000        1.000000       1.000000                        0         0.736842      0.933333  0.823529           0.82      0.907888                       5
@@ -590,6 +606,7 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 svm_rbf         5        80      35       elegiveis bert_sts        com_spacy         0.848438      1.000000  0.917785       0.851868      0.948801                     2.4                 0.029454              0.000000          0.017291               0.234266              0.098598                        0.547723       0.848101    1.000000 0.917808     0.788749    0.897002                    12
     knn         5        80      35       elegiveis bert_sts        com_spacy         0.907830      0.986667  0.943673       0.820549      0.942673                     1.4                 0.069505              0.029814          0.029339               0.166867              0.068181                        1.140175       0.904110    0.985075 0.942857     0.814007    0.935067                     7
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\bert_sts__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\bert_sts__com_spacy__elegiveis\graficos
  modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
 svm_rbf       elegiveis  minilm        sem_spacy               60              20          0.980392       0.961538   0.970874        0.975962       0.996587                        1         0.789474           1.0  0.882353       0.626667      0.840358                       4
     knn       elegiveis  minilm        sem_spacy               60              20          1.000000       1.000000   1.000000        1.000000       1.000000                        0         0.789474           1.0  0.882353       0.720000      0.845891                       4
@@ -601,11 +618,10 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 svm_rbf         5        80      35       elegiveis  minilm        sem_spacy         0.854643      0.970000  0.908004       0.869084      0.972479                     2.2                 0.057616              0.041500          0.043904               0.080861              0.021214                         0.83666       0.855263    0.970149 0.909091     0.836969    0.958144                    11
     knn         5        80      35       elegiveis  minilm        sem_spacy         0.881052      0.954615  0.913674       0.770366      0.923687                     1.8                 0.079279              0.041855          0.032834               0.123625              0.059086                         1.30384       0.876712    0.955224 0.914286     0.734788    0.912142                     9
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\minilm__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\minilm__sem_spacy__elegiveis\graficos
  modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
 svm_rbf       elegiveis  minilm        com_spacy               60              20          0.981132            1.0   0.990476        0.997596       0.999637                        1         0.777778      0.933333  0.848485       0.693333      0.863046                       4
-    knn       elegiveis  minilm        com_spacy               60              20          1.000000            1.0   1.000000        1.000000       1.000000                        0         0.750000      1.000000  0.857143       0.873333      0.920388                       5
-
-Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\minilm__com_spacy__elegiveis\metricas_holdout.csvC:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+    knn       elegiveis  minilm        com_spacy               60              20          1.000000            1.0   1.000000        1.000000       1.000000                        0         0.750000      1.000000  0.857143       0.873333      0.920388                       5C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
   warnings.warn(
 C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
   warnings.warn(
@@ -652,12 +668,15 @@ C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn
 C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\svm\_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
   warnings.warn(
 
+
+Métricas salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\minilm__com_spacy__elegiveis\metricas_holdout.csv
 
 Validação cruzada (StratifiedGroupKFold por disciplina de destino):
  modelo  n_splits  amostras  grupos modo_amostragem encoder preprocessamento  media_precision  media_recall  media_f1  media_roc_auc  media_pr_auc  media_falsos_positivos  desvio_padrao_precision  desvio_padrao_recall  desvio_padrao_f1  desvio_padrao_roc_auc  desvio_padrao_pr_auc  desvio_padrao_falsos_positivos  oof_precision  oof_recall   oof_f1  oof_roc_auc  oof_pr_auc  oof_falsos_positivos
 svm_rbf         5        80      35       elegiveis  minilm        com_spacy         0.896968      1.000000  0.944523       0.881929      0.965565                     1.6                 0.070986               0.00000          0.038848               0.207963              0.064295                        1.140175       0.893333    1.000000 0.943662     0.819747    0.919512                     8
     knn         5        80      35       elegiveis  minilm        com_spacy         0.905032      0.953333  0.925586       0.876007      0.961474                     1.4                 0.069017               0.07303          0.041931               0.144197              0.058853                        1.140175       0.901408    0.955224 0.927536     0.842710    0.949658                     7
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\minilm__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\minilm__com_spacy__elegiveis\graficos
  modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
 svm_rbf       elegiveis   mpnet        sem_spacy               60              20          0.980392       0.961538   0.970874        0.983173       0.997641                        1         0.750000      1.000000  0.857143       0.600000      0.819023                       5
     knn       elegiveis   mpnet        sem_spacy               60              20          1.000000       1.000000   1.000000        1.000000       1.000000                        0         0.736842      0.933333  0.823529       0.693333      0.840335                       5
@@ -669,6 +688,7 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 svm_rbf         5        80      35       elegiveis   mpnet        sem_spacy         0.849391          1.00  0.917826       0.837399      0.962340                     2.4                 0.054372                0.0000          0.031335               0.210547              0.057103                        0.894427       0.848101    1.000000 0.917808     0.715270    0.900112                    12
     knn         5        80      35       elegiveis   mpnet        sem_spacy         0.905064          0.97  0.935080       0.814457      0.936486                     1.4                 0.075249                0.0415          0.049149               0.230758              0.087247                        1.140175       0.902778    0.970149 0.935252     0.738232    0.910060                     7
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\mpnet__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\mpnet__sem_spacy__elegiveis\graficos
  modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
     knn       elegiveis   mpnet        com_spacy               60              20          1.000000            1.0   1.000000        1.000000       1.000000                        0         0.750000      1.000000  0.857143       0.846667      0.912822                       5
 svm_rbf       elegiveis   mpnet        com_spacy               60              20          0.981132            1.0   0.990476        0.995192       0.999267                        1         0.736842      0.933333  0.823529       0.706667      0.818414                       5
@@ -680,6 +700,7 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 svm_rbf         5        80      35       elegiveis   mpnet        com_spacy         0.849391      1.000000  0.917826       0.864835      0.962654                     2.4                 0.054372              0.000000          0.031335               0.194753              0.059249                        0.894427       0.848101    1.000000 0.917808     0.791045    0.917768                    12
     knn         5        80      35       elegiveis   mpnet        com_spacy         0.903934      0.924615  0.910220       0.811477      0.925479                     1.4                 0.068591              0.075925          0.026814               0.178342              0.072842                        1.140175       0.898551    0.925373 0.911765     0.739380    0.906941                     7
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\mpnet__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\mpnet__com_spacy__elegiveis\graficos
  modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
     knn       elegiveis      e5        sem_spacy               60              20               1.0       1.000000   1.000000             1.0            1.0                        0         0.789474      1.000000  0.882353       0.773333      0.868268                       4
 svm_rbf       elegiveis      e5        sem_spacy               60              20               1.0       0.980769   0.990291             1.0            1.0                        0         0.764706      0.866667  0.812500       0.733333      0.884746                       4
@@ -704,6 +725,7 @@ C:\Users\gusta\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\e5__sem_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\e5__sem_spacy__elegiveis\graficos
  modelo modo_amostragem encoder preprocessamento  amostras_treino  amostras_teste  treino_precision  treino_recall  treino_f1  treino_roc_auc  treino_pr_auc  treino_falsos_positivos  teste_precision  teste_recall  teste_f1  teste_roc_auc  teste_pr_auc  teste_falsos_positivos
     knn       elegiveis      e5        com_spacy               60              20          1.000000            1.0   1.000000        1.000000       1.000000                        0         0.789474      1.000000  0.882353       0.846667      0.912822                       4
 svm_rbf       elegiveis      e5        com_spacy               60              20          0.981132            1.0   0.990476        0.997596       0.999637                        1         0.736842      0.933333  0.823529       0.680000      0.888522                       5
@@ -715,9 +737,10 @@ Validação cruzada (StratifiedGroupKFold por disciplina de destino):
 svm_rbf         5        80      35       elegiveis      e5        com_spacy         0.858586      0.984615  0.915870       0.889683      0.972488                     2.2                 0.051356              0.034401          0.021943               0.110893               0.03150                        0.836660       0.857143    0.985075 0.916667     0.832377    0.959499                    11
     knn         5        80      35       elegiveis      e5        com_spacy         0.882920      0.970000  0.922548       0.874744      0.950722                     1.8                 0.059688              0.041500          0.026615               0.168817               0.06797                        1.095445       0.878378    0.970149 0.921986     0.782434    0.927011                     9
 Métricas CV salvas em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\e5__com_spacy__elegiveis\metricas_cv_resumo.csv
+Gráficos hold-out vs. CV salvos em: D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\resultados\experimentos\e5__com_spacy__elegiveis\graficos
 Gerando features: bge_m3__sem_spacy__elegiveis (BAAI/bge-m3, cuda)
 Traceback (most recent call last):
-  File "D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\train.py", line 55, in <module>
+  File "D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\train.py", line 58, in <module>
     main()
   File "D:\Documents\Estagio\covalidacao_system\familia_modelos_distancia\train.py", line 34, in main
     train_path, test_path, experiment = garantir_features_processadas(encoder, preprocessamento, aplicar_filtros=not args.todos_os_pares)
@@ -784,11 +807,11 @@ tests/test_decision_tree.py::test_avaliar_normas PASSED                  [ 60%]
 tests/test_decision_tree.py::test_avaliar_area PASSED                    [ 80%]
 tests/test_decision_tree.py::test_pipeline_decisao PASSED                [100%]
 
-============================= 5 passed in 13.42s ==============================
+============================= 5 passed in 11.11s ==============================
 
 
 ============================================================
-Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe scripts/rank_models.py
+Executing: C:\Users\gusta\AppData\Local\Programs\Python\Python312\python.exe scripts/rank_models.py --validacao-cruzada
 ============================================================
 
 RANKING — hold-out de teste (segurança primeiro)
@@ -853,3 +876,72 @@ RANKING — hold-out de teste (segurança primeiro)
 
 Ranking salvo em: D:\Documents\Estagio\covalidacao_system\models\ranking_modelos.csv
 
+RANKING — validação cruzada (OOF, segurança primeiro)
+
+ posicao              modelo               familia  encoder preprocessamento modo_amostragem  oof_falsos_positivos oof_precision oof_recall oof_f1 oof_roc_auc oof_pr_auc
+       1 regressao_logistica      Modelos lineares   minilm        com_spacy       elegiveis                     2         0.964      0.806  0.878       0.859      0.963
+       2             xgboost    Árvores e ensemble   minilm        com_spacy       elegiveis                     3         0.955      0.955  0.955       0.817      0.913
+       3       random_forest    Árvores e ensemble   minilm        com_spacy       elegiveis                     3         0.952      0.896  0.923       0.846      0.938
+       4       random_forest    Árvores e ensemble       e5        sem_spacy       elegiveis                     3         0.952      0.881  0.915       0.898      0.979
+       5 regressao_logistica      Modelos lineares       e5        sem_spacy       elegiveis                     3         0.951      0.866  0.906       0.875      0.969
+       6 regressao_logistica      Modelos lineares bert_sts        com_spacy       elegiveis                     3         0.947      0.806  0.871       0.814      0.938
+       7      arvore_decisao    Árvores e ensemble   minilm        sem_spacy       elegiveis                     3         0.947      0.806  0.871       0.800      0.936
+       8      arvore_decisao    Árvores e ensemble bert_sts        sem_spacy       elegiveis                     3         0.946      0.791  0.862       0.831      0.949
+       9      arvore_decisao    Árvores e ensemble   minilm        com_spacy       elegiveis                     3         0.944      0.761  0.843       0.831      0.940
+      10 regressao_logistica      Modelos lineares   minilm        sem_spacy       elegiveis                     4         0.934      0.851  0.891       0.870      0.972
+      11       random_forest    Árvores e ensemble       e5        com_spacy       elegiveis                     4         0.934      0.851  0.891       0.861      0.967
+      12       random_forest    Árvores e ensemble    mpnet        sem_spacy       elegiveis                     4         0.934      0.851  0.891       0.850      0.953
+      13 regressao_logistica      Modelos lineares    mpnet        sem_spacy       elegiveis                     4         0.934      0.851  0.891       0.781      0.943
+      14       random_forest    Árvores e ensemble    mpnet        com_spacy       elegiveis                     4         0.933      0.836  0.882       0.820      0.941
+      15       random_forest    Árvores e ensemble   minilm        sem_spacy       elegiveis                     4         0.932      0.821  0.873       0.875      0.975
+      16       random_forest    Árvores e ensemble bert_sts        sem_spacy       elegiveis                     4         0.932      0.821  0.873       0.850      0.965
+      17 regressao_logistica      Modelos lineares bert_sts        sem_spacy       elegiveis                     4         0.932      0.821  0.873       0.853      0.965
+      18 regressao_logistica      Modelos lineares    mpnet        com_spacy       elegiveis                     4         0.932      0.821  0.873       0.804      0.940
+      19      arvore_decisao    Árvores e ensemble       e5        sem_spacy       elegiveis                     4         0.930      0.791  0.855       0.780      0.925
+      20      arvore_decisao    Árvores e ensemble bert_sts        com_spacy       elegiveis                     4         0.923      0.716  0.807       0.763      0.920
+      21             xgboost    Árvores e ensemble    mpnet        com_spacy       elegiveis                     5         0.926      0.940  0.933       0.830      0.924
+      22             xgboost    Árvores e ensemble bert_sts        sem_spacy       elegiveis                     5         0.925      0.925  0.925       0.830      0.941
+      23       random_forest    Árvores e ensemble bert_sts        com_spacy       elegiveis                     5         0.917      0.821  0.866       0.815      0.954
+      24      arvore_decisao    Árvores e ensemble    mpnet        sem_spacy       elegiveis                     5         0.917      0.821  0.866       0.760      0.928
+      25             xgboost    Árvores e ensemble bert_sts        com_spacy       elegiveis                     6         0.913      0.940  0.926       0.816      0.943
+      26             xgboost    Árvores e ensemble       e5        sem_spacy       elegiveis                     6         0.912      0.925  0.919       0.896      0.977
+      27 regressao_logistica      Modelos lineares       e5        com_spacy       elegiveis                     6         0.906      0.866  0.885       0.845      0.965
+      28      arvore_decisao    Árvores e ensemble    mpnet        com_spacy       elegiveis                     6         0.903      0.836  0.868       0.808      0.945
+      29      arvore_decisao    Árvores e ensemble       e5        com_spacy       elegiveis                     6         0.893      0.746  0.813       0.681      0.894
+      30                 knn Modelos por distância       e5        sem_spacy       elegiveis                     7         0.904      0.985  0.943       0.892      0.969
+      31             svm_rbf Modelos por distância       e5        sem_spacy       elegiveis                     7         0.904      0.985  0.943       0.886      0.958
+      32                 knn Modelos por distância bert_sts        com_spacy       elegiveis                     7         0.904      0.985  0.943       0.814      0.935
+      33                 knn Modelos por distância    mpnet        sem_spacy       elegiveis                     7         0.903      0.970  0.935       0.738      0.910
+      34                 knn Modelos por distância   minilm        com_spacy       elegiveis                     7         0.901      0.955  0.928       0.843      0.950
+      35                 knn Modelos por distância    mpnet        com_spacy       elegiveis                     7         0.899      0.925  0.912       0.739      0.907
+      36             xgboost    Árvores e ensemble       e5        com_spacy       elegiveis                     7         0.896      0.896  0.896       0.863      0.962
+      37             xgboost    Árvores e ensemble    mpnet        sem_spacy       elegiveis                     7         0.894      0.881  0.887       0.847      0.963
+      38             svm_rbf Modelos por distância   minilm        com_spacy       elegiveis                     8         0.893      1.000  0.944       0.820      0.920
+      39          svm_linear      Modelos lineares       e5        com_spacy       elegiveis                     8         0.892      0.985  0.936       0.773      0.927
+      40                 knn Modelos por distância bert_sts        sem_spacy       elegiveis                     8         0.889      0.955  0.921       0.730      0.910
+      41          svm_linear      Modelos lineares       e5        sem_spacy       elegiveis                     9         0.878      0.970  0.922       0.820      0.948
+      42                 knn Modelos por distância       e5        com_spacy       elegiveis                     9         0.878      0.970  0.922       0.782      0.927
+      43                 knn Modelos por distância   minilm        sem_spacy       elegiveis                     9         0.877      0.955  0.914       0.735      0.912
+      44             xgboost    Árvores e ensemble   minilm        sem_spacy       elegiveis                     9         0.873      0.925  0.899       0.868      0.972
+      45          svm_linear      Modelos lineares   minilm        sem_spacy       elegiveis                    10         0.868      0.985  0.923       0.850      0.968
+      46          svm_linear      Modelos lineares   minilm        com_spacy       elegiveis                    11         0.859      1.000  0.924       0.848      0.955
+      47          svm_linear      Modelos lineares bert_sts        sem_spacy       elegiveis                    11         0.857      0.985  0.917       0.848      0.964
+      48             svm_rbf Modelos por distância       e5        com_spacy       elegiveis                    11         0.857      0.985  0.917       0.832      0.959
+      49             svm_rbf Modelos por distância bert_sts        sem_spacy       elegiveis                    11         0.857      0.985  0.917       0.792      0.934
+      50             svm_rbf Modelos por distância   minilm        sem_spacy       elegiveis                    11         0.855      0.970  0.909       0.837      0.958
+      51          svm_linear      Modelos lineares bert_sts        com_spacy       elegiveis                    12         0.848      1.000  0.918       0.804      0.933
+      52          svm_linear      Modelos lineares    mpnet        com_spacy       elegiveis                    12         0.848      1.000  0.918       0.774      0.929
+      53             svm_rbf Modelos por distância    mpnet        com_spacy       elegiveis                    12         0.848      1.000  0.918       0.791      0.918
+      54             svm_rbf Modelos por distância    mpnet        sem_spacy       elegiveis                    12         0.848      1.000  0.918       0.715      0.900
+      55             svm_rbf Modelos por distância bert_sts        com_spacy       elegiveis                    12         0.848      1.000  0.918       0.789      0.897
+      56          svm_linear      Modelos lineares    mpnet        sem_spacy       elegiveis                    12         0.838      0.925  0.879       0.711      0.915
+
+Ranking CV salvo em: D:\Documents\Estagio\covalidacao_system\models\ranking_modelos_cv.csv
+
+
+Dois candidatos:
+
+Regressão logística + minilm + com_spacy: menor número de falsos positivos (2) e maior precision (0,964), mas recall mais baixo (0,806). Ou seja, deixa passar mais equivalências verdadeiras, mas erra pouco quando afirma que há equivalência. Se o falso positivo (aprovar equivalência indevida) é o erro caro, é a escolha. Além disso é simples, rápida e fácil de calibrar.
+XGBoost + minilm + com_spacy: 3 FPs, mas precision e recall de 0,955 e F1 0,955, bem mais equilibrado. Se perder equivalências verdadeiras também custa (revisão manual, por exemplo), ele é melhor no geral.
+
+Minha recomendação: regressão logística + minilm + com_spacy como modelo principal, pela prioridade em falsos positivos e por ser simples e estável. Mantenha o XGBoost + minilm como alternativa/comparação. Note que minilm + com_spacy aparece bem nos dois rankings em várias famílias, sinal de que o encoder é consistentemente bom, mais do que qualquer classificador específico.

@@ -92,7 +92,8 @@ def main():
 
         # Etapa 6: Ranking consolidado de todos os modelos treinados.
         print("\n[6/6] Consolidando ranking dos modelos...")
-        success = run_command([sys.executable, "scripts/rank_models.py"], f)
+        rank_args = ["--validacao-cruzada"] if args.validacao_cruzada else []
+        success = run_command([sys.executable, "scripts/rank_models.py", *rank_args], f)
         if not success:
             print("Aviso: não foi possível gerar o ranking dos modelos.")
 
